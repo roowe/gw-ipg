@@ -1,6 +1,6 @@
 # GW-iPG 论文研究与复习
 
-研读 Ling Liang 与 Lei Yang 的 *A Provably Convergent and Practical Algorithm for Gromov–Wasserstein Optimal Transport*。原文见 [本地 PDF](2605.04175v2.pdf) 和 [arXiv:2605.04175v2](https://arxiv.org/abs/2605.04175v2)。
+研读 Ling Liang 与 Lei Yang 的 *A Provably Convergent and Practical Algorithm for Gromov–Wasserstein Optimal Transport*。原文见 [本地 PDF](papers/GW-iPG-2605.04175v2.pdf) 和 [arXiv:2605.04175v2](https://arxiv.org/abs/2605.04175v2)。
 
 - [导读](index.qmd) · [研究定义](book/README.md) · [章节大纲](book/outline.md)
 - [复现记录](book/reproduction.md) · [闭卷复习](chapters/05-review.qmd)
