@@ -23,3 +23,17 @@ PINS 求解无正则线性 OT。它在内层用 Sinkhorn 和稀疏 Newton 求解
 - **论文** [PINS v2](PINS-2502.03749v2.pdf)
 - **本地代码** [Zig 实现](../experiments/ot/pins.zig) · [静态 OT 与流式内存基准](../experiments/ot/benchmark_pins.py)
 - **实验** [静态 OT 对照](../experiments/ot/result.md#zig-pins) · [DOTmark 64×64 峰值内存](../experiments/ot/result.md#dotmark-6464-流式内存)
+
+## BAPG
+
+BAPG 交替更新两个分别满足行、列边际的耦合，用固定惩罚促使它们接近。每轮两次缩放，求解 GW 的松弛问题。
+
+- **论文** [BAPG v1](BAPG-2303.06595v1.pdf)
+- **代码与实验** [作者代码](https://github.com/squareRoot3/Gromov-Wasserstein-for-Graph) · [本地小图对照](../experiments/gw/result.md)
+
+## A-KL-BAPG
+
+A-KL-BAPG 在固定参数热身后逐步提高罚参数，用射影直径检查控制步长。论文证明边际误差渐近消失，并在附加条件下得到原始 GW 的驻点聚点。
+
+- **论文** [A-KL-BAPG v1](A-KL-BAPG-2610.04264v1.pdf)
+- **代码与实验** [本地实现](../experiments/gw/akl_bapg.py) · [本地小图对照](../experiments/gw/result.md)
