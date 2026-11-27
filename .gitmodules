@@ -1,0 +1,3 @@
+[submodule "examples/GWIPG"]
+	path = examples/GWIPG
+	url = https://github.com/liangling98/GWIPG.git

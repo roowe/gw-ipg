@@ -1,0 +1,35 @@
+project:
+  type: book
+
+book:
+  title: "Gromov–Wasserstein 最优传输"
+  subtitle: "非精确投影梯度法研究与复习"
+  output-file: gw-ipg-study
+  downloads: [pdf, epub]
+  chapters:
+    - index.qmd
+    - chapters/01-formulation.qmd
+    - chapters/02-algorithm.qmd
+    - chapters/03-convergence.qmd
+    - chapters/04-reproduction.qmd
+    - chapters/05-review.qmd
+    - references.qmd
+
+lang: zh-Hans
+bibliography: references.bib
+
+format:
+  html:
+    theme: cosmo
+  pdf:
+    documentclass: ctexbook
+    papersize: a4
+    geometry: [margin=20mm]
+    classoption: [oneside, openany, fontset=fandol]
+    pdf-engine: xelatex
+    csl: assets/gb-t-7714-2015-numeric.csl
+    link-citations: true
+  epub:
+    toc: true
+    csl: assets/gb-t-7714-2015-numeric.csl
+    link-citations: true

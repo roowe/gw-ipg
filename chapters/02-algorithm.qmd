@@ -1,0 +1,10 @@
+# 用边际残差控制投影精度 {#sec-ch2}
+
+设 $A\Pi=(\Pi\mathbf{1},\Pi^\top\mathbf{1})$，$r=(a,b)$，$\gamma>L_f$ 为逆步长。外层迭代先构造梯度步 $W_k=\Pi^k-\gamma^{-1}\nabla f(\Pi^k)$。内层用对偶变量 $y$ 构造 $\Pi^{k+1}=[W_k+A^*y]_+$，其中正部逐元素计算。Algorithm 1 用以下条件接受该候选点。[@liang-yang-2026, §2]
+
+$$
+\lVert A\Pi^{k+1}-r\rVert_2\leq
+\frac{\varepsilon_k}{1+\lVert y\rVert_2}.
+$$
+
+取 $a=b=(1/2,1/2)$，$W_k=\operatorname{diag}(0.51,0.49)$，$y=0$。候选矩阵即 $W_k$，拼接边际残差的二范数为 $0.02$。用 $\varepsilon_k=0.03$ 与 $0.01$ 各判断一次是否满足阈值。
