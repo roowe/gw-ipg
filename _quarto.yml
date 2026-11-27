@@ -14,6 +14,8 @@ book:
     - chapters/04-reproduction.qmd
     - chapters/05-review.qmd
     - references.qmd
+  appendices:
+    - appendices/optimal-transport.qmd
 
 lang: zh-Hans
 bibliography: references.bib
@@ -23,6 +25,7 @@ format:
     theme: cosmo
   pdf:
     documentclass: ctexbook
+    babel-lang: chinese
     papersize: a4
     geometry: [margin=20mm]
     classoption: [oneside, openany, fontset=fandol]

@@ -5,6 +5,7 @@
 - [导读](index.qmd) · [研究定义](book/README.md) · [章节大纲](book/outline.md)
 - [复现记录](book/reproduction.md) · [闭卷复习](chapters/05-review.qmd)
 - [作者代码](examples/GWIPG/) · [上游仓库](https://github.com/liangling98/GWIPG)
+- [OT 求解器实验](experiments/ot/README.md)
 
 在仓库根目录运行。Quarto 版本见 [`.quarto-version`](.quarto-version)，中文 PDF 使用 XeLaTeX。
 
