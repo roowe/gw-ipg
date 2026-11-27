@@ -37,3 +37,10 @@ A-KL-BAPG 在固定参数热身后逐步提高罚参数，用射影直径检查�
 
 - **论文** [A-KL-BAPG v1](A-KL-BAPG-2610.04264v1.pdf)
 - **代码与实验** [本地实现](../experiments/gw/akl_bapg.py) · [本地小图对照](../experiments/gw/result.md)
+
+## Vayer 的 OT 与 GW 耦合结构
+
+这篇论文从运输二部图的回路出发，讨论耦合的极点和稀疏性，并给出 GW 存在稀疏或置换最优解的条件。四格方向用到了文中式 (2.4) 的回路扰动。
+
+- **论文** [Vayer v3](Vayer-2602.16265v3.pdf)
+- **笔记** [四格方向上的 GW 损失](../appendices/gw-ideas.qmd#sec-gw-four-cycle)

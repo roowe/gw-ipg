@@ -149,3 +149,5 @@ $$
 $$
 
 梯度的 Lipschitz 常数可取 $2\lVert C_X\rVert_2\lVert C_Y\rVert_2$。复习时，标出哪一步用到了固定边际，哪一步用到了距离矩阵的对称性。
+
+附录的[四格方向](../appendices/gw-ideas.qmd#sec-gw-four-cycle)从运输回路的交替扰动出发，继续算出完整 GW 损失沿一个可行方向的二次项。[@vayer-2026]

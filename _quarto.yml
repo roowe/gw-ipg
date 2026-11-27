@@ -16,6 +16,7 @@ book:
     - references.qmd
   appendices:
     - appendices/optimal-transport.qmd
+    - appendices/gw-ideas.qmd
 
 lang: zh-Hans
 bibliography: references.bib
