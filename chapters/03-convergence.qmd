@@ -1,9 +1,251 @@
 # 聚点与整序列收敛 {#sec-ch3}
 
-[@liang-yang-2026, §2 与附录 A–C] 给出三个推导环节。
+我们按原文定理 2.1、命题 2.1、定理 2.2 的顺序重证。[@liang-yang-2026, §2 与附录 A–C]
 
-1. **定理 2.1**。容差可求和时，构造可行影子序列。影子序列与实际迭代共享聚点，实际迭代的每个聚点都是驻点。
-2. **命题 2.1**。对同一个梯度步，边际残差乘以统一常数，控制非精确投影与精确投影之间的距离。该界把可计算的判据带入后续证明。
-3. **定理 2.2**。沿精确投影点建立近似充分下降，再用 KL 性质与式 (2.8) 的容差衰减条件，推出整序列收敛到一个驻点。
+设 $U=U(a,b)$，两边总质量为 $1$，逆步长固定为 $\gamma>L_f$。下面用三个名字区分同一轮里出现的矩阵。
 
-读证明时画出实际迭代、可行影子和精确投影三条序列，并在连线上标出相应误差界。用备注 2.2 检查 $\varepsilon_k=(k+1)^{-\alpha}$ 何时满足式 (2.8)。
+| 记号 | 怎么得到 | 是否可行 |
+| --- | --- | --- |
+| $X_k=\Pi^k$ | Algorithm 1 实际给出的迭代 | 非负，行列和允许有残差 |
+| $Y_k$ | 把 $X_k$ 的边际修到 $r$ | 可行 |
+| $Z_k=\Pi^{k,*}$ | 把 $W_k=X_k-\gamma^{-1}\nabla f(X_k)$ 精确投影到 $U$ | 可行 |
+
+$Y_k$ 和 $Z_k$ 都是证明用的辅助点。注意 $Z_k$ 对应的是**从 $X_k$ 出发的这一步**，所以它和算法下一轮的 $X_{k+1}$ 配对。以下矩阵范数简记为 $\|\cdot\|=\|\cdot\|_F$，边际向量及乘子的范数用 $\|\cdot\|_2$。
+
+## 定理 2.1：为什么聚点都是驻点？
+
+### 先把每一轮的结果修成可行点
+
+给定非负矩阵 $X$，先把超额的行按比例缩到目标行和，再把仍然超额的列按比例缩到目标列和。记两步一共裁掉的质量为 $m_{\mathrm{cut}}$。
+
+- 裁行时，裁掉的正好是原始矩阵里所有行的超额之和。
+- 裁列时，每列已经受过一轮行缩放，列和只会变小或持平。此时每列能裁掉的质量，至多等于这列原来的超额。
+
+因此，$m_{\mathrm{cut}}$ 至多等于 $X$ 原来的行超额总量加上列超额总量。接下来把这个上界写成残差。
+
+先看行。设行超额总量为 $E_a$、行缺额总量为 $D_a$，两者都取非负值。行残差的 L1 范数 $R_a$ 把每行的偏差取绝对值相加，因此 $R_a=E_a+D_a$。如果保留偏差的正负号再求和，超额和缺额会抵消一部分，留下的就是原始总质量 $M$ 减去目标总质量 $1$，即 $E_a-D_a=M-1$。把这两个式子相加，就得到行超额总量。列的算法相同。
+
+$$
+E_a=\frac{R_a+(M-1)}{2},\qquad
+E_b=\frac{R_b+(M-1)}{2}.
+$$
+
+记 $R=R_a+R_b$ 为行、列残差的两个 L1 范数之和，则 $m_{\mathrm{cut}}\le E_a+E_b=R/2+M-1$。
+
+设缩放后的矩阵为 $T$，行缺口 $u=a-T\mathbf1_m$、列缺口 $v=b-T^\top\mathbf1_n$ 都非负，且它们的总量同为 $m_{\mathrm{fill}}=1-M+m_{\mathrm{cut}}$。若 $m_{\mathrm{fill}}>0$，令 $Y=T+uv^\top/m_{\mathrm{fill}}$。新增矩阵的行和为 $u$、列和为 $v$，一次补齐两组边际。若缺口为零，直接取 $Y=T$。移除和补入的质量之和控制矩阵的改变量，因此
+
+$$
+\|Y-X\|_F\le \|Y-X\|_1
+\le m_{\mathrm{cut}}+(1-M+m_{\mathrm{cut}})
+\le R+(M-1)\le 2R.
+$$
+
+最后一步用到 $M-1\le R$。把行列残差拼在一起，用 Cauchy–Schwarz 不等式得到原文引理 A.1 的量级
+
+$$
+\|Y-X\|\le C_A\|AX-r\|_2,\qquad C_A=2\sqrt{n+m}.
+$$
+
+应用到每个 $X_k$，就得到了可行的 $Y_k$。接受条件给出 $\|Y_{k+1}-X_{k+1}\|\le C_A\varepsilon_k$。对初值可令 $\varepsilon_{-1}=\|AX_0-r\|_2$，同一上界也覆盖 $k=0$ 的修复。因为 $\sum_k\varepsilon_k<\infty$，容差有界且趋于零。可行点的总质量为 1，$Y_k$ 有界，所以 $X_k$ 也有界。两者距离趋于零，共享聚点。[@liang-yang-2026, 引理 A.1]
+
+### 把投影公式改写成近似最优性不等式
+
+记 $g_k=\nabla f(X_k)$，$y=y^{k+1}$。为缩短后面的矩阵等式，记 $(A^*y)_{ij}=u_i+v_j$。这个算子是 $A$ 的伴随，因为把乘子项按格子加总就有 $\langle A^*y,\Pi\rangle=\langle y,A\Pi\rangle$。于是 $X_{k+1}=[W_k+A^*y]_+$，截断掉的负部可写成
+
+$$
+\Gamma_k=\gamma(X_{k+1}-W_k-A^*y)\ge0,\qquad
+\langle\Gamma_k,X_{k+1}\rangle=0.
+$$
+
+前一个条件说负数被截成零，后一个条件说被截断的格子在 $X_{k+1}$ 中恰好为零。代入 $W_k$，得到
+
+$$
+D_k:=-g_k-\gamma(X_{k+1}-X_k)=-\gamma A^*y-\Gamma_k.
+$$
+
+拿任意可行 $P$ 跟 $Y_{k+1}$ 比。它们的边际都等于 $r$，所以 $\langle A^*y,P-Y_{k+1}\rangle=0$。又因为 $\Gamma_k\ge0$、$P\ge0$，以及 $\langle\Gamma_k,X_{k+1}\rangle=0$，有
+
+$$
+\langle D_k,P-Y_{k+1}\rangle
+=\langle\Gamma_k,Y_{k+1}-P\rangle
+\le \|\Gamma_k\|\,\|Y_{k+1}-X_{k+1}\|.
+$$
+
+$X_k$、$X_{k+1}$ 和 $g_k$ 都有界，因此 $\|\Gamma_k\|\le C(1+\|y\|_2)$，其中 $C$ 与 $k$ 无关。修复距离最多是 $C_A\varepsilon_k/(1+\|y\|_2)$。相乘时分母抵消乘子的增长，于是存在误差 $\delta_k=CC_A\varepsilon_k$，使得
+
+$$
+\langle D_k,P-Y_{k+1}\rangle\le \delta_k
+\quad\text{对所有 }P\in U.
+$$
+
+这就是第三章需要的近似法锥条件。第二章的归一化分母正是在这里发挥作用。
+
+### 先证明下降，再把不等式传到极限
+
+在上式取 $P=Y_k$。把含 $X_{k+1}-X_k$ 的内积用平方差展开，再用 $L_f$ 光滑性分别上界 $f(Y_{k+1})$、下界 $f(Y_k)$。两个光滑性不等式都在 $X_k$ 展开，因而共用梯度 $g_k$。具体地，
+
+$$
+\begin{aligned}
+\langle g_k,Y_{k+1}-Y_k\rangle
+&\le \delta_k+\gamma\langle X_{k+1}-X_k,Y_k-Y_{k+1}\rangle\\
+&=\delta_k+\frac{\gamma}{2}\bigl(
+\|Y_k-X_k\|^2+\|Y_{k+1}-X_{k+1}\|^2\\
+&\hspace{8em}-\|Y_k-X_{k+1}\|^2-\|Y_{k+1}-X_k\|^2\bigr),\\
+f(Y_{k+1})-f(Y_k)
+&\le \langle g_k,Y_{k+1}-Y_k\rangle
++\frac{L_f}{2}\bigl(\|Y_{k+1}-X_k\|^2+\|Y_k-X_k\|^2\bigr).
+\end{aligned}
+$$
+
+把这两条合并，得到原文式 (2.6) 的形式
+
+$$
+\begin{aligned}
+f(Y_{k+1})-f(Y_k)
+&\le -\frac{\gamma-L_f}{2}\|Y_{k+1}-X_k\|^2
+-\frac{\gamma}{2}\|Y_k-X_{k+1}\|^2+\xi_k,\\
+\xi_k&=\delta_k+\frac{\gamma+L_f}{2}\|Y_k-X_k\|^2
++\frac{\gamma}{2}\|Y_{k+1}-X_{k+1}\|^2.
+\end{aligned}
+$$
+
+$\sum_k\xi_k$ 有限，因为修复距离受容差控制，而容差及其平方都可求和。给 $f(Y_k)$ 加上剩余误差 $\sum_{i\ge k}\xi_i$，得到一个单调下降、有下界的序列。误差尾和趋于零，所以 $f(Y_k)$ 收敛。把上面的下降式相加，还能看出两项平方距离的和有限，因此 $\|X_{k+1}-X_k\|\to0$。
+
+现在取一条 $X_{k_j}\to X_*$ 的子序列。修复距离和步长都趋于零，所以 $Y_{k_j+1}\to X_*$，且 $D_{k_j}\to-\nabla f(X_*)$。让近似法锥不等式取极限，就得到
+
+$$
+X_*\in U,\qquad
+\langle\nabla f(X_*),P-X_*\rangle\ge0
+\quad\text{对所有 }P\in U.
+$$
+
+这是 GW 的一阶驻点条件。由于 $f(Y_k)$ 收敛，所有聚点的目标值也相同。[@liang-yang-2026, 定理 2.1 与附录 A]
+
+## 命题 2.1：为什么边际残差能估计投影误差？
+
+这里比较的是同一个 $W_k$ 的两张投影。为了看出二者的关系，先把矩阵展平。固定投影中心 $w$，把等式右端记为 $q$，设
+
+$$
+x^*(w,q)=\arg\min_{Ax=q,\ x\ge0}\tfrac12\|x-w\|_2^2.
+$$
+
+候选点 $\widehat x=[w+A^\top y]_+$ 具有真实边际 $\widehat q=A\widehat x$。令 $s=\widehat x-w-A^\top y$，正部公式给出 $s\ge0$ 和 $\widehat x\odot s=0$。这组关系加上 $A\widehat x=\widehat q$，恰好是右端为 $\widehat q$ 的投影 KKT 条件。因此 $\widehat x=x^*(w,\widehat q)$。问题变成：**把等式的右端从 $\widehat q$ 改成 $r$，投影点会移动多少？**
+
+固定一种互补模式。设 $I$ 是允许有运量、对应非负乘子为零的坐标，其余坐标固定为零。允许某一格的运量和乘子同时为零，所以模式之间可以重叠。在这个模式下，KKT 条件给出
+
+$$
+A_I x_I=q,\qquad x_I-w_I\in\operatorname{range}(A_I^\top).
+$$
+
+解这两条线性关系得到
+
+$$
+x_I=w_I+A_I^\dagger(q-A_Iw_I),\qquad x_{I^c}=0,
+$$
+
+其中 $A_I^\dagger$ 是 Moore–Penrose 伪逆。于是只要模式固定，投影随 $q$ 仿射变化，变化的斜率至多为 $\|A_I^\dagger\|_2$。
+
+再让 $q$ 沿 $\widehat q$ 到 $r$ 的线段走。可达的右端集合 $A\mathbb R_+^{nm}$ 是凸的，所以线段上处处有解。对每个模式，能满足这组线性 KKT 条件的参数形成一个闭多面体，它在线段上切出一个闭区间。模式数有限，这些区间覆盖整条线段。把线段按区间端点切开，每一段都可以用一个固定模式的斜率界。把各段的改变量相加，就得到
+
+$$
+\|x^*(w,\widehat q)-x^*(w,r)\|_2
+\le \omega\|\widehat q-r\|_2,
+\qquad \omega=\max_I\|A_I^\dagger\|_2.
+$$
+
+$\omega$ 只由固定的 $A$ 决定。换回矩阵记号并代入接受判据，
+
+$$
+\boxed{\ \|X_{k+1}-Z_k\|\le \omega\|AX_{k+1}-r\|_2\le \omega\varepsilon_k.\ }
+$$
+
+这一节利用了候选点来自**同一个投影中心**的正部公式。前面的可行修复只把点搬回 $U$，这里才控制它离指定的精确投影有多远。[@liang-yang-2026, 命题 2.1 与附录 B]
+
+## 定理 2.2：为什么整个序列只收敛到一个点？
+
+### 用精确投影建立平方步长的下降
+
+精确投影 $Z_k$ 满足
+
+$$
+\langle g_k+\gamma(Z_k-X_k),P-Z_k\rangle\ge0
+\quad\text{对所有 }P\in U.
+$$
+
+从这里上界 $\langle g_k,Z_k-P\rangle$，再把 $f(Z_k)$ 和 $f(P)$ 都在 $X_k$ 作光滑性估计，可得
+
+$$
+f(Z_k)-f(P)\le
+-\frac{\gamma}{2}\|Z_k-P\|^2
+-\frac{\gamma-L_f}{2}\|Z_k-X_k\|^2
++\frac{\gamma+L_f}{2}\|P-X_k\|^2.
+$$
+
+取 $P=Z_{k-1}$。命题 2.1 告诉我们 $\|P-X_k\|\le\omega\varepsilon_{k-1}$。令 $a_0=(\gamma-L_f)/2>0$、$B=\gamma\omega^2$，得到
+
+$$
+f(Z_k)-f(Z_{k-1})
+\le -a_0\bigl(\|Z_k-Z_{k-1}\|^2+\|Z_k-X_k\|^2\bigr)
++B\varepsilon_{k-1}^2.
+$$
+
+加上误差尾和后，$f(Z_k)+B\sum_{i\ge k}\varepsilon_i^2$ 单调下降，且两项平方距离可求和。因此 $\|Z_k-X_k\|\to0$，它们共享聚点。定理 2.1 给出这些聚点的驻点性质及共同目标值 $f_*$。到这一步，我们控制住了**步长平方的总和**。要让点列成为 Cauchy 序列，下面进一步控制**步长本身的总和**。[@liang-yang-2026, 定理 2.2 第 1–2 项]
+
+### 把剩余误差放进 KL 函数
+
+取有理数 $\tau>1$，用一个标量 $t_k$ 表示还没消化的误差预算。
+
+$$
+\begin{aligned}
+t_k&=\Bigl(\tau B\sum_{i\ge k}\varepsilon_i^2\Bigr)^{1/\tau},\\
+\Psi(Z,t)&=f(Z)+\delta_U(Z)+t^\tau/\tau,\qquad t\ge0,\\
+E_k&=\Psi(Z_k,t_k)=f(Z_k)+B\sum_{i\ge k}\varepsilon_i^2.
+\end{aligned}
+$$
+
+这里 $\delta_U$ 在 $U$ 内为零，在外面为 $+\infty$，$\Psi$ 在 $t<0$ 时也取 $+\infty$。$f$ 是二次多项式，$U$ 是多面体，且 $\tau$ 有理，所以 $\Psi$ 是半代数函数，可以用原文附录 C 的一致化 KL 性质。$(Z_k,t_k)$ 的聚点集合紧致，且在这些点上 $\Psi$ 都等于 $f_*$。因此在充分靠后的迭代中，若 $E_k>f_*$，存在同一个凹函数 $\phi$，满足
+
+$$
+\phi'(E_k-f_*)\operatorname{dist}(0,\partial\Psi(Z_k,t_k))\ge1.
+$$
+
+若某轮已经等于极限值，后续 $E_k$ 不变，由下降式可知 $Z_k$ 也不再移动。以下只考虑 $E_k>f_*$ 的情形。[@liang-yang-2026, 命题 C.1 与式 (C.1)–(C.3)]
+
+### 用 KL 不等式把平方步长变成总路程
+
+设 $s_k=\|Z_k-Z_{k-1}\|$。精确投影的最优性条件给出一个 $f+\delta_U$ 在 $Z_k$ 处的次梯度
+
+$$
+V_k=\nabla f(Z_k)-\nabla f(X_k)-\gamma(Z_k-X_k).
+$$
+
+它的范数至多为 $(L_f+\gamma)\|Z_k-X_k\|$。把 $Z_{k-1}$ 插在这段距离中间，再用命题 2.1，便有
+
+$$
+\operatorname{dist}(0,\partial\Psi(Z_k,t_k))
+\le 2\gamma\bigl(s_k+\omega\varepsilon_{k-1}\bigr)+t_k^{\tau-1}.
+$$
+
+记 $d_k=\omega\varepsilon_{k-1}+t_k^{\tau-1}/(2\gamma)$，以及 $\Delta_k=\phi(E_k-f_*)-\phi(E_{k+1}-f_*)$。由 $\phi$ 的凹性，$\Delta_k\ge \phi'(E_k-f_*)(E_k-E_{k+1})$。再用 $E_k-E_{k+1}\ge a_0s_{k+1}^2$ 和 KL 不等式，
+
+$$
+s_{k+1}^2\le \frac{2\gamma}{a_0}\Delta_k(s_k+d_k).
+$$
+
+对右边用 $2\sqrt{uv}\le u+v$，就得到
+
+$$
+2s_{k+1}\le s_k+d_k+\frac{2\gamma}{a_0}\Delta_k.
+$$
+
+逐轮相加，右边的 $\sum s_k$ 可以抵消左边的一份步长和，$\sum\Delta_k$ 则首尾相消。剩下的两种误差是 $\sum\varepsilon_k$ 和 $\sum_k t_k^{\tau-1}$。把 $t_k$ 的定义代入，就得到原文式 (2.8) 对容差的两个要求。
+
+$$
+\sum_{k=0}^{\infty}\varepsilon_k<\infty,\qquad
+\sum_{k=0}^{\infty}
+\left(\sum_{i=k}^{\infty}\varepsilon_i^2\right)^{1-1/\tau}<\infty.
+$$
+
+在这个条件下，$\sum_k s_{k+1}<\infty$，$Z_k$ 是 Cauchy 序列。$X_k$ 与 $Z_k$ 的距离趋于零，所以整个实际序列也收敛到同一个驻点。[@liang-yang-2026, 定理 2.2 第 3 项与附录 C]
+
+如果选 $\varepsilon_k=(k+1)^{-\alpha}$，第一种误差可求和要求 $\alpha>1$。平方容差的尾和至多是常数乘 $k^{-(2\alpha-1)}$，所以第二种误差可求和的充分条件为 $(2\alpha-1)(1-1/\tau)>1$。例如固定 $\tau=2$，只要 $\alpha>3/2$ 就能同时满足两条。[@liang-yang-2026, 式 (2.8) 与备注 2.2]

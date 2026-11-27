@@ -1,10 +1,117 @@
 # 用边际残差控制投影精度 {#sec-ch2}
 
-设 $A\Pi=(\Pi\mathbf{1},\Pi^\top\mathbf{1})$，$r=(a,b)$，$\gamma>L_f$ 为逆步长。外层迭代先构造梯度步 $W_k=\Pi^k-\gamma^{-1}\nabla f(\Pi^k)$。内层用对偶变量 $y$ 构造 $\Pi^{k+1}=[W_k+A^*y]_+$，其中正部逐元素计算。Algorithm 1 用以下条件接受该候选点。[@liang-yang-2026, §2]
+iPG 每轮先算一张梯度步矩阵 $W_k$，然后在内层只求一组行势和列势 $y$。给定 $y$，候选耦合可以逐格算出来。候选耦合的边际残差达到要求后，就进入下一轮。
+
+## 外层给出投影中心
+
+从当前非负耦合 $\Pi^k$ 出发，先做一步梯度更新。
 
 $$
-\lVert A\Pi^{k+1}-r\rVert_2\leq
-\frac{\varepsilon_k}{1+\lVert y\rVert_2}.
+W_k=\Pi^k-\gamma^{-1}\nabla f(\Pi^k).
 $$
 
-取 $a=b=(1/2,1/2)$，$W_k=\operatorname{diag}(0.51,0.49)$，$y=0$。候选矩阵即 $W_k$，拼接边际残差的二范数为 $0.02$。用 $\varepsilon_k=0.03$ 与 $0.01$ 各判断一次是否满足阈值。
+原文 Algorithm 1 固定逆步长 $\gamma>L_f$，其中 $L_f$ 是梯度的 Lipschitz 常数。做完这一梯度步后，要在运输多面体 $U(a,b)$ 中找离 $W_k$ 最近的矩阵。这来自原文式 (2.2) 的配方。
+
+$$
+\begin{aligned}
+&\langle\nabla f(\Pi^k),\Pi-\Pi^k\rangle
++\tfrac{\gamma}{2}\|\Pi-\Pi^k\|_F^2\\
+&\qquad=\tfrac{\gamma}{2}\|\Pi-W_k\|_F^2
+-\tfrac1{2\gamma}\|\nabla f(\Pi^k)\|_F^2.
+\end{aligned}
+$$
+
+最后一项与待求的 $\Pi$ 无关，第一项只衡量它离 $W_k$ 多远。[@liang-yang-2026, 式 (2.2) 与 (2.7)]
+
+## 内层只求行势和列势 $y$
+
+用 $A$ 把矩阵的行和、列和拼起来，给定的两组边际拼成 $r=(a,b)$。行和等式各配一个乘子 $u_i$，列和等式各配一个乘子 $v_j$，合在一起就是 $y=(u,v)$。
+
+第 $(i,j)$ 格同时出现在第 $i$ 行和第 $j$ 列的和里，所以它收到的修正是 $u_i+v_j$。按下标展开，这个关系写成
+
+$$
+\begin{aligned}
+\langle y,A\Pi\rangle
+&=\sum_i u_i\sum_j\Pi_{ij}+\sum_j v_j\sum_i\Pi_{ij}\\
+&=\sum_{i,j}(u_i+v_j)\Pi_{ij}.
+\end{aligned}
+$$
+
+例如，$\Pi_{12}$ 在第一行的和里乘 $u_1$，在第二列的和里乘 $v_2$，两项合起来是 $(u_1+v_2)\Pi_{12}$。
+
+### 从投影推到对偶目标
+
+给投影目标加上边际等式的乘子项，得到第 $k$ 轮的拉格朗日函数。
+
+$$
+\mathcal L_k(\Pi,y)
+=\tfrac12\|\Pi-W_k\|_F^2-\langle y,A\Pi-r\rangle.
+$$
+
+固定 $y$ 后，在 $\Pi\ge0$ 上逐格最小化 $\mathcal L_k(\Pi,y)$。第 $(i,j)$ 格的目标展开为
+
+$$
+\begin{aligned}
+\tfrac12\bigl(\Pi_{ij}-(W_k)_{ij}\bigr)^2-(u_i+v_j)\Pi_{ij}
+&=\tfrac12(W_k)_{ij}^{\,2}+\tfrac12\Pi_{ij}^{\,2}
+-\bigl((W_k)_{ij}+u_i+v_j\bigr)\Pi_{ij}.
+\end{aligned}
+$$
+
+- 若 $(W_k)_{ij}+u_i+v_j>0$，最小值在 $\Pi_{ij}=(W_k)_{ij}+u_i+v_j$ 取得。代回后，右侧后两项合成 $-\tfrac12((W_k)_{ij}+u_i+v_j)^2$。
+- 若 $(W_k)_{ij}+u_i+v_j\le0$，最小值在 $\Pi_{ij}=0$ 取得，右侧后两项都为零。
+
+把各格取到的最优运量拼起来，就是当前 $y$ 对应的候选耦合。每格先加行势和列势，再把负值截到零。
+
+$$
+\Pi_{ij}=[(W_k)_{ij}+u_i+v_j]_+.
+$$
+
+每格的最小值是 $\tfrac12(W_k)_{ij}^{\,2}-\tfrac12[(W_k)_{ij}+u_i+v_j]_+^2$。逐格相加，再加回乘子项里的 $\langle r,y\rangle$，得到
+
+$$
+\min_{\Pi\ge0}\mathcal L_k(\Pi,y)
+=\tfrac12\|W_k\|_F^2
+-\tfrac12\sum_{i,j}[(W_k)_{ij}+u_i+v_j]_+^2+\langle r,y\rangle.
+$$
+
+对偶要对 $y$ 最大化这个值。去掉与 $y$ 无关的 $\tfrac12\|W_k\|_F^2$，再取负号改为最小化，就得到内层最终要解的凸优化问题。[@liang-yang-2026, 式 (2.1) 与 (2.5)]
+
+$$
+\min_y\ g_k(y),
+\qquad
+g_k(y)=\tfrac12\sum_{i,j}[(W_k)_{ij}+u_i+v_j]_+^2-\langle r,y\rangle.
+$$
+
+## 梯度就是边际残差，够小就停
+
+因为 $\tfrac12[s]_+^2$ 的导数是 $[s]_+$，对 $u_i$ 求偏导时，把候选耦合第 $i$ 行加起来，再减去 $a_i$。对 $v_j$ 求偏导时，把第 $j$ 列加起来，再减去 $b_j$。拼起来就是
+
+$$
+\nabla g_k(y)=A\Pi-r.
+$$
+
+普通对偶梯度步沿梯度的反方向调势。比如某行的质量太多，就调低对应的行势。
+
+Algorithm 1 检查的是梯度大小，也就是候选矩阵的边际残差。满足原文式 (2.3) 后，把当前候选 $\Pi$ 记为 $\Pi^{k+1}$。
+
+$$
+\|\nabla g_k(y)\|_2
+=\|A\Pi-r\|_2
+\le\frac{\varepsilon_k}{1+\|y\|_2}.
+$$
+
+$\varepsilon_k$ 是外层给的误差预算。乘子大时，允许的残差更小，因为第三章要控制乘子大小与修复误差的乘积。精确投影存在对应的对偶最优解，那里梯度为零。若内层迭代收敛到这样的乘子，任意正的 $\varepsilon_k$ 都能在有限步内达标。取 $\varepsilon_k=0$ 时，这一轮要求精确投影。[@liang-yang-2026, 式 (2.3) 与备注 2.1]
+
+## 手算一次接受判据
+
+取 $a=b=(1/2,1/2)$、$W_k=\operatorname{diag}(0.51,0.49)$、$y=0$。候选矩阵就是 $W_k$，行和、列和都是 $(0.51,0.49)$，因此
+
+$$
+AW_k-r=(0.01,-0.01,0.01,-0.01)^\top,\qquad
+\|\nabla g_k(0)\|_2=0.02.
+$$
+
+此时分母为 $1$。若 $\varepsilon_k=0.03$，这一轮接受 $W_k$。若 $\varepsilon_k=0.01$，就继续调势。
+
+作者代码用上一轮的对偶势热启动，残差阈值更严，为 $\varepsilon_k/(6+\|y\|_2)$。内层达到迭代上限时，仍要比较返回点的残差和阈值。实验也使用了自适应外层步长，读收敛证明时对应的是固定 $\gamma>L_f$ 的算法设置。[@liang-yang-2026, §3 与附录 E.2]

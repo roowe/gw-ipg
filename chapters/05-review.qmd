@@ -13,7 +13,7 @@
 | 题 | 核对点 |
 | --- | --- |
 | 1 | 两域内部成本与各自边际。固定行列和给出两个常数项。见 @sec-ch1。 |
-| 2 | 对 $W_k+A^*y$ 取逐元素正部，再比较拼接残差与 $\varepsilon_k/(1+\lVert y\rVert_2)$。见 @sec-ch2。 |
+| 2 | 第 $(i,j)$ 格取 $[(W_k)_{ij}+u_i+v_j]_+$，再比较拼接残差与 $\varepsilon_k/(1+\lVert y\rVert_2)$。见 @sec-ch2。 |
 | 3 | 前者给出聚点驻性，后者用额外的容差尾和条件与 KL 论证得到整序列收敛。见 @sec-ch3。 |
 | 4 | 论文用拼接向量的二范数，日志用两个二范数的和。读每次投影的残差是否达标，或汇总标志 `all_projections_converged`。见 @sec-ch4。 |
 | 5 | 核对上游 `paper_presets.json` 与 `docs/review_notes.md`。记录损失、可行性、FOS、LTA，并保存种子和容差配置。 |
