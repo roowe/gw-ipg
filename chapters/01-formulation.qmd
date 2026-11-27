@@ -88,10 +88,64 @@ $$
 
 ## 等价的优化目标
 
-在固定行和与列和的可行域上，最小化总损失只需最大化交叉项 $\mathbb E_\Pi[D_XD_Y]$。对称距离矩阵下，论文式 (1.2) 把这一步写成最小化
+在固定行和与列和的可行域上，前两项都是常数。总损失等于这两个常数之和减去两倍交叉项，所以最小化总损失等价于最大化 $\mathbb E_\Pi[D_XD_Y]$。
+
+### 把交叉项写成矩阵内积
+
+先固定第一次抽到的配对 $(x_i,y_j)$，把第二次抽到的所有配对加起来。
+
+$$
+\mathbb E_\Pi[D_XD_Y]
+=\sum_{i,j}\Pi_{ij}
+  \underbrace{\sum_{i',j'}(C_X)_{ii'}\,\Pi_{i'j'}\,(C_Y)_{jj'}}
+             _{(C_X\Pi C_Y^\top)_{ij}}.
+$$
+
+括号下方的矩阵乘积来自下标顺序。$C_X$ 从 $i$ 走到 $i'$，$\Pi$ 从 $i'$ 走到 $j'$，最后需要从 $j'$ 走到 $j$。距离乘积里的目标域因子是 $(C_Y)_{jj'}$，恰好等于 $(C_Y^\top)_{j'j}$。因此，交叉项就是把 $C_X\Pi C_Y^\top$ 和 $\Pi$ 对应格子的乘积加起来，也就是矩阵内积 $\langle C_X\Pi C_Y^\top,\Pi\rangle$。
+
+距离对称意味着 $d_Y(y_j,y_{j'})=d_Y(y_{j'},y_j)$，所以 $C_Y^\top=C_Y$。这一步便把交叉项写成 $\langle C_X\Pi C_Y,\Pi\rangle$。取负号，把最大化改写成最小化，就得到论文式 (1.2) 的目标函数
 
 $$
 f(\Pi)=-\langle C_X\Pi C_Y,\Pi\rangle.
 $$
 
-对称成本矩阵下，$\nabla f(\Pi)=-2C_X\Pi C_Y$，梯度的 Lipschitz 常数可取 $2\lVert C_X\rVert_2\lVert C_Y\rVert_2$。复习时，从四重求和推导这些式子，并指出哪一步使用了边际约束。
+### 为什么梯度里有系数 $2$
+
+内积的左右两边都含有 $\Pi$。给 $\Pi$ 一个小改动 $H$，展开 $f(\Pi+H)$。把只含一次 $H$ 的两项取出来，就是一阶变化
+
+$$
+-\langle C_XH C_Y,\Pi\rangle
+-\langle C_X\Pi C_Y,H\rangle.
+$$
+
+先把第一项的内积按格子展开。每个 $(C_XHC_Y)_{ij}$ 乘上 $\Pi_{ij}$，再对 $i,j$ 求和。把同一个 $H_{k\ell}$ 的系数收在一起，得到
+
+$$
+\begin{aligned}
+\langle C_XHC_Y,\Pi\rangle
+&=\sum_{i,j}\sum_{k,\ell}
+  (C_X)_{ik}H_{k\ell}(C_Y)_{\ell j}\Pi_{ij}\\
+&=\sum_{k,\ell}H_{k\ell}
+  \left(\sum_{i,j}(C_X)_{ik}\Pi_{ij}(C_Y)_{\ell j}\right).
+\end{aligned}
+$$
+
+要把括号里的和写成矩阵乘法，下标要按 $k\to i\to j\to\ell$ 接起来。
+
+- 左边的因子需要用第 $k$ 行、第 $i$ 列，所以把 $(C_X)_{ik}$ 写成 $(C_X^\top)_{ki}$。
+- 右边的因子需要用第 $j$ 行、第 $\ell$ 列，所以把 $(C_Y)_{\ell j}$ 写成 $(C_Y^\top)_{j\ell}$。
+
+这样，括号里的和就是 $(C_X^\top\Pi C_Y^\top)_{k\ell}$。它和 $H_{k\ell}$ 逐格相乘再求和，得到
+
+$$
+\langle C_XHC_Y,\Pi\rangle
+=\langle H,C_X^\top\Pi C_Y^\top\rangle.
+$$
+
+现在才用到对称性。当 $C_X$ 和 $C_Y$ 都对称时，右边的两个转置可以去掉。一阶变化中的两个内积于是相同，合起来是 $-2\langle C_X\Pi C_Y,H\rangle$。梯度就是这个内积中与 $H$ 相乘的矩阵
+
+$$
+\nabla f(\Pi)=-2C_X\Pi C_Y.
+$$
+
+梯度的 Lipschitz 常数可取 $2\lVert C_X\rVert_2\lVert C_Y\rVert_2$。复习时，标出哪一步用到了固定边际，哪一步用到了距离矩阵的对称性。
