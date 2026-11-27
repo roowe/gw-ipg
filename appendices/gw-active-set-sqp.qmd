@@ -1,0 +1,23 @@
+# 活跃集与信赖域 SQP {#sec-gw-sqp}
+
+## 在当前可行面上找方向
+
+令 $x=\operatorname{vec}(\Pi)$，$Ax=d$ 表示边际等式，$x\ge0$ 表示运量非负。目标取 $f(\Pi)=-\langle \Pi,C_X\Pi C_Y\rangle$。由于 $f$ 是二次函数，在可行点 $x$ 处用精确 Hessian 和完整原约束写出的 SQP 子问题，只是把原 GW 问题平移到步长变量上。
+
+工作集方法暂时固定一部分零运量格。设 $W$ 是这些格子的下标，$H=\nabla^2 f$，在半径 $\Delta$ 的信赖域内求方向 $h$。
+
+$$
+\min_h \quad \nabla f(x)^\top h+\tfrac12 h^\top Hh,
+\qquad
+Ah=0,\quad h_W=0,\quad x+h\ge0,\quad \|h\|_2\le\Delta.
+$$
+
+$Ah=0$ 保留边际。把 $h$ 改写成矩阵 $D$，Hessian 与方向的乘积就是 $-2C_XDC_Y$。可以用截断 CG 在工作子空间里求方向，遇到负曲率时走到信赖域或非负约束的边界。主要开销来自 Hessian 乘积和工作子空间投影。 [Gould–Toint，非凸 QP 的工作集方法](https://www.numerical.rl.ac.uk/media/people/nick-gould/GoulToin02_appnummath.pdf)
+
+## 什么时候释放零格？
+
+一步走到边界后，可以把新降到零的格子加入工作集。工作子空间里找不到下降方向时，还要用乘子或约化梯度检查是否该释放零格。退化时可能需要成组释放。比如[附录 B 的六格例子](gw-ideas.qmd#sec-gw-six-cycle-example)，正运量格连成一棵树，固定全部零格后，满足边际约束的方向只有零方向。只检查当前面会漏掉已知的下降方向。
+
+## 小规模初探
+
+用解析梯度和 SciPy SLSQP 做准牛顿对照，去掉一条冗余边际等式。单线程、每例三次取中位数。附录 B 的例子中，SLSQP 和 POT FW 都把完整损失从 $344/121$ 降到 $180/121$。现有 6 个 12 节点样本里，两种方法的最终损失各胜 2 个、打平 2 个，FW gap 都不超过 $2.8\times10^{-12}$。SLSQP 耗时约 20–42 ms，FW 约 0.15–0.24 ms。利用 GW 稀疏支持的工作集方案还有待单独测试。 [SciPy SLSQP](https://docs.scipy.org/doc/scipy/reference/optimize.minimize-slsqp.html)

@@ -1,0 +1,41 @@
+# 原始–对偶内点法 {#sec-gw-ipm}
+
+## 在严格正的耦合上走 Newton 步
+
+令 $x=\operatorname{vec}(\Pi)$，目标取 $f(\Pi)=-\langle \Pi,C_X\Pi C_Y\rangle$。对 $Ax=d$ 保留一组独立的边际等式即可。正边际下，独立耦合 $\Pi_0=ab^\top$ 是严格正的可行初值。
+
+设 $y$ 为等式乘子，$w$ 为非负约束的乘子。原始–对偶内点法保持 $x,w>0$，用障碍参数 $\mu>0$ 替代零互补条件，求下面的方程。
+
+$$
+\nabla f(x)+A^\top y-w=0,\qquad
+Ax=d,\qquad x\odot w=\mu\boldsymbol 1.
+$$
+
+记这三个方程的残差依次为 $r_d,r_p,r_c$，其中 $r_c=x\odot w-\mu\boldsymbol 1$。设 $X=\operatorname{diag}(x)$、$W=\operatorname{diag}(w)$，消去乘子步 $\Delta w$ 后得到
+
+$$
+\begin{pmatrix}
+H+X^{-1}W & A^\top\\
+A & 0
+\end{pmatrix}
+\begin{pmatrix}\Delta x\\ \Delta y\end{pmatrix}
+=-\begin{pmatrix}r_d+X^{-1}r_c\\r_p\end{pmatrix}.
+$$
+
+这里 $H=\nabla^2 f$。Hessian 乘向量可以通过矩阵式 $-2C_XDC_Y$ 计算，$A$ 和 $A^\top$ 分别对应求和与广播。主要成本在于解这组鞍点方程。接近稀疏耦合时，$\operatorname{diag}(w/x)$ 也可能出现很大的尺度差异。
+
+## 非凸性如何影响 Newton 步？
+
+障碍项提供正的对角修正，GW 的负曲率仍可能影响 Newton 系统的惯性。Ipopt 使用惯性修正、滤子线搜索与可行性恢复来决定和接受步长。所得解用局部最优性条件衡量。 [Wächter–Biegler，§2–3](https://optimization-online.org/wp-content/uploads/2004/03/836.pdf)
+
+## 小规模初探
+
+用 SciPy 的 $\texttt{trust-constr}$ 做信赖域型内点法对照，传入稀疏边际矩阵和精确 Hessian 乘积。复用现有 12 对小图和 $ab^\top$ 初始化，单线程每例一次。24 节点、5% 边翻转组三个种子的中位数如下。
+
+| 方法 | 耗时（ms） | 完整 GW 损失 | FW gap |
+| --- | ---: | ---: | ---: |
+| POT FW（已有基线） | 0.33 | 0.05625 | 0 |
+| $\texttt{trust-constr}$，$\texttt{gtol}=10^{-9}$ | 123 | 0.04727 | $1.14\times10^{-3}$ |
+| $\texttt{trust-constr}$，$\texttt{gtol}=10^{-12}$ | 135 | 0.04590 | $5.88\times10^{-5}$ |
+
+这三组跑到了不同的损失和一阶精度。SciPy 的梯度容差和外部 FW gap 衡量的是不同条件。后续对照可同时记录 FW gap、最终障碍参数和 CG 次数。 [SciPy trust-constr](https://docs.scipy.org/doc/scipy/reference/optimize.minimize-trustconstr.html)

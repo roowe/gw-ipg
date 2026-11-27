@@ -17,6 +17,9 @@ book:
   appendices:
     - appendices/optimal-transport.qmd
     - appendices/gw-ideas.qmd
+    - appendices/gw-augmented-lagrangian.qmd
+    - appendices/gw-active-set-sqp.qmd
+    - appendices/gw-interior-point.qmd
 
 lang: zh-Hans
 bibliography: references.bib
