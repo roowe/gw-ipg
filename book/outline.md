@@ -8,12 +8,13 @@
 | 4 代码与实验 | `chapters/04-reproduction.qmd` | §3，附录 D–E | 跑通小例子，核对一次预设和论文口径 |
 | 5 闭卷复习 | `chapters/05-review.qmd` | §1–3，附录 A–E | 回答后核对公式、假设和实现诊断 |
 
-## 附录
+## 相关文献
 
-| 附录 | 内容 |
+| 编号 | 内容 |
 | --- | --- |
 | A | [普通最优传输](../appendices/optimal-transport.qmd) |
 | B | [GW 求解想法](../appendices/gw-ideas.qmd) |
-| C | [平滑近端增广拉格朗日法](../appendices/gw-augmented-lagrangian.qmd) |
-| D | [活跃集与信赖域 SQP](../appendices/gw-active-set-sqp.qmd) |
-| E | [原始–对偶内点法](../appendices/gw-interior-point.qmd) |
+| C | [Frank–Wolfe 与 EMD](../appendices/gw-frank-wolfe.qmd) |
+| D | [平滑近端增广拉格朗日法](../appendices/gw-augmented-lagrangian.qmd) |
+| E | [活跃集与信赖域 SQP](../appendices/gw-active-set-sqp.qmd) |
+| F | [原始–对偶内点法](../appendices/gw-interior-point.qmd) |

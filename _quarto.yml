@@ -17,11 +17,17 @@ book:
   appendices:
     - appendices/optimal-transport.qmd
     - appendices/gw-ideas.qmd
+    - appendices/gw-frank-wolfe.qmd
     - appendices/gw-augmented-lagrangian.qmd
     - appendices/gw-active-set-sqp.qmd
     - appendices/gw-interior-point.qmd
 
 lang: zh-Hans
+language:
+  section-title-appendices: 相关文献
+  crossref-apx-prefix: 相关文献
+crossref:
+  appendix-title: 相关文献
 bibliography: references.bib
 
 format:
@@ -34,6 +40,9 @@ format:
     geometry: [margin=20mm]
     classoption: [oneside, openany, fontset=fandol]
     pdf-engine: xelatex
+    include-in-header:
+      text: |
+        \ctexset{appendix/name={相关文献\space,}}
     csl: assets/gb-t-7714-2015-numeric.csl
     link-citations: true
   epub:

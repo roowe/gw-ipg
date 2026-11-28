@@ -1,0 +1,202 @@
+# Frank–Wolfe 与 EMD {#sec-gw-fw-convergence}
+
+从可行耦合 $\Pi^0\in U(a,b)$ 开始。每轮用 EMD 精确解线性 OT，再在当前表和 EMD 返回的表之间做精确线搜索。平方损失 GW 的目标 $f$ 是二次函数，其梯度在运输多面体上 Lipschitz 连续。这些条件足以证明，每轮的 FW gap 趋于零，任意聚点都是一阶驻点。[Lacoste-Julien 2016，算法 1 与定理 1](https://arxiv.org/pdf/1607.00345#page=2)
+
+## EMD 给出了什么方向？
+
+令 $G_k=\nabla f(\Pi^k)$。EMD 把这个梯度当作成本，求出
+
+$$
+S_k\in\arg\min_{P\in U(a,b)}\langle G_k,P\rangle,
+\qquad D_k=S_k-\Pi^k.
+$$
+
+因为 $\Pi^k$ 也在候选集合里，$\langle G_k,S_k\rangle\le\langle G_k,\Pi^k\rangle$。两者的成本差就是 FW gap，
+
+$$
+g_k=\langle G_k,\Pi^k-S_k\rangle
+=\max_{P\in U(a,b)}\langle G_k,\Pi^k-P\rangle\ge0.
+$$
+
+从 $\Pi^k$ 朝 $P$ 走的起步斜率是 $\langle G_k,P-\Pi^k\rangle$。所以 $-g_k$ 就是这些斜率中最小的一个，由方向 $D_k$ 取得。若 $g_k=0$，每个可行方向的起步斜率都非负，这就是一阶驻点条件。
+
+## 为什么线搜索能让 gap 趋于零？
+
+在线段 $\Pi^k+tD_k$ 上取 $0\le t\le1$，所有点都可行。精确线搜索选择使原 GW 目标最小的步长，
+
+$$
+\alpha_k\in\arg\min_{0\le t\le1}f(\Pi^k+tD_k),
+\qquad \Pi^{k+1}=\Pi^k+\alpha_kD_k.
+$$
+
+平方损失下，$t\mapsto f(\Pi^k+tD_k)$ 是一条二次函数，可以比较区间端点和落在区间内的极小点来选步长。由于 $t=0$ 也是候选，$f(\Pi^{k+1})\le f(\Pi^k)$。
+
+要看具体能下降多少，对任意试探步长 $t$ 作光滑性估计，
+
+$$
+\begin{aligned}
+f(\Pi^k+tD_k)
+&\le f(\Pi^k)+t\langle G_k,D_k\rangle
++\frac{L_f}{2}t^2\|D_k\|_F^2\\
+&\le f(\Pi^k)-tg_k+\frac{C}{2}t^2.
+\end{aligned}
+$$
+
+这里 $L_f$ 是梯度的 Lipschitz 常数。运输多面体有界，所以可取一个固定的 $C>0$，让所有轮次都满足 $C\ge L_f\|D_k\|_F^2$。右边的线性项是下降量，二次项是走出这一步后需要留出的误差。
+
+现在用试探步长 $t=\min\{g_k/C,1\}$。精确线搜索选出的点至少和这个试探点一样好。若 $g_k\le C$，代入 $t=g_k/C$，可保证的下降量为
+
+$$
+tg_k-\frac{C}{2}t^2
+=\frac{g_k^2}{C}-\frac{g_k^2}{2C}
+=\frac{g_k^2}{2C}.
+$$
+
+若 $g_k>C$，试探步长为 $1$，可保证的下降量为 $g_k-C/2>C/2$。因此
+
+$$
+f(\Pi^k)-f(\Pi^{k+1})
+\ge
+\begin{cases}
+g_k^2/(2C), & g_k\le C,\\
+g_k-C/2, & g_k>C.
+\end{cases}
+$$
+
+所有轮次的损失下降量加起来，至多是初始损失与可行域上最低损失之差。$g_k>C$ 的轮次每次至少下降 $C/2$，所以只能出现有限次。之后每轮至少下降 $g_k^2/(2C)$，从而 $\sum_k g_k^2<\infty$，于是 $g_k\to0$。这一步控制的是**每一轮的一阶残差**。非凸 FW 的标准速率进一步给出，前 $T$ 轮最小的 gap 有 $O(T^{-1/2})$ 的上界。[Lacoste-Julien 2016，定理 1 与式 (8)–(12)](https://arxiv.org/pdf/1607.00345#page=3)
+
+## 为什么聚点都是驻点？
+
+任取一条收敛子序列 $\Pi^{k_j}\to\Pi^*$。可行域是闭的，所以 $\Pi^*$ 可行。对任意可行表 $P$，FW gap 的最大值定义给出
+
+$$
+\langle\nabla f(\Pi^{k_j}),P-\Pi^{k_j}\rangle\ge -g_{k_j}.
+$$
+
+左边由梯度连续性趋于 $\langle\nabla f(\Pi^*),P-\Pi^*\rangle$，右边趋于零。因此
+
+$$
+\langle\nabla f(\Pi^*),P-\Pi^*\rangle\ge0
+\qquad\text{对所有 }P\in U(a,b).
+$$
+
+这就是一阶驻点条件。因为选的是任意收敛子序列，所以结论对每个聚点都成立。
+
+## 和 iPG 的整序列收敛对照
+
+|  | FW + 精确 EMD + 精确线搜索 | iPG |
+| --- | --- | --- |
+| 每轮求什么 | 线性 OT，再沿可行线段挑步长 | 近似求欧氏投影，按边际残差验收 |
+| 哪个量下降 | 可行迭代的原损失 $f(\Pi^k)$ | 精确投影的损失加误差尾和 $E_k$ |
+| 怎样得到驻点 | FW gap 趋零，沿子序列取极限 | 投影误差趋零，再用一阶最优性条件 |
+| 怎样控制整串矩阵 | 上面的证明保证每个聚点是驻点。若要证明所有轮次趋向同一个点，还需要额外论证 | 在式 (2.8) 的容差条件下，用 KL 证明精确投影的总步长有限，再把收敛传给实际迭代 |
+
+差别在于两边求和控制的量。FW 在上面的证明里得到 $\sum_k g_k^2<\infty$，因此每轮越来越接近一阶驻性。iPG 的整序列证明进一步得到 $\sum_k\|Z_{k+1}-Z_k\|_F<\infty$，直接控制任意两个靠后轮次之间的距离。见 @sec-ch3。[@liang-yang-2026, 定理 2.2 与附录 C]
+
+## 方向条件怎样让 KL 控制总步长？ {#sec-gw-fw-kl}
+
+设 $U=U(a,b)$，再记
+
+$$
+\rho_k=\operatorname{dist}\bigl(0,\nabla f(\Pi^k)+N_U(\Pi^k)\bigr).
+$$
+
+$N_U(\Pi^k)$ 是可行域在当前表处的法锥。$\rho_k$ 是给目标梯度加上一条可行域的法向量后，能得到的最小长度。$\rho_k=0$ 对应一阶驻点。这就是第三章用在 KL 不等式里的那类残差。下面规定，遇到 $g_k=0$ 就停在当前驻点。
+
+假设从某一轮起，每个非零 FW 方向 $D_k=S_k-\Pi^k$ 都满足同一个下界
+
+$$
+\frac{g_k}{\|D_k\|_F}\ge c\rho_k,\qquad c>0.
+$$
+
+左边是沿 FW 方向每走一单位距离能取得的一阶下降。这个条件要求它至少保留一阶残差的固定比例。
+
+先把实际降幅和这一步联系起来。因为 GW 目标是二次的，沿 FW 方向可以写成
+
+$$
+f(\Pi^k+tD_k)=f(\Pi^k)-tg_k+b_kt^2.
+$$
+
+当 $g_k>0$，起步斜率为负，所以线搜索选出的 $\alpha_k>0$。如果 $\alpha_k<1$，极小点处的导数 $-g_k+2b_k\alpha_k$ 等于零。如果 $\alpha_k=1$，极小点在右端，导数小于或等于零。两种情况都给出 $2b_k\alpha_k\le g_k$，于是
+
+$$
+f(\Pi^k)-f(\Pi^{k+1})
+=\alpha_k\bigl(g_k-b_k\alpha_k\bigr)
+\ge\frac{\alpha_kg_k}{2}
+\ge\frac{c}{2}\rho_k\|\Pi^{k+1}-\Pi^k\|_F.
+$$
+
+最后一步用了方向条件，以及实际走过的距离是 $\alpha_k\|D_k\|_F$。
+
+再用 KL 消去 $\rho_k$。$f$ 是二次多项式，$U$ 是多面体，所以 $f+\delta_U$ 具备 KL 性质。损失单调趋于 $f_*$，所有聚点的损失都等于 $f_*$。可以像 @sec-ch3 一样在聚点集合附近用同一个 $\phi$。若损失已经等于 $f_*$，正的 gap 会产生严格下降，和 $f_*$ 是下降序列的极限矛盾，所以这时可以按 $g_k=0$ 停机。[半代数函数的 KL 性质与一致化引理](https://bolte.perso.math.cnrs.fr/BST2013.pdf)
+
+对于其余靠后的轮次，记 $e_k=f(\Pi^k)-f_*>0$。由 $\phi$ 的凹性和 KL 不等式 $\phi'(e_k)\rho_k\ge1$，
+
+$$
+\begin{aligned}
+\phi(e_k)-\phi(e_{k+1})
+&\ge\phi'(e_k)\bigl(f(\Pi^k)-f(\Pi^{k+1})\bigr)\\
+&\ge\frac{c}{2}\underbrace{\phi'(e_k)\rho_k}_{\ge1}
+\|\Pi^{k+1}-\Pi^k\|_F\\
+&\ge\frac{c}{2}\|\Pi^{k+1}-\Pi^k\|_F.
+\end{aligned}
+$$
+
+从某个足够靠后的 $K$ 开始加到 $N$。左边只有首尾两项，所以
+
+$$
+\sum_{k=K}^{N}\|\Pi^{k+1}-\Pi^k\|_F
+\le\frac{2}{c}\bigl[\phi(e_K)-\phi(e_{N+1})\bigr]
+\le\frac{2}{c}\phi(e_K).
+$$
+
+令 $N$ 趋于无穷就得到总步长有限。此后任意两轮的距离都受剩余路程控制，整串耦合收敛。前面已经证明每个聚点都是驻点，所以这个极限是驻点。
+
+## 普通 FW + EMD 为什么卡在方向条件？
+
+EMD 最大化的是总的一阶下降 $g_k$，不同候选方向的长度也参与了这个量。对任何 $n\in N_U(\Pi^k)$，可行方向满足 $\langle n,D_k\rangle\le0$，所以
+
+$$
+g_k=\langle-\nabla f(\Pi^k)-n,D_k\rangle+\langle n,D_k\rangle
+\le \|\nabla f(\Pi^k)+n\|_F\|D_k\|_F.
+$$
+
+在所有 $n$ 中取最小范数，得 $g_k/\|D_k\|_F\le\rho_k$。KL 推导中需要的恰好是相反方向的估计，即这个比值至少是 $\rho_k$ 的某个正比例。
+
+用一个 $2\times3$ 的平方损失 GW 例子看这个比值怎样变小。源边际为 $(1/4,3/4)$，两个源点的平方距离为 $1$。目标边际 $b$ 为均匀分布，三个目标的位置是 $-1,0,1$，成本 $C_Y$ 为平方欧氏距离。用列向量 $z$ 表示运输表的第一行，第二行由 $b-z$ 决定。取
+
+$$
+z=\bigl(1/8-\epsilon/2,\ \epsilon,\ 1/8-\epsilon/2\bigr)^\top,
+\qquad 0<\epsilon<1/4.
+$$
+
+由 $f=-\langle C_X\Pi C_Y,\Pi\rangle$，用 $z$ 表示的目标是 $-2z^\top C_Y(b-z)$，梯度为 $C_Y(4z-2b)$。代入上面的 $z$，三个梯度分量的形式是 $(w,w+1,w)$，其中 $w=-4/3-4\epsilon$。也就是说，两侧目标在线性化后一样便宜，中间目标贵 $1$。EMD 可以返回第一行为 $(1/4,0,0)$ 的极点，线性成本因此少了 $\epsilon$，即 $g_k=\epsilon$。
+
+当 $\epsilon\to0$，该 FW 方向的第一行趋于 $(1/8,0,-1/8)$，第二行与第一行相反，所以方向长度趋于 $1/4$。于是单位长度的下降斜率 $\epsilon/\|D_k\|_F$ 趋于零。
+
+对每个 $\epsilon>0$，当前表每格都为正，允许沿四格方向 $H$ 小幅正负移动。取 $H$ 的第一行为 $(1,-1,0)$，第二行为它的相反数，便有 $\|H\|_F=2$、$\langle\nabla f(\Pi),H\rangle=-1$。每条法向量 $n$ 都与 $H$ 垂直，因为 $H$ 和 $-H$ 都是可行方向。于是 Cauchy–Schwarz 给出 $1=|\langle\nabla f(\Pi)+n,H\rangle|\le2\|\nabla f(\Pi)+n\|_F$，即 $\rho_k\ge1/2$。因此，统一的方向下界需要关于算法实际轨迹的额外论证。这个例子本身属于下面的凹情形，还可以通过满步来证明有限终止。
+
+如果希望从选方向的规则上得到这个下界，可以考察 away-step 或 pairwise FW。已有分析在多面体上证明了这些变体的方向条件，再配合相应的步长机制使用 KL。[Rinaldi 与 Zeffiro，命题 3.1 与 §4.3.2](https://arxiv.org/abs/2012.12737)
+
+## 两侧都是平方欧氏距离时，为什么有限步到驻点？
+
+沿任意可行方向 $H$，其行和、列和都为零。记两侧点的坐标矩阵为 $Q_X,Q_Y$，每行是一个点的坐标。记 $J_X,J_Y$ 为两侧的中心化矩阵，例如 $J_X=I-\mathbf 1\mathbf 1^\top/n$。行列和为零给出 $J_XH=H$、$HJ_Y=H$。
+
+平方距离展开为 $\|x_i-x_{i'}\|^2=\|x_i\|^2+\|x_{i'}\|^2-2x_i^\top x_{i'}$。对距离矩阵在两侧乘中心化矩阵，前两项都被消去，所以
+
+$$
+J_XC_XJ_X=-2(J_XQ_X)(J_XQ_X)^\top,\qquad
+J_YC_YJ_Y=-2(J_YQ_Y)(J_YQ_Y)^\top.
+$$
+
+计算 $\langle C_XHC_Y,H\rangle$ 时，由于 $H=J_XHJ_Y$，可以把两个成本矩阵换成它们中心化后的形式。代入后，按迹的循环性质重排因子，得到
+
+$$
+\langle C_XHC_Y,H\rangle
+=4\operatorname{tr}\bigl((Q_X^\top H Q_Y)^\top(Q_X^\top H Q_Y)\bigr)
+=4\|Q_X^\top H Q_Y\|_F^2\ge0.
+$$
+
+因此 $f(\Pi+tH)$ 的二次项系数为 $-\langle C_XHC_Y,H\rangle\le0$，沿可行线段是凹函数。取 $H=D_k$，起步斜率为 $-g_k$。如果 $g_k>0$，起步斜率已经是负的，凹性又使后面的斜率只会更小，因此整条线段上损失严格下降，精确线搜索取满步 $\alpha_k=1$，直接到达 $S_k$。
+
+假设 EMD 每次选择一个最优极点，并且算法在 $g_k=0$ 时停机。只要还没停，满步之后就到达一个损失严格更低的极点。运输多面体只有有限多个极点，同一个极点无法在严格下降中再次出现，所以若继续迭代，有限步内就会遇到 $g_k=0$。此时按 FW gap 的定义，返回的耦合是一阶驻点。

@@ -215,4 +215,4 @@ $$
 
 ## 从一般约束优化出发
 
-平方损失 GW 是目标非凸、约束线性的二次规划。除了基于回路的更新，还可以考虑[平滑近端增广拉格朗日法](gw-augmented-lagrangian.qmd)、[活跃集与信赖域 SQP](gw-active-set-sqp.qmd)、[原始–对偶内点法](gw-interior-point.qmd)。
+平方损失 GW 是目标非凸、约束线性的二次规划。除了基于回路的更新，还可以用 Frank–Wolfe 每轮解一个线性 OT，见 @sec-gw-fw-convergence。其他路线包括[平滑近端增广拉格朗日法](gw-augmented-lagrangian.qmd)、[活跃集与信赖域 SQP](gw-active-set-sqp.qmd)和[原始–对偶内点法](gw-interior-point.qmd)。
