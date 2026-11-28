@@ -149,6 +149,25 @@ window.Quarto = {
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="../">Gromov–Wasserstein 最优传输</a> 
+        <div class="sidebar-tools-main">
+    <div class="dropdown">
+      <a href="" title="Download" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Download"><i class="bi bi-download"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item sidebar-tools-main-item" href="../gw-ipg-study.pdf">
+              <i class="bi bi-file-pdf pe-1"></i>
+            Download PDF
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item sidebar-tools-main-item" href="../gw-ipg-study.epub">
+              <i class="bi bi-journal pe-1"></i>
+            Download ePub
+            </a>
+          </li>
+      </ul>
+    </div>
+</div>
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
@@ -251,18 +270,29 @@ window.Quarto = {
     <h2 id="toc-title">目录</h2>
    
   <ul>
-  <li><a href="#定理-2.1为什么聚点都是驻点" id="toc-定理-2.1为什么聚点都是驻点" class="nav-link active" data-scroll-target="#定理-2.1为什么聚点都是驻点"><span class="header-section-number">3.1</span> 定理 2.1：为什么聚点都是驻点？</a>
+  <li><a href="#读证明前先分清三个概念" id="toc-读证明前先分清三个概念" class="nav-link active" data-scroll-target="#读证明前先分清三个概念"><span class="header-section-number">3.1</span> 读证明前先分清三个概念</a></li>
+  <li><a href="#证明里用到的三种矩阵" id="toc-证明里用到的三种矩阵" class="nav-link" data-scroll-target="#证明里用到的三种矩阵"><span class="header-section-number">3.2</span> 证明里用到的三种矩阵</a></li>
+  <li><a href="#定理-2.1为什么聚点都是驻点" id="toc-定理-2.1为什么聚点都是驻点" class="nav-link" data-scroll-target="#定理-2.1为什么聚点都是驻点"><span class="header-section-number">3.3</span> 定理 2.1：为什么聚点都是驻点？</a>
   <ul class="collapse">
-  <li><a href="#先把每一轮的结果修成可行点" id="toc-先把每一轮的结果修成可行点" class="nav-link" data-scroll-target="#先把每一轮的结果修成可行点"><span class="header-section-number">3.1.1</span> 先把每一轮的结果修成可行点</a></li>
-  <li><a href="#把投影公式改写成近似最优性不等式" id="toc-把投影公式改写成近似最优性不等式" class="nav-link" data-scroll-target="#把投影公式改写成近似最优性不等式"><span class="header-section-number">3.1.2</span> 把投影公式改写成近似最优性不等式</a></li>
-  <li><a href="#先证明下降再把不等式传到极限" id="toc-先证明下降再把不等式传到极限" class="nav-link" data-scroll-target="#先证明下降再把不等式传到极限"><span class="header-section-number">3.1.3</span> 先证明下降，再把不等式传到极限</a></li>
+  <li><a href="#先把每一轮的结果修成可行点" id="toc-先把每一轮的结果修成可行点" class="nav-link" data-scroll-target="#先把每一轮的结果修成可行点"><span class="header-section-number">3.3.1</span> 先把每一轮的结果修成可行点</a></li>
+  <li><a href="#把投影公式改写成近似最优性不等式" id="toc-把投影公式改写成近似最优性不等式" class="nav-link" data-scroll-target="#把投影公式改写成近似最优性不等式"><span class="header-section-number">3.3.2</span> 把投影公式改写成近似最优性不等式</a></li>
+  <li><a href="#先证明下降再把不等式传到极限" id="toc-先证明下降再把不等式传到极限" class="nav-link" data-scroll-target="#先证明下降再把不等式传到极限"><span class="header-section-number">3.3.3</span> 先证明下降，再把不等式传到极限</a></li>
   </ul></li>
-  <li><a href="#命题-2.1为什么边际残差能估计投影误差" id="toc-命题-2.1为什么边际残差能估计投影误差" class="nav-link" data-scroll-target="#命题-2.1为什么边际残差能估计投影误差"><span class="header-section-number">3.2</span> 命题 2.1：为什么边际残差能估计投影误差？</a></li>
-  <li><a href="#定理-2.2为什么整个序列只收敛到一个点" id="toc-定理-2.2为什么整个序列只收敛到一个点" class="nav-link" data-scroll-target="#定理-2.2为什么整个序列只收敛到一个点"><span class="header-section-number">3.3</span> 定理 2.2：为什么整个序列只收敛到一个点？</a>
+  <li><a href="#命题-2.1为什么边际残差能估计投影误差" id="toc-命题-2.1为什么边际残差能估计投影误差" class="nav-link" data-scroll-target="#命题-2.1为什么边际残差能估计投影误差"><span class="header-section-number">3.4</span> 命题 2.1：为什么边际残差能估计投影误差？</a>
   <ul class="collapse">
-  <li><a href="#用精确投影建立平方步长的下降" id="toc-用精确投影建立平方步长的下降" class="nav-link" data-scroll-target="#用精确投影建立平方步长的下降"><span class="header-section-number">3.3.1</span> 用精确投影建立平方步长的下降</a></li>
-  <li><a href="#把剩余误差放进-kl-函数" id="toc-把剩余误差放进-kl-函数" class="nav-link" data-scroll-target="#把剩余误差放进-kl-函数"><span class="header-section-number">3.3.2</span> 把剩余误差放进 KL 函数</a></li>
-  <li><a href="#用-kl-不等式把平方步长变成总路程" id="toc-用-kl-不等式把平方步长变成总路程" class="nav-link" data-scroll-target="#用-kl-不等式把平方步长变成总路程"><span class="header-section-number">3.3.3</span> 用 KL 不等式把平方步长变成总路程</a></li>
+  <li><a href="#两张表都按同一条规则选出" id="toc-两张表都按同一条规则选出" class="nav-link" data-scroll-target="#两张表都按同一条规则选出"><span class="header-section-number">3.4.1</span> 两张表都按同一条规则选出</a></li>
+  <li><a href="#固定一组格子时边际差决定投影差" id="toc-固定一组格子时边际差决定投影差" class="nav-link" data-scroll-target="#固定一组格子时边际差决定投影差"><span class="header-section-number">3.4.2</span> 固定一组格子时，边际差决定投影差</a></li>
+  <li><a href="#格子状态改变时分段加起来" id="toc-格子状态改变时分段加起来" class="nav-link" data-scroll-target="#格子状态改变时分段加起来"><span class="header-section-number">3.4.3</span> 格子状态改变时，分段加起来</a></li>
+  </ul></li>
+  <li><a href="#定理-2.2为什么整个序列只收敛到一个点" id="toc-定理-2.2为什么整个序列只收敛到一个点" class="nav-link" data-scroll-target="#定理-2.2为什么整个序列只收敛到一个点"><span class="header-section-number">3.5</span> 定理 2.2：为什么整个序列只收敛到一个点？</a>
+  <ul class="collapse">
+  <li><a href="#用精确投影建立平方步长的下降" id="toc-用精确投影建立平方步长的下降" class="nav-link" data-scroll-target="#用精确投影建立平方步长的下降"><span class="header-section-number">3.5.1</span> 用精确投影建立平方步长的下降</a></li>
+  <li><a href="#进入-kl-之前已经证明了什么" id="toc-进入-kl-之前已经证明了什么" class="nav-link" data-scroll-target="#进入-kl-之前已经证明了什么"><span class="header-section-number">3.5.2</span> 进入 KL 之前，已经证明了什么？</a></li>
+  <li><a href="#从整序列收敛倒推证明" id="toc-从整序列收敛倒推证明" class="nav-link" data-scroll-target="#从整序列收敛倒推证明"><span class="header-section-number">3.5.3</span> 从整序列收敛倒推证明</a></li>
+  <li><a href="#kl-不等式在比较什么" id="toc-kl-不等式在比较什么" class="nav-link" data-scroll-target="#kl-不等式在比较什么"><span class="header-section-number">3.5.4</span> KL 不等式在比较什么？</a></li>
+  <li><a href="#把误差尾和写进同一个函数" id="toc-把误差尾和写进同一个函数" class="nav-link" data-scroll-target="#把误差尾和写进同一个函数"><span class="header-section-number">3.5.5</span> 把误差尾和写进同一个函数</a></li>
+  <li><a href="#用-kl-不等式估计下一步有多长" id="toc-用-kl-不等式估计下一步有多长" class="nav-link" data-scroll-target="#用-kl-不等式估计下一步有多长"><span class="header-section-number">3.5.6</span> 用 KL 不等式估计下一步有多长</a></li>
+  <li><a href="#把步长加起来" id="toc-把步长加起来" class="nav-link" data-scroll-target="#把步长加起来"><span class="header-section-number">3.5.7</span> 把步长加起来</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -289,6 +319,20 @@ window.Quarto = {
 </header>
 
 
+<section id="读证明前先分清三个概念" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="读证明前先分清三个概念"><span class="header-section-number">3.1</span> 读证明前先分清三个概念</h2>
+<p><strong>收敛</strong>说的是整串结果最后会靠近哪里。比如 <span class="math inline">\(1+\tfrac12,\,1+\tfrac13,\,1+\tfrac14,\ldots\)</span> 收敛到 <span class="math inline">\(1\)</span>。如果要求误差小于 <span class="math inline">\(0.01\)</span>，从某一项开始，后面的每一项都能一直留在这个范围内。iPG 每轮给出一张耦合矩阵，所以这里说的收敛，是后面的矩阵都能任意接近同一张矩阵。我们用 Frobenius 范数衡量两张矩阵的距离，即把各格的差平方后相加，再开平方。</p>
+<p><strong>聚点</strong>说的是挑出其中一串结果以后，能靠近哪里。比如 <span class="math inline">\(1,2,1,2,\ldots\)</span>，取第 <span class="math inline">\(1,3,5,\ldots\)</span> 项，得到一串全是 <span class="math inline">\(1\)</span> 的子序列。取第 <span class="math inline">\(2,4,6,\ldots\)</span> 项，得到一串全是 <span class="math inline">\(2\)</span> 的子序列。所以 <span class="math inline">\(1\)</span> 和 <span class="math inline">\(2\)</span> 都是聚点，而整串数仍在两者之间来回跳。对耦合矩阵也一样，只要能挑出无限多个按轮次递增的结果，并让它们越来越接近某张矩阵，这张矩阵就是一个聚点。在有限维空间里，有界序列至少有一个聚点。</p>
+<p><strong>驻点</strong>说的是在一个可行点上，沿允许的方向迈很小一步时，损失的<strong>一阶变化率</strong>是否为负。如果任何可行方向的起步斜率都大于或等于零，这个点就是一阶驻点。</p>
+<ul>
+<li>例如在 <span class="math inline">\([0,1]\)</span> 上最小化 <span class="math inline">\(f(x)=x\)</span>。在左端点 <span class="math inline">\(x=0\)</span>，可行的步只能往右，起步斜率是 <span class="math inline">\(1\)</span>，所以 <span class="math inline">\(0\)</span> 是一个带约束的驻点。</li>
+<li>再看 <span class="math inline">\(f(x)=-x^2\)</span> 在 <span class="math inline">\(x=0\)</span> 附近。起步斜率是零，二次项仍然会让损失下降。驻点条件检查到的是一阶变化。</li>
+</ul>
+<p>对 GW 而言，可行的移动要保持行和、列和及非负性。设 <span class="math inline">\(X_*\)</span> 是一张可行耦合，任取另一张可行耦合 <span class="math inline">\(P\)</span>，朝它走的方向就是 <span class="math inline">\(P-X_*\)</span>。<span class="math inline">\(\langle\nabla f(X_*),P-X_*\rangle\)</span> 是沿这个方向的起步斜率。如果对所有可行的 <span class="math inline">\(P\)</span>，这个内积都大于或等于零，<span class="math inline">\(X_*\)</span> 就是一阶驻点。</p>
+<p>因此，<strong>“每个聚点都是驻点”需要查两件事</strong>。先任意挑一条能收敛的子序列，证明它的极限满足边际和非负约束，再证明从这个极限出发，每个可行方向的起步斜率都大于或等于零。定理 2.2 还会进一步说明，满足额外的容差条件时，所有轮次最终都会靠近同一个点。</p>
+</section>
+<section id="证明里用到的三种矩阵" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="证明里用到的三种矩阵"><span class="header-section-number">3.2</span> 证明里用到的三种矩阵</h2>
 <p>我们按原文定理 2.1、命题 2.1、定理 2.2 的顺序重证。<span class="citation" data-cites="liang-yang-2026">(<a href="../references.html#ref-liang-yang-2026" role="doc-biblioref">Liang 和 Yang 2026年, 节 2</a> 与附录 A–C)</span></p>
 <p>设 <span class="math inline">\(U=U(a,b)\)</span>，两边总质量为 <span class="math inline">\(1\)</span>，逆步长固定为 <span class="math inline">\(\gamma&gt;L_f\)</span>。下面用三个名字区分同一轮里出现的矩阵。</p>
 <table class="caption-top table">
@@ -323,60 +367,147 @@ window.Quarto = {
 </tbody>
 </table>
 <p><span class="math inline">\(Y_k\)</span> 和 <span class="math inline">\(Z_k\)</span> 都是证明用的辅助点。注意 <span class="math inline">\(Z_k\)</span> 对应的是<strong>从 <span class="math inline">\(X_k\)</span> 出发的这一步</strong>，所以它和算法下一轮的 <span class="math inline">\(X_{k+1}\)</span> 配对。以下矩阵范数简记为 <span class="math inline">\(\|\cdot\|=\|\cdot\|_F\)</span>，边际向量及乘子的范数用 <span class="math inline">\(\|\cdot\|_2\)</span>。</p>
-<section id="定理-2.1为什么聚点都是驻点" class="level2" data-number="3.1">
-<h2 data-number="3.1" class="anchored" data-anchor-id="定理-2.1为什么聚点都是驻点"><span class="header-section-number">3.1</span> 定理 2.1：为什么聚点都是驻点？</h2>
-<section id="先把每一轮的结果修成可行点" class="level3" data-number="3.1.1">
-<h3 data-number="3.1.1" class="anchored" data-anchor-id="先把每一轮的结果修成可行点"><span class="header-section-number">3.1.1</span> 先把每一轮的结果修成可行点</h3>
-<p>给定非负矩阵 <span class="math inline">\(X\)</span>，先把超额的行按比例缩到目标行和，再把仍然超额的列按比例缩到目标列和。记两步一共裁掉的质量为 <span class="math inline">\(m_{\mathrm{cut}}\)</span>。</p>
-<ul>
-<li>裁行时，裁掉的正好是原始矩阵里所有行的超额之和。</li>
-<li>裁列时，每列已经受过一轮行缩放，列和只会变小或持平。此时每列能裁掉的质量，至多等于这列原来的超额。</li>
-</ul>
-<p>因此，<span class="math inline">\(m_{\mathrm{cut}}\)</span> 至多等于 <span class="math inline">\(X\)</span> 原来的行超额总量加上列超额总量。接下来把这个上界写成残差。</p>
-<p>先看行。设行超额总量为 <span class="math inline">\(E_a\)</span>、行缺额总量为 <span class="math inline">\(D_a\)</span>，两者都取非负值。行残差的 L1 范数 <span class="math inline">\(R_a\)</span> 把每行的偏差取绝对值相加，因此 <span class="math inline">\(R_a=E_a+D_a\)</span>。如果保留偏差的正负号再求和，超额和缺额会抵消一部分，留下的就是原始总质量 <span class="math inline">\(M\)</span> 减去目标总质量 <span class="math inline">\(1\)</span>，即 <span class="math inline">\(E_a-D_a=M-1\)</span>。把这两个式子相加，就得到行超额总量。列的算法相同。</p>
-<p><span class="math display">\[
-E_a=\frac{R_a+(M-1)}{2},\qquad
-E_b=\frac{R_b+(M-1)}{2}.
-\]</span></p>
-<p>记 <span class="math inline">\(R=R_a+R_b\)</span> 为行、列残差的两个 L1 范数之和，则 <span class="math inline">\(m_{\mathrm{cut}}\le E_a+E_b=R/2+M-1\)</span>。</p>
-<p>设缩放后的矩阵为 <span class="math inline">\(T\)</span>，行缺口 <span class="math inline">\(u=a-T\mathbf1_m\)</span>、列缺口 <span class="math inline">\(v=b-T^\top\mathbf1_n\)</span> 都非负，且它们的总量同为 <span class="math inline">\(m_{\mathrm{fill}}=1-M+m_{\mathrm{cut}}\)</span>。若 <span class="math inline">\(m_{\mathrm{fill}}&gt;0\)</span>，令 <span class="math inline">\(Y=T+uv^\top/m_{\mathrm{fill}}\)</span>。新增矩阵的行和为 <span class="math inline">\(u\)</span>、列和为 <span class="math inline">\(v\)</span>，一次补齐两组边际。若缺口为零，直接取 <span class="math inline">\(Y=T\)</span>。移除和补入的质量之和控制矩阵的改变量，因此</p>
-<p><span class="math display">\[
-\|Y-X\|_F\le \|Y-X\|_1
-\le m_{\mathrm{cut}}+(1-M+m_{\mathrm{cut}})
-\le R+(M-1)\le 2R.
-\]</span></p>
-<p>最后一步用到 <span class="math inline">\(M-1\le R\)</span>。把行列残差拼在一起，用 Cauchy–Schwarz 不等式得到原文引理 A.1 的量级</p>
-<p><span class="math display">\[
-\|Y-X\|\le C_A\|AX-r\|_2,\qquad C_A=2\sqrt{n+m}.
-\]</span></p>
-<p>应用到每个 <span class="math inline">\(X_k\)</span>，就得到了可行的 <span class="math inline">\(Y_k\)</span>。接受条件给出 <span class="math inline">\(\|Y_{k+1}-X_{k+1}\|\le C_A\varepsilon_k\)</span>。对初值可令 <span class="math inline">\(\varepsilon_{-1}=\|AX_0-r\|_2\)</span>，同一上界也覆盖 <span class="math inline">\(k=0\)</span> 的修复。因为 <span class="math inline">\(\sum_k\varepsilon_k&lt;\infty\)</span>，容差有界且趋于零。可行点的总质量为 1，<span class="math inline">\(Y_k\)</span> 有界，所以 <span class="math inline">\(X_k\)</span> 也有界。两者距离趋于零，共享聚点。<span class="citation" data-cites="liang-yang-2026">(<a href="../references.html#ref-liang-yang-2026" role="doc-biblioref">Liang 和 Yang 2026年</a>, 引理 A.1)</span></p>
 </section>
-<section id="把投影公式改写成近似最优性不等式" class="level3" data-number="3.1.2">
-<h3 data-number="3.1.2" class="anchored" data-anchor-id="把投影公式改写成近似最优性不等式"><span class="header-section-number">3.1.2</span> 把投影公式改写成近似最优性不等式</h3>
-<p>记 <span class="math inline">\(g_k=\nabla f(X_k)\)</span>，<span class="math inline">\(y=y^{k+1}\)</span>。为缩短后面的矩阵等式，记 <span class="math inline">\((A^*y)_{ij}=u_i+v_j\)</span>。这个算子是 <span class="math inline">\(A\)</span> 的伴随，因为把乘子项按格子加总就有 <span class="math inline">\(\langle A^*y,\Pi\rangle=\langle y,A\Pi\rangle\)</span>。于是 <span class="math inline">\(X_{k+1}=[W_k+A^*y]_+\)</span>，截断掉的负部可写成</p>
+<section id="定理-2.1为什么聚点都是驻点" class="level2" data-number="3.3">
+<h2 data-number="3.3" class="anchored" data-anchor-id="定理-2.1为什么聚点都是驻点"><span class="header-section-number">3.3</span> 定理 2.1：为什么聚点都是驻点？</h2>
+<p>实际迭代的边际允许有误差，证明先给每轮结果找一张很接近的可行耦合。然后在可行耦合上证明下降，得到相邻轮次的改动趋于零。最后，让近似最优性不等式沿任意一条收敛子序列取极限，检查它的极限是否满足上面的一阶驻点条件。</p>
+<section id="先把每一轮的结果修成可行点" class="level3" data-number="3.3.1">
+<h3 data-number="3.3.1" class="anchored" data-anchor-id="先把每一轮的结果修成可行点"><span class="header-section-number">3.3.1</span> 先把每一轮的结果修成可行点</h3>
+<p><strong>第一步，给出可行点 <span class="math inline">\(Y\)</span>。</strong> 从非负矩阵 <span class="math inline">\(X\)</span> 出发，先把超额的行缩到目标行和，再把仍超额的列缩到目标列和。缩放系数都是「目标和除以当前和」。记裁完后的矩阵为 <span class="math inline">\(T\)</span>，剩余的行、列缺口记为 <span class="math inline">\(u_i=a_i-\sum_j T_{ij}\)</span>、<span class="math inline">\(v_j=b_j-\sum_i T_{ij}\)</span>。两组缺口都非负，总量相同。</p>
 <p><span class="math display">\[
-\Gamma_k=\gamma(X_{k+1}-W_k-A^*y)\ge0,\qquad
+m_{\mathrm{fill}}=\sum_i u_i
+=1-\sum_{i,j}T_{ij}
+=\sum_j v_j.
+\]</span></p>
+<p>若 <span class="math inline">\(m_{\mathrm{fill}}&gt;0\)</span>，取 <span class="math inline">\(Y=T+uv^\top/m_{\mathrm{fill}}\)</span>。补入矩阵的第 <span class="math inline">\(i\)</span> 行和为 <span class="math inline">\(u_i\sum_j v_j/m_{\mathrm{fill}}=u_i\)</span>，第 <span class="math inline">\(j\)</span> 列同理补入 <span class="math inline">\(v_j\)</span>。若 <span class="math inline">\(m_{\mathrm{fill}}=0\)</span>，直接取 <span class="math inline">\(Y=T\)</span>。两种情况下 <span class="math inline">\(Y\)</span> 都在 <span class="math inline">\(U\)</span> 里。</p>
+<p><strong>第二步，算 <span class="math inline">\(Y\)</span> 离 <span class="math inline">\(X\)</span> 有多远。</strong> 记 <span class="math inline">\(M=\sum_{i,j}X_{ij}\)</span>，<span class="math inline">\(m_{\mathrm{cut}}=M-\sum_{i,j}T_{ij}\)</span>，<span class="math inline">\(R=\|AX-r\|_1\)</span>。<span class="math inline">\(R\)</span> 是原始行列偏差逐项取绝对值后的总和。裁行后列和只能减小，所以两次裁掉的质量至多是 <span class="math inline">\(X\)</span> 原来的行超额加列超额。用 <span class="math inline">\([s]_+=(|s|+s)/2\)</span> 算这两部分。</p>
+<p><span class="math display">\[
+\begin{aligned}
+m_{\mathrm{cut}}
+&amp;\le \sum_i\left[\sum_jX_{ij}-a_i\right]_+
+    +\sum_j\left[\sum_iX_{ij}-b_j\right]_+\\
+&amp;=\tfrac12R+M-1.
+\end{aligned}
+\]</span></p>
+<p>最后一行用了原始行偏差的带符号总和为 <span class="math inline">\(M-1\)</span>，列偏差的带符号总和也为 <span class="math inline">\(M-1\)</span>。从 <span class="math inline">\(X\)</span> 到 <span class="math inline">\(T\)</span> 只减，从 <span class="math inline">\(T\)</span> 到 <span class="math inline">\(Y\)</span> 只加。因此 <span class="math inline">\(\|X-T\|_1=m_{\mathrm{cut}}\)</span>，<span class="math inline">\(\|Y-T\|_1=m_{\mathrm{fill}}=1-M+m_{\mathrm{cut}}\)</span>。代入三角不等式，</p>
+<p><span class="math display">\[
+\begin{aligned}
+\|Y-X\|_F &amp;\le \|Y-X\|_1
+\le m_{\mathrm{cut}}+m_{\mathrm{fill}}
+=1-M+2m_{\mathrm{cut}}\\
+&amp;\le 1-M+2(\tfrac R2+M-1)
+=R+(M-1)\le 2R.
+\end{aligned}
+\]</span></p>
+<p>最后一步用到 <span class="math inline">\(M-1\le R\)</span>，因为带符号的行偏差之和至多等于取绝对值再加。接着把每个残差的绝对值乘一个 <span class="math inline">\(1\)</span>，对这两组数用 Cauchy–Schwarz 不等式。</p>
+<p><span class="math display">\[
+\begin{aligned}
+R&amp;=\sum_{\ell=1}^{n+m}|(AX-r)_\ell|\cdot 1\\
+&amp;\le
+\sqrt{\sum_{\ell=1}^{n+m}|(AX-r)_\ell|^2}\,
+\sqrt{\sum_{\ell=1}^{n+m}1^2}\\
+&amp;=\|AX-r\|_2\,\sqrt{n+m}.
+\end{aligned}
+\]</span></p>
+<p>第一个根号来自残差的平方和，第二个根号里有 <span class="math inline">\(n\)</span> 个行偏差对应的 <span class="math inline">\(1^2\)</span>，还有 <span class="math inline">\(m\)</span> 个列偏差对应的 <span class="math inline">\(1^2\)</span>。</p>
+<p>代回 <span class="math inline">\(\|Y-X\|_F\le2R\)</span>，得到引理 A.1 的误差界 <span class="math inline">\(\|Y-X\|_F\le C_A\|AX-r\|_2\)</span>，其中 <span class="math inline">\(C_A=2\sqrt{n+m}\)</span>。<span class="citation" data-cites="liang-yang-2026">(<a href="../references.html#ref-liang-yang-2026" role="doc-biblioref">Liang 和 Yang 2026年</a>, 引理 A.1)</span></p>
+<p>对每个实际迭代 <span class="math inline">\(X_k\)</span> 应用这个构造，得到可行的 <span class="math inline">\(Y_k\)</span>。接受条件给出 <span class="math inline">\(\|Y_{k+1}-X_{k+1}\|\le C_A\varepsilon_k\)</span>。对初值记 <span class="math inline">\(\varepsilon_{-1}=\|AX_0-r\|_2\)</span>。容差可求和，所以修复距离有界且趋于零。<span class="math inline">\(Y_k\)</span> 有界，因为它始终是总质量为 <span class="math inline">\(1\)</span> 的可行耦合。于是 <span class="math inline">\(X_k\)</span> 也有界，并且两串点共享聚点。</p>
+</section>
+<section id="把投影公式改写成近似最优性不等式" class="level3" data-number="3.3.2">
+<h3 data-number="3.3.2" class="anchored" data-anchor-id="把投影公式改写成近似最优性不等式"><span class="header-section-number">3.3.2</span> 把投影公式改写成近似最优性不等式</h3>
+<p>上一节已经把实际迭代 <span class="math inline">\(X_{k+1}\)</span> 修成了可行点 <span class="math inline">\(Y_{k+1}\)</span>。接下来比较 <span class="math inline">\(Y_{k+1}\)</span> 和任意可行耦合 <span class="math inline">\(P\)</span>，为下一节的下降证明准备一条一阶不等式。</p>
+<p>记 <span class="math inline">\(g_k=\nabla f(X_k)\)</span>。第 2 章式 (2.2) 的梯度在 <span class="math inline">\(X_{k+1}\)</span> 处为 <span class="math inline">\(g_k+\gamma(X_{k+1}-X_k)\)</span>，记它的负值为</p>
+<p><span class="math display">\[
+D_k=-g_k-\gamma(X_{k+1}-X_k).
+\]</span></p>
+<p>内积 <span class="math inline">\(\langle D_k,P-Y_{k+1}\rangle\)</span> 把实际迭代点处的模型梯度与两个可行点之间的方向联系起来。它为正时，按这份梯度估计，朝 <span class="math inline">\(P\)</span> 有下降倾向。下面要证明，对任意可行的 <span class="math inline">\(P\)</span>，这个量都能用本轮容差 <span class="math inline">\(\varepsilon_k\)</span> 的固定倍数上界。</p>
+<section id="第一步从正部公式得到-d_k" class="level4" data-number="3.3.2.1">
+<h4 data-number="3.3.2.1" class="anchored" data-anchor-id="第一步从正部公式得到-d_k"><span class="header-section-number">3.3.2.1</span> 第一步，从正部公式得到 <span class="math inline">\(D_k\)</span></h4>
+<p>把本轮内层返回的乘子简记为 <span class="math inline">\(y=y^{k+1}=(u,v)\)</span>。记 <span class="math inline">\((A^*y)_{ij}=u_i+v_j\)</span>。把乘子项按格子加总，就有 <span class="math inline">\(\langle A^*y,\Pi\rangle=\langle y,A\Pi\rangle\)</span>。</p>
+<p>由 <span class="math inline">\(X_{k+1}=[W_k+A^*y]_+\)</span>，将取正部时补到零的量乘以 <span class="math inline">\(\gamma\)</span>，记为 <span class="math inline">\(\Gamma_k\)</span>。</p>
+<p><span class="math display">\[
+\Gamma_k=\gamma(X_{k+1}-W_k-A^*y)\ge0,
+\qquad
 \langle\Gamma_k,X_{k+1}\rangle=0.
 \]</span></p>
-<p>前一个条件说负数被截成零，后一个条件说被截断的格子在 <span class="math inline">\(X_{k+1}\)</span> 中恰好为零。代入 <span class="math inline">\(W_k\)</span>，得到</p>
+<p>第一个式子说补上的量非负。第二个式子来自逐格相乘。补过的格子在 <span class="math inline">\(X_{k+1}\)</span> 中等于零，保留原值的格子对应的补量等于零。将 <span class="math inline">\(W_k=X_k-\gamma^{-1}g_k\)</span> 代入并乘开，</p>
 <p><span class="math display">\[
-D_k:=-g_k-\gamma(X_{k+1}-X_k)=-\gamma A^*y-\Gamma_k.
+\begin{aligned}
+\Gamma_k
+&amp;=\gamma\bigl(X_{k+1}-(X_k-\gamma^{-1}g_k)-A^*y\bigr)\\
+&amp;=\gamma(X_{k+1}-X_k)+g_k-\gamma A^*y.
+\end{aligned}
 \]</span></p>
-<p>拿任意可行 <span class="math inline">\(P\)</span> 跟 <span class="math inline">\(Y_{k+1}\)</span> 比。它们的边际都等于 <span class="math inline">\(r\)</span>，所以 <span class="math inline">\(\langle A^*y,P-Y_{k+1}\rangle=0\)</span>。又因为 <span class="math inline">\(\Gamma_k\ge0\)</span>、<span class="math inline">\(P\ge0\)</span>，以及 <span class="math inline">\(\langle\Gamma_k,X_{k+1}\rangle=0\)</span>，有</p>
+<p>等式两边各加 <span class="math inline">\(\gamma A^*y\)</span>，再两边取负。按 <span class="math inline">\(D_k\)</span> 的定义，这就得到 <span class="math inline">\(D_k=-\gamma A^*y-\Gamma_k\)</span>。</p>
+</section>
+<section id="第二步比较两个可行点" class="level4" data-number="3.3.2.2">
+<h4 data-number="3.3.2.2" class="anchored" data-anchor-id="第二步比较两个可行点"><span class="header-section-number">3.3.2.2</span> 第二步，比较两个可行点</h4>
+<p><span class="math inline">\(P\)</span> 和 <span class="math inline">\(Y_{k+1}\)</span> 都可行，因此 <span class="math inline">\(AP=AY_{k+1}=r\)</span>。先用伴随的定义，再用 <span class="math inline">\(A\)</span> 的线性拆开括号。</p>
 <p><span class="math display">\[
+\begin{aligned}
+\langle A^*y,P-Y_{k+1}\rangle
+&amp;=\langle y,A(P-Y_{k+1})\rangle\\
+&amp;=\langle y,AP-AY_{k+1}\rangle\\
+&amp;=\langle y,r-r\rangle=0.
+\end{aligned}
+\]</span></p>
+<p>把 <span class="math inline">\(D_k\)</span> 的两项代入，乘子项消失。把剩下的 <span class="math inline">\(Y_{k+1}-P\)</span> 在 <span class="math inline">\(X_{k+1}\)</span> 处拆开。</p>
+<p><span class="math display">\[
+\begin{aligned}
 \langle D_k,P-Y_{k+1}\rangle
-=\langle\Gamma_k,Y_{k+1}-P\rangle
-\le \|\Gamma_k\|\,\|Y_{k+1}-X_{k+1}\|.
+&amp;=\langle\Gamma_k,Y_{k+1}-P\rangle\\
+&amp;=\langle\Gamma_k,Y_{k+1}-X_{k+1}\rangle
++\langle\Gamma_k,X_{k+1}\rangle-\langle\Gamma_k,P\rangle\\
+&amp;\le \langle\Gamma_k,Y_{k+1}-X_{k+1}\rangle\\
+&amp;\le \|\Gamma_k\|_F\,\|Y_{k+1}-X_{k+1}\|_F.
+\end{aligned}
 \]</span></p>
-<p><span class="math inline">\(X_k\)</span>、<span class="math inline">\(X_{k+1}\)</span> 和 <span class="math inline">\(g_k\)</span> 都有界，因此 <span class="math inline">\(\|\Gamma_k\|\le C(1+\|y\|_2)\)</span>，其中 <span class="math inline">\(C\)</span> 与 <span class="math inline">\(k\)</span> 无关。修复距离最多是 <span class="math inline">\(C_A\varepsilon_k/(1+\|y\|_2)\)</span>。相乘时分母抵消乘子的增长，于是存在误差 <span class="math inline">\(\delta_k=CC_A\varepsilon_k\)</span>，使得</p>
+<p>这里 <span class="math inline">\(\langle\Gamma_k,X_{k+1}\rangle=0\)</span>。<span class="math inline">\(\Gamma_k\)</span> 和 <span class="math inline">\(P\)</span> 都非负，所以 <span class="math inline">\(-\langle\Gamma_k,P\rangle\le0\)</span>。最后一步用了 Cauchy–Schwarz。于是只剩下估计取正部的改变量和修复边际的距离。</p>
+</section>
+<section id="第三步用停机判据控制剩下的误差" class="level4" data-number="3.3.2.3">
+<h4 data-number="3.3.2.3" class="anchored" data-anchor-id="第三步用停机判据控制剩下的误差"><span class="header-section-number">3.3.2.3</span> 第三步，用停机判据控制剩下的误差</h4>
+<p>先估计 <span class="math inline">\(\|\Gamma_k\|_F\)</span>。令 <span class="math inline">\(M_X=\sup_k\|X_k\|_F&lt;\infty\)</span>，这是前一节证明的整条迭代序列的统一上界。对 <span class="math inline">\(\Gamma_k\)</span> 展开式的三项分别取范数。</p>
 <p><span class="math display">\[
-\langle D_k,P-Y_{k+1}\rangle\le \delta_k
+\|\Gamma_k\|_F
+\le\gamma\|X_{k+1}-X_k\|_F+\|g_k\|_F+\gamma\|A^*y\|_F.
+\]</span></p>
+<p>前两项由 <span class="math inline">\(M_X\)</span> 控制。</p>
+<ul>
+<li><span class="math inline">\(\|X_{k+1}-X_k\|_F\le\|X_{k+1}\|_F+\|X_k\|_F\le2M_X\)</span>。</li>
+<li>二次目标满足 <span class="math inline">\(\nabla f(0)=0\)</span>，所以 <span class="math inline">\(\|g_k\|_F=\|\nabla f(X_k)-\nabla f(0)\|_F\le L_f\|X_k\|_F\le L_fM_X\)</span>。</li>
+</ul>
+<p>第三项把 <span class="math inline">\(A^*y\)</span> 写成一张每列都是 <span class="math inline">\(u\)</span> 的矩阵，加上一张每行都是 <span class="math inline">\(v^\top\)</span> 的矩阵。</p>
+<p><span class="math display">\[
+\begin{aligned}
+\|A^*y\|_F
+&amp;=\|u\mathbf1_m^\top+\mathbf1_n v^\top\|_F\\
+&amp;\le\sqrt m\,\|u\|_2+\sqrt n\,\|v\|_2\\
+&amp;\le\sqrt{m+n}\sqrt{\|u\|_2^2+\|v\|_2^2}
+=\sqrt{m+n}\,\|y\|_2.
+\end{aligned}
+\]</span></p>
+<p>这一步先用三角不等式，再对 <span class="math inline">\((\sqrt m,\sqrt n)\)</span> 和 <span class="math inline">\((\|u\|_2,\|v\|_2)\)</span> 用 Cauchy–Schwarz。代回三项上界，</p>
+<p><span class="math display">\[
+\|\Gamma_k\|_F
+\le(2\gamma+L_f)M_X+\gamma\sqrt{m+n}\,\|y\|_2
+\le C(1+\|y\|_2).
+\]</span></p>
+<p>取 <span class="math inline">\(C=\max\{(2\gamma+L_f)M_X,\gamma\sqrt{m+n}\}\)</span> 即可。<span class="math inline">\(C\)</span> 只依赖固定参数和全序列的统一上界，同一个 <span class="math inline">\(C\)</span> 适用于每一轮。</p>
+<p>再估计修复距离。引理 A.1 先把它上界成 <span class="math inline">\(C_A\|AX_{k+1}-r\|_2\)</span>，停机判据再把残差上界成 <span class="math inline">\(\varepsilon_k/(1+\|y\|_2)\)</span>。两项相乘，乘子范数的因子正好约掉。</p>
+<p><span class="math display">\[
+\|\Gamma_k\|_F\,\|Y_{k+1}-X_{k+1}\|_F
+\le C(1+\|y\|_2)\frac{C_A\varepsilon_k}{1+\|y\|_2}
+=CC_A\varepsilon_k.
+\]</span></p>
+<p>令 <span class="math inline">\(\delta_k=CC_A\varepsilon_k\)</span>，得到下一节要用的近似最优性不等式。</p>
+<p><span class="math display">\[
+\langle D_k,P-Y_{k+1}\rangle\le\delta_k
 \quad\text{对所有 }P\in U.
 \]</span></p>
-<p>这就是第三章需要的近似法锥条件。第二章的归一化分母正是在这里发挥作用。</p>
 </section>
-<section id="先证明下降再把不等式传到极限" class="level3" data-number="3.1.3">
-<h3 data-number="3.1.3" class="anchored" data-anchor-id="先证明下降再把不等式传到极限"><span class="header-section-number">3.1.3</span> 先证明下降，再把不等式传到极限</h3>
+</section>
+<section id="先证明下降再把不等式传到极限" class="level3" data-number="3.3.3">
+<h3 data-number="3.3.3" class="anchored" data-anchor-id="先证明下降再把不等式传到极限"><span class="header-section-number">3.3.3</span> 先证明下降，再把不等式传到极限</h3>
 <p>在上式取 <span class="math inline">\(P=Y_k\)</span>。把含 <span class="math inline">\(X_{k+1}-X_k\)</span> 的内积用平方差展开，再用 <span class="math inline">\(L_f\)</span> 光滑性分别上界 <span class="math inline">\(f(Y_{k+1})\)</span>、下界 <span class="math inline">\(f(Y_k)\)</span>。两个光滑性不等式都在 <span class="math inline">\(X_k\)</span> 展开，因而共用梯度 <span class="math inline">\(g_k\)</span>。具体地，</p>
 <p><span class="math display">\[
 \begin{aligned}
@@ -400,111 +531,315 @@ f(Y_{k+1})-f(Y_k)
 +\frac{\gamma}{2}\|Y_{k+1}-X_{k+1}\|^2.
 \end{aligned}
 \]</span></p>
-<p><span class="math inline">\(\sum_k\xi_k\)</span> 有限，因为修复距离受容差控制，而容差及其平方都可求和。给 <span class="math inline">\(f(Y_k)\)</span> 加上剩余误差 <span class="math inline">\(\sum_{i\ge k}\xi_i\)</span>，得到一个单调下降、有下界的序列。误差尾和趋于零，所以 <span class="math inline">\(f(Y_k)\)</span> 收敛。把上面的下降式相加，还能看出两项平方距离的和有限，因此 <span class="math inline">\(\|X_{k+1}-X_k\|\to0\)</span>。</p>
-<p>现在取一条 <span class="math inline">\(X_{k_j}\to X_*\)</span> 的子序列。修复距离和步长都趋于零，所以 <span class="math inline">\(Y_{k_j+1}\to X_*\)</span>，且 <span class="math inline">\(D_{k_j}\to-\nabla f(X_*)\)</span>。让近似法锥不等式取极限，就得到</p>
+<p><strong>先看误差 <span class="math inline">\(\xi_k\)</span> 为什么加得完。</strong> 第 <span class="math inline">\(k\)</span> 轮以容差 <span class="math inline">\(\varepsilon_k\)</span> 接受 <span class="math inline">\(X_{k+1}\)</span>。因此它的边际残差至多是 <span class="math inline">\(\varepsilon_k\)</span>，再用引理 A.1 得到修复距离的上界。</p>
 <p><span class="math display">\[
-X_*\in U,\qquad
+\|Y_{k+1}-X_{k+1}\|
+\le C_A\|AX_{k+1}-r\|_2
+\le C_A\varepsilon_k.
+\]</span></p>
+<p><span class="math inline">\(X_k\)</span> 来自上一轮，所以 <span class="math inline">\(\|Y_k-X_k\|\le C_A\varepsilon_{k-1}\)</span>。初值使用前面约定的 <span class="math inline">\(\varepsilon_{-1}\)</span>。把这两条和 <span class="math inline">\(\delta_k=CC_A\varepsilon_k\)</span> 代进 <span class="math inline">\(\xi_k\)</span>，得到</p>
+<p><span class="math display">\[
+0\le\xi_k\le CC_A\varepsilon_k+
+\frac{\gamma+L_f}{2}C_A^2\varepsilon_{k-1}^2
++\frac{\gamma}{2}C_A^2\varepsilon_k^2.
+\]</span></p>
+<p>容差可求和，所以它们有统一上界，且 <span class="math inline">\(\sum_{k\ge0}\varepsilon_k^2\le(\sup_{k\ge0}\varepsilon_k)\sum_{k\ge0}\varepsilon_k&lt;\infty\)</span>。初值项也有限，因此 <span class="math inline">\(\sum_{k\ge0}\xi_k&lt;\infty\)</span>。</p>
+<p><strong>再看哪个量单调。</strong> 式 (2.6) 右边有正误差 <span class="math inline">\(\xi_k\)</span>，所以 <span class="math inline">\(f(Y_k)\)</span> 有可能在某一轮上升。给第 <span class="math inline">\(k\)</span> 轮的目标值加上从这一轮开始的全部剩余误差，记为</p>
+<p><span class="math display">\[
+H_k=f(Y_k)+\sum_{i=k}^{\infty}\xi_i.
+\]</span></p>
+<p>从第 <span class="math inline">\(k\)</span> 轮到第 <span class="math inline">\(k+1\)</span> 轮，尾和正好少掉当前的 <span class="math inline">\(\xi_k\)</span>。于是</p>
+<p><span class="math display">\[
+\begin{aligned}
+H_{k+1}-H_k
+&amp;=f(Y_{k+1})-f(Y_k)
++\sum_{i=k+1}^{\infty}\xi_i-\sum_{i=k}^{\infty}\xi_i\\
+&amp;=f(Y_{k+1})-f(Y_k)-\xi_k\\
+&amp;\le-\frac{\gamma-L_f}{2}\|Y_{k+1}-X_k\|^2
+-\frac{\gamma}{2}\|Y_k-X_{k+1}\|^2
+\le0.
+\end{aligned}
+\]</span></p>
+<p>因此 <span class="math inline">\(H_k\)</span> 单调不增。可行域上的 <span class="math inline">\(f\)</span> 有下界，尾和又非负，所以 <span class="math inline">\(H_k\)</span> 有下界并收敛。误差的总和有限，尾和趋于零，于是 <span class="math inline">\(f(Y_k)=H_k-\sum_{i=k}^{\infty}\xi_i\)</span> 也收敛。</p>
+<p>将最后一条下降式从 <span class="math inline">\(k=0\)</span> 加到 <span class="math inline">\(N-1\)</span>，两项带正系数的平方距离之和至多为 <span class="math inline">\(H_0-H_N\)</span>。<span class="math inline">\(H_N\)</span> 有下界，所以两项平方距离都可求和。特别是 <span class="math inline">\(\|Y_k-X_{k+1}\|\to0\)</span>，再加上修复距离 <span class="math inline">\(\|X_k-Y_k\|\to0\)</span>，由三角不等式得 <span class="math inline">\(\|X_{k+1}-X_k\|\to0\)</span>。</p>
+<p>现在任取一个聚点 <span class="math inline">\(X_*\)</span>，挑出一条收敛到它的子序列 <span class="math inline">\(X_{k_j}\)</span>。先看与这条子序列对应的可行点 <span class="math inline">\(Y_{k_j+1}\)</span>。它与 <span class="math inline">\(X_{k_j}\)</span> 之间隔着一次实际更新和一次修复，两段距离都趋于零。</p>
+<p><span class="math display">\[
+\|Y_{k_j+1}-X_{k_j}\|
+\le \|Y_{k_j+1}-X_{k_j+1}\|+\|X_{k_j+1}-X_{k_j}\|
+\longrightarrow0.
+\]</span></p>
+<p>因此 <span class="math inline">\(Y_{k_j+1}\)</span> 也趋于 <span class="math inline">\(X_*\)</span>。每张 <span class="math inline">\(Y_{k_j+1}\)</span> 都非负且满足边际约束，取极限后这些约束仍成立，所以 <span class="math inline">\(X_*\in U\)</span>。</p>
+<p>再固定任意可行耦合 <span class="math inline">\(P\)</span>，回到 <span class="math inline">\(\langle D_{k_j},P-Y_{k_j+1}\rangle\le\delta_{k_j}\)</span>。这里 <span class="math inline">\(D_{k_j}=-\nabla f(X_{k_j})-\gamma(X_{k_j+1}-X_{k_j})\)</span>。梯度连续，第二项随步长趋于零，所以 <span class="math inline">\(D_{k_j}\to-\nabla f(X_*)\)</span>。右边的 <span class="math inline">\(\delta_{k_j}=CC_A\varepsilon_{k_j}\)</span> 也趋于零。代入极限，</p>
+<p><span class="math display">\[
+\langle-\nabla f(X_*),P-X_*\rangle\le0.
+\]</span></p>
+<p>把负号提到内积外，再两边乘以 <span class="math inline">\(-1\)</span>，不等号翻转。</p>
+<p><span class="math display">\[
 \langle\nabla f(X_*),P-X_*\rangle\ge0
-\quad\text{对所有 }P\in U.
+\qquad\text{对所有 }P\in U.
 \]</span></p>
-<p>这是 GW 的一阶驻点条件。由于 <span class="math inline">\(f(Y_k)\)</span> 收敛，所有聚点的目标值也相同。<span class="citation" data-cites="liang-yang-2026">(<a href="../references.html#ref-liang-yang-2026" role="doc-biblioref">Liang 和 Yang 2026年</a>, 定理 2.1 与附录 A)</span></p>
+<p>从 <span class="math inline">\(X_*\)</span> 朝 <span class="math inline">\(P\)</span> 移动，可以沿线段 <span class="math inline">\(X_*+t(P-X_*)\)</span> 走，其中 <span class="math inline">\(0\le t\le1\)</span>。整条线段都可行。上面的内积就是这条路径上的损失在 <span class="math inline">\(t=0\)</span> 时的起步斜率。每个可行方向上的起步斜率都至少为零，这就是 <span class="math inline">\(X_*\)</span> 的一阶驻点条件。由于 <span class="math inline">\(f(Y_k)\)</span> 收敛，所有聚点的目标值也相同。<span class="citation" data-cites="liang-yang-2026">(<a href="../references.html#ref-liang-yang-2026" role="doc-biblioref">Liang 和 Yang 2026年</a>, 定理 2.1 与附录 A)</span></p>
 </section>
 </section>
-<section id="命题-2.1为什么边际残差能估计投影误差" class="level2" data-number="3.2">
-<h2 data-number="3.2" class="anchored" data-anchor-id="命题-2.1为什么边际残差能估计投影误差"><span class="header-section-number">3.2</span> 命题 2.1：为什么边际残差能估计投影误差？</h2>
-<p>这里比较的是同一个 <span class="math inline">\(W_k\)</span> 的两张投影。为了看出二者的关系，先把矩阵展平。固定投影中心 <span class="math inline">\(w\)</span>，把等式右端记为 <span class="math inline">\(q\)</span>，设</p>
+<section id="命题-2.1为什么边际残差能估计投影误差" class="level2" data-number="3.4">
+<h2 data-number="3.4" class="anchored" data-anchor-id="命题-2.1为什么边际残差能估计投影误差"><span class="header-section-number">3.4</span> 命题 2.1：为什么边际残差能估计投影误差？</h2>
+<p><span class="math inline">\(X\)</span> 是逐格记录运量的表，<span class="math inline">\(AX\)</span> 是这张表的行、列合计。第 <span class="math inline">\(k\)</span> 轮的候选表是 <span class="math inline">\(X_{k+1}\)</span>，目标边际下的精确投影是 <span class="math inline">\(Z_k\)</span>。逐格相减再按行列求和，等于先求合计再相减。因为 <span class="math inline">\(AZ_k=r\)</span>，所以</p>
 <p><span class="math display">\[
-x^*(w,q)=\arg\min_{Ax=q,\ x\ge0}\tfrac12\|x-w\|_2^2.
+\Delta X=X_{k+1}-Z_k,\qquad
+A\Delta X=AX_{k+1}-AZ_k=AX_{k+1}-r.
 \]</span></p>
-<p>候选点 <span class="math inline">\(\widehat x=[w+A^\top y]_+\)</span> 具有真实边际 <span class="math inline">\(\widehat q=A\widehat x\)</span>。令 <span class="math inline">\(s=\widehat x-w-A^\top y\)</span>，正部公式给出 <span class="math inline">\(s\ge0\)</span> 和 <span class="math inline">\(\widehat x\odot s=0\)</span>。这组关系加上 <span class="math inline">\(A\widehat x=\widehat q\)</span>，恰好是右端为 <span class="math inline">\(\widehat q\)</span> 的投影 KKT 条件。因此 <span class="math inline">\(\widehat x=x^*(w,\widehat q)\)</span>。问题变成：<strong>把等式的右端从 <span class="math inline">\(\widehat q\)</span> 改成 <span class="math inline">\(r\)</span>，投影点会移动多少？</strong></p>
-<p>固定一种互补模式。设 <span class="math inline">\(I\)</span> 是允许有运量、对应非负乘子为零的坐标，其余坐标固定为零。允许某一格的运量和乘子同时为零，所以模式之间可以重叠。在这个模式下，KKT 条件给出</p>
-<p><span class="math display">\[
-A_I x_I=q,\qquad x_I-w_I\in\operatorname{range}(A_I^\top).
-\]</span></p>
-<p>解这两条线性关系得到</p>
-<p><span class="math display">\[
-x_I=w_I+A_I^\dagger(q-A_Iw_I),\qquad x_{I^c}=0,
-\]</span></p>
-<p>其中 <span class="math inline">\(A_I^\dagger\)</span> 是 Moore–Penrose 伪逆。于是只要模式固定，投影随 <span class="math inline">\(q\)</span> 仿射变化，变化的斜率至多为 <span class="math inline">\(\|A_I^\dagger\|_2\)</span>。</p>
-<p>再让 <span class="math inline">\(q\)</span> 沿 <span class="math inline">\(\widehat q\)</span> 到 <span class="math inline">\(r\)</span> 的线段走。可达的右端集合 <span class="math inline">\(A\mathbb R_+^{nm}\)</span> 是凸的，所以线段上处处有解。对每个模式，能满足这组线性 KKT 条件的参数形成一个闭多面体，它在线段上切出一个闭区间。模式数有限，这些区间覆盖整条线段。把线段按区间端点切开，每一段都可以用一个固定模式的斜率界。把各段的改变量相加，就得到</p>
-<p><span class="math display">\[
-\|x^*(w,\widehat q)-x^*(w,r)\|_2
-\le \omega\|\widehat q-r\|_2,
-\qquad \omega=\max_I\|A_I^\dagger\|_2.
-\]</span></p>
-<p><span class="math inline">\(\omega\)</span> 只由固定的 <span class="math inline">\(A\)</span> 决定。换回矩阵记号并代入接受判据，</p>
-<p><span class="math display">\[
-\boxed{\ \|X_{k+1}-Z_k\|\le \omega\|AX_{k+1}-r\|_2\le \omega\varepsilon_k.\ }
-\]</span></p>
-<p>这一节利用了候选点来自<strong>同一个投影中心</strong>的正部公式。前面的可行修复只把点搬回 <span class="math inline">\(U\)</span>，这里才控制它离指定的精确投影有多远。<span class="citation" data-cites="liang-yang-2026">(<a href="../references.html#ref-liang-yang-2026" role="doc-biblioref">Liang 和 Yang 2026年</a>, 命题 2.1 与附录 B)</span></p>
+<p>直接算投影误差 <span class="math inline">\(\|\Delta X\|_F\)</span> 需要 <span class="math inline">\(Z_k\)</span>，边际残差 <span class="math inline">\(\|AX_{k+1}-r\|_2\)</span> 用手头的量就能算。一般的运输表即使边际相同，格子里的分配也可以不同。这里能用边际差估计矩阵差，靠的是<strong>两张表都是同一个中心 <span class="math inline">\(W_k\)</span> 下的精确投影</strong>。</p>
+<section id="两张表都按同一条规则选出" class="level3" data-number="3.4.1">
+<h3 data-number="3.4.1" class="anchored" data-anchor-id="两张表都按同一条规则选出"><span class="header-section-number">3.4.1</span> 两张表都按同一条规则选出</h3>
+<p>给定一组可行的边际，我们在满足它的非负表中，选离 <span class="math inline">\(W_k\)</span> 最近的一张。若有两张不同的表都最近，它们的平均表仍满足边际，平方距离还会更小，所以最近的表只有一张。</p>
+<p><span class="math inline">\(Z_k\)</span> 是用目标边际 <span class="math inline">\(r\)</span> 选出的表。<span class="math inline">\(X_{k+1}\)</span> 最小化第 2 章的拉格朗日函数。在所有边际等于 <span class="math inline">\(AX_{k+1}\)</span> 的非负表里，乘子项 <span class="math inline">\(-\langle y,A\Pi-r\rangle\)</span> 是同一个数，所以 <span class="math inline">\(X_{k+1}\)</span> 也是这组边际下离 <span class="math inline">\(W_k\)</span> 最近的表。</p>
+<p>因此，边际相同，两次就选中同一张表。边际有差时，下面要估计它会让选出的表变多少。</p>
 </section>
-<section id="定理-2.2为什么整个序列只收敛到一个点" class="level2" data-number="3.3">
-<h2 data-number="3.3" class="anchored" data-anchor-id="定理-2.2为什么整个序列只收敛到一个点"><span class="header-section-number">3.3</span> 定理 2.2：为什么整个序列只收敛到一个点？</h2>
-<section id="用精确投影建立平方步长的下降" class="level3" data-number="3.3.1">
-<h3 data-number="3.3.1" class="anchored" data-anchor-id="用精确投影建立平方步长的下降"><span class="header-section-number">3.3.1</span> 用精确投影建立平方步长的下降</h3>
+<section id="固定一组格子时边际差决定投影差" class="level3" data-number="3.4.2">
+<h3 data-number="3.4.2" class="anchored" data-anchor-id="固定一组格子时边际差决定投影差"><span class="header-section-number">3.4.2</span> 固定一组格子时，边际差决定投影差</h3>
+<p>沿着边际变化的某一段，设 <span class="math inline">\(I\)</span> 是按 <span class="math inline">\((W_k)_{ij}+u_i+v_j\)</span> 取值的格子，其余格子始终被截成零。记这段两端的边际差为 <span class="math inline">\(\Delta q\)</span>，把 <span class="math inline">\(I\)</span> 里的逐格差排成向量 <span class="math inline">\(d_I\)</span>。<span class="math inline">\(A_I\)</span> 用这些格子求整张表的行、列合计。两次投影相减，同一个 <span class="math inline">\(W_k\)</span> 抵消，于是</p>
+<p><span class="math display">\[
+d_I=A_I^\top(y_2-y_1),\qquad A_I d_I=\Delta q.
+\]</span></p>
+<p>边际差可能对应多种逐格差。若另一种写成 <span class="math inline">\(d_I+h\)</span>，因为边际差相同，就有 <span class="math inline">\(A_Ih=0\)</span>。于是</p>
+<p><span class="math display">\[
+\langle d_I,h\rangle=\langle y_2-y_1,A_Ih\rangle=0,\qquad
+\|d_I+h\|_2^2=\|d_I\|_2^2+\|h\|_2^2.
+\]</span></p>
+<p>所以 <span class="math inline">\(d_I\)</span> 是方程 <span class="math inline">\(A_Id=\Delta q\)</span> 的最短解。伪逆 <span class="math inline">\(A_I^\dagger\)</span> 给出的正是这个最短解。<span class="math inline">\(I\)</span> 外的格子差为零，因此这段的投影差满足</p>
+<p><span class="math display">\[
+d_I=A_I^\dagger\Delta q,\qquad
+\|d_I\|_2\le\|A_I^\dagger\|_2\,\|\Delta q\|_2.
+\]</span></p>
+<p>这就是原文式 (B.3) 在同一中心下相减得到的关系。<span class="math inline">\(\|A_I^\dagger\|_2\)</span> 给出了这段的放大上界。<span class="citation" data-cites="liang-yang-2026">(<a href="../references.html#ref-liang-yang-2026" role="doc-biblioref">Liang 和 Yang 2026年</a>, 引理 B.1 与式 (B.3))</span></p>
+</section>
+<section id="格子状态改变时分段加起来" class="level3" data-number="3.4.3">
+<h3 data-number="3.4.3" class="anchored" data-anchor-id="格子状态改变时分段加起来"><span class="header-section-number">3.4.3</span> 格子状态改变时，分段加起来</h3>
+<p>从实际边际 <span class="math inline">\(AX_{k+1}\)</span> 沿直线走到目标边际 <span class="math inline">\(r\)</span>。沿途的边际都可行，因为两端的表可以按比例混合。原文附录 B 用线性的最优性条件证明，每组 <span class="math inline">\(I\)</span> 若在线上适用，适用范围就是一个闭区间。可能的 <span class="math inline">\(I\)</span> 只有有限组，按区间端点切开，就能在每段固定一组 <span class="math inline">\(I\)</span>。</p>
+<p>取最大的放大倍数 <span class="math inline">\(\omega=\max_I\|A_I^\dagger\|_2\)</span>。两端的投影距离至多是各段投影距离的和，而各段边际距离沿同一条直线，相加正好等于总边际残差。因此</p>
+<p><span class="math display">\[
+\boxed{\ \|X_{k+1}-Z_k\|_F
+\le\omega\|AX_{k+1}-r\|_2
+\le\omega\varepsilon_k.\ }
+\]</span></p>
+<p>最后一个不等号来自内层接受判据 (2.3)。下一节就用 <span class="math inline">\(\varepsilon_k\)</span> 控制实际迭代与精确投影的距离。<span class="citation" data-cites="liang-yang-2026">(<a href="../references.html#ref-liang-yang-2026" role="doc-biblioref">Liang 和 Yang 2026年</a>, 命题 2.1 与附录 B)</span></p>
+</section>
+</section>
+<section id="定理-2.2为什么整个序列只收敛到一个点" class="level2" data-number="3.5">
+<h2 data-number="3.5" class="anchored" data-anchor-id="定理-2.2为什么整个序列只收敛到一个点"><span class="header-section-number">3.5</span> 定理 2.2：为什么整个序列只收敛到一个点？</h2>
+<section id="用精确投影建立平方步长的下降" class="level3" data-number="3.5.1">
+<h3 data-number="3.5.1" class="anchored" data-anchor-id="用精确投影建立平方步长的下降"><span class="header-section-number">3.5.1</span> 用精确投影建立平方步长的下降</h3>
 <p>精确投影 <span class="math inline">\(Z_k\)</span> 满足</p>
 <p><span class="math display">\[
 \langle g_k+\gamma(Z_k-X_k),P-Z_k\rangle\ge0
 \quad\text{对所有 }P\in U.
 \]</span></p>
-<p>从这里上界 <span class="math inline">\(\langle g_k,Z_k-P\rangle\)</span>，再把 <span class="math inline">\(f(Z_k)\)</span> 和 <span class="math inline">\(f(P)\)</span> 都在 <span class="math inline">\(X_k\)</span> 作光滑性估计，可得</p>
+<p>因为 <span class="math inline">\(f\)</span> 的梯度是 <span class="math inline">\(L_f\)</span>-Lipschitz 连续的，从 <span class="math inline">\(X_k\)</span> 出发用一阶式估算 <span class="math inline">\(f(Q)\)</span> 时，误差的绝对值至多是</p>
 <p><span class="math display">\[
-f(Z_k)-f(P)\le
--\frac{\gamma}{2}\|Z_k-P\|^2
+\left|f(Q)-f(X_k)-\langle g_k,Q-X_k\rangle\right|
+\le\frac{L_f}{2}\|Q-X_k\|^2,
+\qquad g_k=\nabla f(X_k).
+\]</span></p>
+<p>我们要给 <span class="math inline">\(f(Z_k)-f(P)\)</span> 找上界。第一项取大，差值会变大。第二项前面有减号，所以第二项取小，差值也会变大。因此对 <span class="math inline">\(f(Z_k)\)</span> 用一阶估算加误差，对 <span class="math inline">\(f(P)\)</span> 用一阶估算减误差。</p>
+<p><span class="math display">\[
+\begin{aligned}
+f(Z_k)&amp;\le f(X_k)+\langle g_k,Z_k-X_k\rangle+\frac{L_f}{2}\|Z_k-X_k\|^2,\\
+f(P)&amp;\ge f(X_k)+\langle g_k,P-X_k\rangle-\frac{L_f}{2}\|P-X_k\|^2.
+\end{aligned}
+\]</span></p>
+<p>用第一式的右边减去第二式的右边。两项 <span class="math inline">\(f(X_k)\)</span> 抵消，内积里也消去共同的 <span class="math inline">\(X_k\)</span>。第二式的误差项原来带负号，相减后变成加号，所以</p>
+<p><span class="math display">\[
+f(Z_k)-f(P)
+\le\langle g_k,Z_k-P\rangle
++\frac{L_f}{2}\|Z_k-X_k\|^2
++\frac{L_f}{2}\|P-X_k\|^2.
+\]</span></p>
+<p>再把精确投影的最优性不等式移项，得到 <span class="math inline">\(\langle g_k,Z_k-P\rangle\le\gamma\langle Z_k-X_k,P-Z_k\rangle\)</span>。将 <span class="math inline">\(P-X_k=(Z_k-X_k)+(P-Z_k)\)</span> 的平方范数展开，就有</p>
+<p><span class="math display">\[
+2\langle Z_k-X_k,P-Z_k\rangle
+=\|P-X_k\|^2-\|Z_k-X_k\|^2-\|P-Z_k\|^2.
+\]</span></p>
+<p>用这个上界替换目标值差不等式里的内积，合并相同的平方项，得到</p>
+<p><span class="math display">\[
+\begin{aligned}
+f(Z_k)-f(P)
+&amp;\le\frac{\gamma}{2}\bigl(\|P-X_k\|^2-\|Z_k-X_k\|^2-\|P-Z_k\|^2\bigr)\\
+&amp;\quad+\frac{L_f}{2}\|Z_k-X_k\|^2+\frac{L_f}{2}\|P-X_k\|^2\\
+&amp;=-\frac{\gamma}{2}\|Z_k-P\|^2
 -\frac{\gamma-L_f}{2}\|Z_k-X_k\|^2
 +\frac{\gamma+L_f}{2}\|P-X_k\|^2.
+\end{aligned}
 \]</span></p>
+<p>这就是原文附录 C 从式 (C.2) 推出定理 2.2 第 1 项时用到的上界。<span class="citation" data-cites="liang-yang-2026">(<a href="../references.html#ref-liang-yang-2026" role="doc-biblioref">Liang 和 Yang 2026年</a>, 附录 C)</span></p>
 <p>取 <span class="math inline">\(P=Z_{k-1}\)</span>。命题 2.1 告诉我们 <span class="math inline">\(\|P-X_k\|\le\omega\varepsilon_{k-1}\)</span>。令 <span class="math inline">\(a_0=(\gamma-L_f)/2&gt;0\)</span>、<span class="math inline">\(B=\gamma\omega^2\)</span>，得到</p>
 <p><span class="math display">\[
 f(Z_k)-f(Z_{k-1})
 \le -a_0\bigl(\|Z_k-Z_{k-1}\|^2+\|Z_k-X_k\|^2\bigr)
 +B\varepsilon_{k-1}^2.
 \]</span></p>
-<p>加上误差尾和后，<span class="math inline">\(f(Z_k)+B\sum_{i\ge k}\varepsilon_i^2\)</span> 单调下降，且两项平方距离可求和。因此 <span class="math inline">\(\|Z_k-X_k\|\to0\)</span>，它们共享聚点。定理 2.1 给出这些聚点的驻点性质及共同目标值 <span class="math inline">\(f_*\)</span>。到这一步，我们控制住了<strong>步长平方的总和</strong>。要让点列成为 Cauchy 序列，下面进一步控制<strong>步长本身的总和</strong>。<span class="citation" data-cites="liang-yang-2026">(<a href="../references.html#ref-liang-yang-2026" role="doc-biblioref">Liang 和 Yang 2026年</a>, 定理 2.2 第 1–2 项)</span></p>
+<p>记 <span class="math inline">\(s_k=\|Z_k-Z_{k-1}\|\)</span>，这是精确投影表从第 <span class="math inline">\(k-1\)</span> 轮到第 <span class="math inline">\(k\)</span> 轮走了多远。容差可求和，所以平方容差也可求和。给目标值加上误差尾和，定义</p>
+<p><span class="math display">\[
+E_k=f(Z_k)+B\sum_{i\ge k}\varepsilon_i^2.
+\]</span></p>
+<p>从 <span class="math inline">\(E_{k-1}\)</span> 到 <span class="math inline">\(E_k\)</span>，尾和少了 <span class="math inline">\(B\varepsilon_{k-1}^2\)</span>，刚好抵消上一条不等式右边允许的上涨量。因此</p>
+<p><span class="math display">\[
+E_{k-1}-E_k\ge a_0\bigl(s_k^2+\|Z_k-X_k\|^2\bigr).
+\]</span></p>
 </section>
-<section id="把剩余误差放进-kl-函数" class="level3" data-number="3.3.2">
-<h3 data-number="3.3.2" class="anchored" data-anchor-id="把剩余误差放进-kl-函数"><span class="header-section-number">3.3.2</span> 把剩余误差放进 KL 函数</h3>
-<p>取有理数 <span class="math inline">\(\tau&gt;1\)</span>，用一个标量 <span class="math inline">\(t_k\)</span> 表示还没消化的误差预算。</p>
+<section id="进入-kl-之前已经证明了什么" class="level3" data-number="3.5.2">
+<h3 data-number="3.5.2" class="anchored" data-anchor-id="进入-kl-之前已经证明了什么"><span class="header-section-number">3.5.2</span> 进入 KL 之前，已经证明了什么？</h3>
+<ol type="1">
+<li><strong>实际迭代的聚点都是驻点。</strong> 定理 2.1 证明 <span class="math inline">\(X_k\)</span> 有界，和修复后的可行序列 <span class="math inline">\(Y_k\)</span> 共享聚点。这些聚点的目标值都等于 <span class="math inline">\(f_*=\lim_k f(Y_k)\)</span>。</li>
+<li><strong>边际残差控制单次投影误差。</strong> 命题 2.1 给出 <span class="math inline">\(\|X_{k+1}-Z_k\|\le\omega\varepsilon_k\)</span>。换到第 <span class="math inline">\(k\)</span> 轮，就有 <span class="math inline">\(\|X_k-Z_{k-1}\|\le\omega\varepsilon_{k-1}\)</span>。这个下标差一轮，后面估计次梯度时会用到。</li>
+<li><strong>补偿后的值 <span class="math inline">\(E_k\)</span> 单调不增，平方步长可求和。</strong> 因为 <span class="math inline">\(f\)</span> 在可行域上有下界，<span class="math inline">\(E_k\)</span> 有极限。对上面的下降式求和，得到 <span class="math inline">\(\sum_{k\ge1} s_k^2&lt;\infty\)</span> 和 <span class="math inline">\(\sum_{k\ge1}\|Z_k-X_k\|^2&lt;\infty\)</span>。</li>
+<li><strong>精确投影和实际迭代共享聚点。</strong> 第 3 条给出 <span class="math inline">\(\|Z_k-X_k\|\to0\)</span>，因此 <span class="math inline">\(Z_k\)</span> 的聚点也是目标值为 <span class="math inline">\(f_*\)</span> 的驻点。误差尾和趋于零，所以 <span class="math inline">\(f(Z_k)\)</span> 与 <span class="math inline">\(E_k\)</span> 有同一个极限。沿任一收敛子序列取极限，就知道这个值是 <span class="math inline">\(f_*\)</span>。<span class="citation" data-cites="liang-yang-2026">(<a href="../references.html#ref-liang-yang-2026" role="doc-biblioref">Liang 和 Yang 2026年</a>, 定理 2.2 第 1–2 项)</span></li>
+</ol>
+</section>
+<section id="从整序列收敛倒推证明" class="level3" data-number="3.5.3">
+<h3 data-number="3.5.3" class="anchored" data-anchor-id="从整序列收敛倒推证明"><span class="header-section-number">3.5.3</span> 从整序列收敛倒推证明</h3>
+<p>要让整串矩阵收敛，只要证明总步长 <span class="math inline">\(\sum_k s_k\)</span> 有限。刚才得到的是 <span class="math inline">\(\sum_k s_k^2&lt;\infty\)</span>，它说明单步趋于零。两者的差别可以用 <span class="math inline">\(s_k=1/k\)</span> 看出来，平方和有限，步长本身加起来无限。</p>
+<p><strong>先加误差尾和，得到逐轮不增的 <span class="math inline">\(E_k\)</span>。</strong> <span class="math inline">\(f(Z_k)\)</span> 在下一轮可能上涨，允许的上涨量至多是 <span class="math inline">\(B\varepsilon_k^2\)</span>。加到 <span class="math inline">\(E_k\)</span> 里的误差尾和到下一轮正好少了这一项，抵消了可能的上涨。于是 <span class="math inline">\(E_k-E_{k+1}\)</span> 可以控制下一步的平方长度 <span class="math inline">\(s_{k+1}^2\)</span>。</p>
+<p><strong>再用 KL，把平方长度的估计接到上一步的长度。</strong> 把 <span class="math inline">\(E_k-f_*\)</span> 换到刻度 <span class="math inline">\(\phi\)</span> 上，记这一轮的降幅为 <span class="math inline">\(\Delta_k=\phi(E_k-f_*)-\phi(E_{k+1}-f_*)\)</span>。用 <span class="math inline">\(\phi\)</span> 的凹性和 KL 不等式，可以把这个降幅和第 <span class="math inline">\(k\)</span> 轮的一阶残差联系起来。投影最优性又把这个残差和上一步的长度 <span class="math inline">\(s_k\)</span> 联系起来。合在一起，开平方并用 <span class="math inline">\(2\sqrt{uv}\le u+v\)</span>，就得到</p>
+<p><span class="math display">\[
+2s_{k+1}\le s_k+d_k+C\Delta_k,
+\]</span></p>
+<p>其中 <span class="math inline">\(d_k\)</span> 收集容差带来的误差，<span class="math inline">\(C\)</span> 是固定常数。逐轮加总时，右边的上一步长度抵消左边的一份步长和，各轮降幅 <span class="math inline">\(\Delta_k\)</span> 首尾相消，而容差条件保证 <span class="math inline">\(\sum_k d_k\)</span> 有限。这样就给剩下的一份步长和找到了有限上界。<span class="citation" data-cites="liang-yang-2026">(<a href="../references.html#ref-liang-yang-2026" role="doc-biblioref">Liang 和 Yang 2026年</a>, 定理 2.2 第 3 项与附录 C)</span></p>
+<p><strong>总步长有限，整串矩阵就收敛。</strong> 后面任意两轮的 <span class="math inline">\(Z\)</span> 之间，距离至多是两轮之间的步长之和。总步长有限，这段距离可以随着轮次后移变得任意小，所以 <span class="math inline">\(Z_k\)</span> 收敛。再用已经证明的 <span class="math inline">\(\|Z_k-X_k\|\to0\)</span>，实际迭代 <span class="math inline">\(X_k\)</span> 也收敛到同一个驻点。</p>
+</section>
+<section id="kl-不等式在比较什么" class="level3" data-number="3.5.4">
+<h3 data-number="3.5.4" class="anchored" data-anchor-id="kl-不等式在比较什么"><span class="header-section-number">3.5.4</span> KL 不等式在比较什么？</h3>
+<p>Kurdyka–Łojasiewicz（KL）不等式把<strong>目标值离极限值有多远</strong>和<strong>一阶驻点残差有多大</strong>联系起来。先看没有约束的一维函数 <span class="math inline">\(f(x)=x^2\)</span>。参考点是驻点 <span class="math inline">\(x=0\)</span>，参考值是 <span class="math inline">\(f_*=f(0)=0\)</span>。</p>
+<p><span class="math display">\[
+\underbrace{f(x)-f_*}_{\text{目标值差}}=x^2,
+\qquad
+\underbrace{|f'(x)|}_{\text{一阶残差}}=2|x|.
+\]</span></p>
+<p>令 <span class="math inline">\(s=f(x)-f_*=x^2\)</span>。当 <span class="math inline">\(s&gt;0\)</span> 时，原来的斜率大小可以写成 <span class="math inline">\(|f'(x)|=2\sqrt{s}\)</span>。用 <span class="math inline">\(\phi(s)\)</span> 换刻度后，按链式法则，新斜率的大小是 <span class="math inline">\(\phi'(s)|f'(x)|\)</span>。KL 要求这个乘积至少为 <span class="math inline">\(1\)</span>。这里可以让它恰好等于 <span class="math inline">\(1\)</span>，倒推出 <span class="math inline">\(\phi'\)</span>，</p>
+<p><span class="math display">\[
+\phi'(s)\cdot 2\sqrt{s}=1
+\quad\Longrightarrow\quad
+\phi'(s)=\frac{1}{2\sqrt{s}}.
+\]</span></p>
+<p>这是 <span class="math inline">\(\sqrt{s}\)</span> 的导数，再用 <span class="math inline">\(\phi(0)=0\)</span> 确定常数，就得到 <span class="math inline">\(\phi(s)=\sqrt{s}\)</span>。此时换过刻度的目标值差是 <span class="math inline">\(\sqrt{x^2}=|x|\)</span>，它在零点两侧的斜率大小都等于 <span class="math inline">\(1\)</span>。</p>
+<p>换成 <span class="math inline">\(f(x)=x^4\)</span>，参考值仍是 <span class="math inline">\(f_*=0\)</span>。此时 <span class="math inline">\(s=x^4\)</span>，所以 <span class="math inline">\(|x|=s^{1/4}\)</span>，原来的斜率大小就变成 <span class="math inline">\(|f'(x)|=4|x|^3=4s^{3/4}\)</span>。还是让乘积恰好等于 <span class="math inline">\(1\)</span>，</p>
+<p><span class="math display">\[
+\phi'(s)\cdot 4s^{3/4}=1
+\quad\Longrightarrow\quad
+\phi'(s)=\frac{1}{4s^{3/4}}
+\quad\Longrightarrow\quad
+\phi(s)=s^{1/4}\quad\text{（用到 }\phi(0)=0\text{）}.
+\]</span></p>
+<p>当同一个目标值差 <span class="math inline">\(s\)</span> 趋于零时，<span class="math inline">\(x^4\)</span> 对应的斜率大小按 <span class="math inline">\(s^{3/4}\)</span> 衰减，<span class="math inline">\(x^2\)</span> 则按 <span class="math inline">\(s^{1/2}\)</span> 衰减。前者衰减得更快，所以需要一个在零附近增长得更快的 <span class="math inline">\(\phi'(s)\)</span> 来把乘积维持在 <span class="math inline">\(1\)</span>。这就是刻度随原函数而变的原因。</p>
+<p><strong>为什么下界可以写成 <span class="math inline">\(1\)</span>？</strong> 在光滑问题里，只要在 KL 不等式适用的范围内有一个固定的正下界 <span class="math inline">\(c&gt;0\)</span>，即 <span class="math inline">\(\phi'(s)\|\nabla f(x)\|\ge c\)</span>，就可以把整个刻度除以 <span class="math inline">\(c\)</span>。令 <span class="math inline">\(\widetilde\phi=\phi/c\)</span>，它仍然递增、凹，且 <span class="math inline">\(\widetilde\phi(0)=0\)</span>。导数也除以 <span class="math inline">\(c\)</span>，于是</p>
+<p><span class="math display">\[
+\widetilde\phi'(s)\|\nabla f(x)\|
+=\frac{\phi'(s)\|\nabla f(x)\|}{c}\ge1.
+\]</span></p>
+<p><strong>这个正下界为什么能控制路程？</strong> 设 <span class="math inline">\(x(t)\)</span> 沿梯度流移动，<span class="math inline">\(t\)</span> 是连续时间，速度为 <span class="math inline">\(\dot x(t)=-\nabla f(x(t))\)</span>。记 <span class="math inline">\(s(t)=f(x(t))-f_*\)</span>。因为 <span class="math inline">\(f_*\)</span> 是常数，用链式法则得到</p>
+<p><span class="math display">\[
+\frac{d}{dt}s(t)=
+\langle\nabla f(x(t)),\dot x(t)\rangle
+=-\|\nabla f(x(t))\|^2.
+\]</span></p>
+<p>再对 <span class="math inline">\(\phi(s(t))\)</span> 求导。把梯度范数的平方拆成两个因子，其中一个与 <span class="math inline">\(\phi'\)</span> 合在一起，另一个就是移动速度的大小，</p>
 <p><span class="math display">\[
 \begin{aligned}
-t_k&amp;=\Bigl(\tau B\sum_{i\ge k}\varepsilon_i^2\Bigr)^{1/\tau},\\
-\Psi(Z,t)&amp;=f(Z)+\delta_U(Z)+t^\tau/\tau,\qquad t\ge0,\\
-E_k&amp;=\Psi(Z_k,t_k)=f(Z_k)+B\sum_{i\ge k}\varepsilon_i^2.
+-\frac{d}{dt}\phi(s(t))
+&amp;=\phi'(s(t))\|\nabla f(x(t))\|^2\\
+&amp;=\underbrace{\phi'(s(t))\|\nabla f(x(t))\|}_{\ge c}
+  \underbrace{\|\dot x(t)\|}_{\text{移动速度的大小}}
+\ge c\|\dot x(t)\|.
 \end{aligned}
 \]</span></p>
-<p>这里 <span class="math inline">\(\delta_U\)</span> 在 <span class="math inline">\(U\)</span> 内为零，在外面为 <span class="math inline">\(+\infty\)</span>，<span class="math inline">\(\Psi\)</span> 在 <span class="math inline">\(t&lt;0\)</span> 时也取 <span class="math inline">\(+\infty\)</span>。<span class="math inline">\(f\)</span> 是二次多项式，<span class="math inline">\(U\)</span> 是多面体，且 <span class="math inline">\(\tau\)</span> 有理，所以 <span class="math inline">\(\Psi\)</span> 是半代数函数，可以用原文附录 C 的一致化 KL 性质。<span class="math inline">\((Z_k,t_k)\)</span> 的聚点集合紧致，且在这些点上 <span class="math inline">\(\Psi\)</span> 都等于 <span class="math inline">\(f_*\)</span>。因此在充分靠后的迭代中，若 <span class="math inline">\(E_k&gt;f_*\)</span>，存在同一个凹函数 <span class="math inline">\(\phi\)</span>，满足</p>
+<p>在目标值差为正、且 KL 不等式适用的一段时间 <span class="math inline">\([t_0,t_1]\)</span> 上积分，就得到</p>
 <p><span class="math display">\[
-\phi'(E_k-f_*)\operatorname{dist}(0,\partial\Psi(Z_k,t_k))\ge1.
+\underbrace{\int_{t_0}^{t_1}\|\dot x(t)\|\,dt}_{\text{这段轨迹的路程}}
+\le \frac{\phi(s(t_0))-\phi(s(t_1))}{c}
+=\widetilde\phi(s(t_0))-\widetilde\phi(s(t_1)).
 \]</span></p>
-<p>若某轮已经等于极限值，后续 <span class="math inline">\(E_k\)</span> 不变，由下降式可知 <span class="math inline">\(Z_k\)</span> 也不再移动。以下只考虑 <span class="math inline">\(E_k&gt;f_*\)</span> 的情形。<span class="citation" data-cites="liang-yang-2026">(<a href="../references.html#ref-liang-yang-2026" role="doc-biblioref">Liang 和 Yang 2026年</a>, 命题 C.1 与式 (C.1)–(C.3))</span></p>
+<p>因此，只要下界 <span class="math inline">\(c\)</span> 固定且为正，刻度上的降幅就能换算成路程上界。如果轨迹一直留在这个范围内且 <span class="math inline">\(s(t)\to0\)</span>，令 <span class="math inline">\(t_1\to\infty\)</span>，剩余总路程至多是 <span class="math inline">\(\widetilde\phi(s(t_0))\)</span>。这是梯度流里的有限路程估计。<a href="https://aif.centre-mersenne.org/articles/10.5802/aif.1638/">Kurdyka 1998，定理 2</a></p>
+<p>在 iPG 的离散证明里，要换刻度的是 <span class="math inline">\(E_k-f_*\)</span>，一阶残差要针对带约束的目标来算。连续时间里的总降幅，对应后面把每轮的降幅加起来。</p>
 </section>
-<section id="用-kl-不等式把平方步长变成总路程" class="level3" data-number="3.3.3">
-<h3 data-number="3.3.3" class="anchored" data-anchor-id="用-kl-不等式把平方步长变成总路程"><span class="header-section-number">3.3.3</span> 用 KL 不等式把平方步长变成总路程</h3>
-<p>设 <span class="math inline">\(s_k=\|Z_k-Z_{k-1}\|\)</span>。精确投影的最优性条件给出一个 <span class="math inline">\(f+\delta_U\)</span> 在 <span class="math inline">\(Z_k\)</span> 处的次梯度</p>
+<section id="把误差尾和写进同一个函数" class="level3" data-number="3.5.5">
+<h3 data-number="3.5.5" class="anchored" data-anchor-id="把误差尾和写进同一个函数"><span class="header-section-number">3.5.5</span> 把误差尾和写进同一个函数</h3>
+<p>为了把每轮的 <span class="math inline">\(E_k\)</span> 都写成同一个函数的取值，取一个有理数 <span class="math inline">\(\tau&gt;1\)</span>，把误差尾和写成 <span class="math inline">\(t_k^\tau/\tau\)</span>，</p>
+<p><span class="math display">\[
+t_k=\Bigl(\tau B\sum_{i\ge k}\varepsilon_i^2\Bigr)^{1/\tau},
+\qquad
+\Psi(Z,t)=f(Z)+\delta_U(Z)+\frac{t^\tau}{\tau}\quad(t\ge0).
+\]</span></p>
+<p><span class="math inline">\(\delta_U\)</span> 在可行域 <span class="math inline">\(U\)</span> 内为零，在外面为 <span class="math inline">\(+\infty\)</span>，<span class="math inline">\(\Psi\)</span> 在 <span class="math inline">\(t&lt;0\)</span> 时也取 <span class="math inline">\(+\infty\)</span>。因为 <span class="math inline">\(Z_k\)</span> 可行，代入得到 <span class="math inline">\(\Psi(Z_k,t_k)=E_k\)</span>。随着尾和变小，<span class="math inline">\(t_k\to0\)</span>。</p>
+<p><span class="math inline">\(f\)</span> 是二次多项式，<span class="math inline">\(U\)</span> 由线性条件定义，有理数次幂 <span class="math inline">\(t^{p/q}\)</span> 的图像可以用 <span class="math inline">\(w^q=t^p\)</span> 和 <span class="math inline">\(w,t\ge0\)</span> 描述。这让 <span class="math inline">\(\Psi\)</span> 成为半代数函数。它在闭的可行域 <span class="math inline">\(U\times[0,\infty)\)</span> 上连续，外面取 <span class="math inline">\(+\infty\)</span>，所以原文可以使用半代数函数的 KL 性质。</p>
+<p><span class="math inline">\((Z_k,t_k)\)</span> 有界，越往后越靠近它的聚点集合。如果还有无限多轮离这个集合很远，就能从这些轮里再抽出一条收敛子序列，得到一个聚点，与“离得很远”矛盾。这组聚点构成紧集，每个聚点的 <span class="math inline">\(\Psi\)</span> 值都是 <span class="math inline">\(f_*\)</span>。原文的<strong>一致化 KL 引理</strong>给出一个对这组聚点都适用的 <span class="math inline">\(\phi\)</span>。因为 <span class="math inline">\(E_k\to f_*\)</span>，从某个 <span class="math inline">\(K\)</span> 开始，只要 <span class="math inline">\(E_k&gt;f_*\)</span>，就有</p>
+<p><span class="math display">\[
+\phi'(E_k-f_*)\,\rho_k\ge1,
+\qquad
+\rho_k=\operatorname{dist}\bigl(0,\partial\Psi(Z_k,t_k)\bigr).
+\]</span></p>
+<p><span class="math inline">\(\rho_k\)</span> 是离零最近的次梯度的长度。矩阵部分的次梯度由目标梯度加上可行域的一条法向量得到，因此它能反映带约束的一阶驻点条件。标量部分还要计入 <span class="math inline">\(t\)</span> 方向的变化。如果某轮 <span class="math inline">\(E_k\)</span> 已等于 <span class="math inline">\(f_*\)</span>，后面的 <span class="math inline">\(E_k\)</span> 都等于这个值，下降式迫使 <span class="math inline">\(s_{k+1}=0\)</span>，精确投影表从此固定。<span class="citation" data-cites="liang-yang-2026">(<a href="../references.html#ref-liang-yang-2026" role="doc-biblioref">Liang 和 Yang 2026年</a>, 命题 C.1 与式 (C.1)–(C.3))</span></p>
+</section>
+<section id="用-kl-不等式估计下一步有多长" class="level3" data-number="3.5.6">
+<h3 data-number="3.5.6" class="anchored" data-anchor-id="用-kl-不等式估计下一步有多长"><span class="header-section-number">3.5.6</span> 用 KL 不等式估计下一步有多长</h3>
+<p><strong>先估计一阶残差 <span class="math inline">\(\rho_k\)</span>。</strong> 精确投影的最优性条件 (C.2) 给出 <span class="math inline">\(Z_k\)</span> 处的一条法向量 <span class="math inline">\(-\nabla f(X_k)-\gamma(Z_k-X_k)\)</span>。加上 <span class="math inline">\(\nabla f(Z_k)\)</span>，得到矩阵部分的一个次梯度</p>
 <p><span class="math display">\[
 V_k=\nabla f(Z_k)-\nabla f(X_k)-\gamma(Z_k-X_k).
 \]</span></p>
-<p>它的范数至多为 <span class="math inline">\((L_f+\gamma)\|Z_k-X_k\|\)</span>。把 <span class="math inline">\(Z_{k-1}\)</span> 插在这段距离中间，再用命题 2.1，便有</p>
+<p>依次用梯度的 Lipschitz 性、<span class="math inline">\(\gamma&gt;L_f\)</span>、三角不等式和前面的投影误差界，可得</p>
 <p><span class="math display">\[
-\operatorname{dist}(0,\partial\Psi(Z_k,t_k))
-\le 2\gamma\bigl(s_k+\omega\varepsilon_{k-1}\bigr)+t_k^{\tau-1}.
+\begin{aligned}
+\|V_k\|
+&amp;\le (L_f+\gamma)\|Z_k-X_k\|\\
+&amp;\le 2\gamma\bigl(\|Z_k-Z_{k-1}\|+\|Z_{k-1}-X_k\|\bigr)\\
+&amp;\le 2\gamma(s_k+\omega\varepsilon_{k-1}).
+\end{aligned}
 \]</span></p>
-<p>记 <span class="math inline">\(d_k=\omega\varepsilon_{k-1}+t_k^{\tau-1}/(2\gamma)\)</span>，以及 <span class="math inline">\(\Delta_k=\phi(E_k-f_*)-\phi(E_{k+1}-f_*)\)</span>。由 <span class="math inline">\(\phi\)</span> 的凹性，<span class="math inline">\(\Delta_k\ge \phi'(E_k-f_*)(E_k-E_{k+1})\)</span>。再用 <span class="math inline">\(E_k-E_{k+1}\ge a_0s_{k+1}^2\)</span> 和 KL 不等式，</p>
+<p>标量部分可取 <span class="math inline">\(t_k^{\tau-1}\)</span>，在 <span class="math inline">\(t_k=0\)</span> 时也可取零。选出的这对次梯度给出 <span class="math inline">\(\rho_k\)</span> 的上界，</p>
 <p><span class="math display">\[
-s_{k+1}^2\le \frac{2\gamma}{a_0}\Delta_k(s_k+d_k).
+\rho_k\le \|V_k\|+t_k^{\tau-1}\le 2\gamma(s_k+d_k),
+\qquad
+d_k=\omega\varepsilon_{k-1}+\frac{t_k^{\tau-1}}{2\gamma}.
 \]</span></p>
-<p>对右边用 <span class="math inline">\(2\sqrt{uv}\le u+v\)</span>，就得到</p>
+<p><strong>再看换过刻度的目标值降了多少。</strong> 记这一轮的降幅为</p>
+<p><span class="math display">\[
+\Delta_k=\phi(E_k-f_*)-\phi(E_{k+1}-f_*).
+\]</span></p>
+<p>凹函数的图像在切线下方，所以这个降幅至少等于第 <span class="math inline">\(k\)</span> 轮的斜率乘原来的降幅。再用下降式里对 <span class="math inline">\(s_{k+1}^2\)</span> 的控制，</p>
+<p><span class="math display">\[
+\Delta_k
+\ge\phi'(E_k-f_*)(E_k-E_{k+1})
+\ge a_0\phi'(E_k-f_*)s_{k+1}^2.
+\]</span></p>
+<p>两边乘 <span class="math inline">\(\rho_k\)</span>，就能用 KL 不等式 <span class="math inline">\(\phi'(E_k-f_*)\rho_k\ge1\)</span> 消去 <span class="math inline">\(\phi'\)</span>，</p>
+<p><span class="math display">\[
+a_0s_{k+1}^2
+\le \rho_k\Delta_k
+\le 2\gamma(s_k+d_k)\Delta_k.
+\]</span></p>
+<p>现在右边是两个非负数的乘积。开平方后，用 <span class="math inline">\(2\sqrt{uv}\le u+v\)</span>，其中 <span class="math inline">\(u=s_k+d_k\)</span>、<span class="math inline">\(v=(2\gamma/a_0)\Delta_k\)</span>，得到</p>
 <p><span class="math display">\[
 2s_{k+1}\le s_k+d_k+\frac{2\gamma}{a_0}\Delta_k.
 \]</span></p>
-<p>逐轮相加，右边的 <span class="math inline">\(\sum s_k\)</span> 可以抵消左边的一份步长和，<span class="math inline">\(\sum\Delta_k\)</span> 则首尾相消。剩下的两种误差是 <span class="math inline">\(\sum\varepsilon_k\)</span> 和 <span class="math inline">\(\sum_k t_k^{\tau-1}\)</span>。把 <span class="math inline">\(t_k\)</span> 的定义代入，就得到原文式 (2.8) 对容差的两个要求。</p>
+</section>
+<section id="把步长加起来" class="level3" data-number="3.5.7">
+<h3 data-number="3.5.7" class="anchored" data-anchor-id="把步长加起来"><span class="header-section-number">3.5.7</span> 把步长加起来</h3>
+<p>两边各减去一个 <span class="math inline">\(s_{k+1}\)</span>，先从 <span class="math inline">\(k=K\)</span> 加到有限的 <span class="math inline">\(N\)</span>。相邻的步长差与换过刻度的目标值差分别首尾相消，</p>
 <p><span class="math display">\[
-\sum_{k=0}^{\infty}\varepsilon_k&lt;\infty,\qquad
+\begin{aligned}
+\sum_{k=K}^N s_{k+1}
+&amp;\le s_K-s_{N+1}+\sum_{k=K}^N d_k
++\frac{2\gamma}{a_0}\bigl[\phi(E_K-f_*)-\phi(E_{N+1}-f_*)\bigr]\\
+&amp;\le s_K+\sum_{k=K}^N d_k+\frac{2\gamma}{a_0}\phi(E_K-f_*).
+\end{aligned}
+\]</span></p>
+<p>右边只剩 <span class="math inline">\(\sum d_k\)</span> 需要控制。它的第一项来自实际投影容差 <span class="math inline">\(\varepsilon_{k-1}\)</span>，第二项 <span class="math inline">\(t_k^{\tau-1}\)</span> 正比于 <span class="math inline">\(\bigl(\sum_{i\ge k}\varepsilon_i^2\bigr)^{1-1/\tau}\)</span>。这就是式 (2.8) 中两个可求和条件各自的作用，</p>
+<p><span class="math display">\[
+\sum_{k=0}^{\infty}\varepsilon_k&lt;\infty,
+\qquad
 \sum_{k=0}^{\infty}
 \left(\sum_{i=k}^{\infty}\varepsilon_i^2\right)^{1-1/\tau}&lt;\infty.
 \]</span></p>
-<p>在这个条件下，<span class="math inline">\(\sum_k s_{k+1}&lt;\infty\)</span>，<span class="math inline">\(Z_k\)</span> 是 Cauchy 序列。<span class="math inline">\(X_k\)</span> 与 <span class="math inline">\(Z_k\)</span> 的距离趋于零，所以整个实际序列也收敛到同一个驻点。<span class="citation" data-cites="liang-yang-2026">(<a href="../references.html#ref-liang-yang-2026" role="doc-biblioref">Liang 和 Yang 2026年</a>, 定理 2.2 第 3 项与附录 C)</span></p>
-<p>如果选 <span class="math inline">\(\varepsilon_k=(k+1)^{-\alpha}\)</span>，第一种误差可求和要求 <span class="math inline">\(\alpha&gt;1\)</span>。平方容差的尾和至多是常数乘 <span class="math inline">\(k^{-(2\alpha-1)}\)</span>，所以第二种误差可求和的充分条件为 <span class="math inline">\((2\alpha-1)(1-1/\tau)&gt;1\)</span>。例如固定 <span class="math inline">\(\tau=2\)</span>，只要 <span class="math inline">\(\alpha&gt;3/2\)</span> 就能同时满足两条。<span class="citation" data-cites="liang-yang-2026">(<a href="../references.html#ref-liang-yang-2026" role="doc-biblioref">Liang 和 Yang 2026年</a>, 式 (2.8) 与备注 2.2)</span></p>
+<p>满足这两个条件后，上界与 <span class="math inline">\(N\)</span> 无关。让 <span class="math inline">\(N\to\infty\)</span>，总路程 <span class="math inline">\(\sum s_{k+1}\)</span> 有限。任意两轮 <span class="math inline">\(Z_n,Z_m\)</span> 之间的距离至多是这两轮之间的步长之和，轮次越靠后，这段路程就越小，所以 <span class="math inline">\(Z_k\)</span> 是 Cauchy 序列。再用 <span class="math inline">\(\|Z_k-X_k\|\to0\)</span>，实际迭代也收敛到同一个极限。由前面的聚点结论，这个极限是驻点。<span class="citation" data-cites="liang-yang-2026">(<a href="../references.html#ref-liang-yang-2026" role="doc-biblioref">Liang 和 Yang 2026年</a>, 定理 2.2 第 3 项与附录 C)</span></p>
+<p>若取 <span class="math inline">\(\varepsilon_k=(k+1)^{-\alpha}\)</span>，第一条要求 <span class="math inline">\(\alpha&gt;1\)</span>，此时平方容差尾和至多是常数乘 <span class="math inline">\(k^{-(2\alpha-1)}\)</span>。第二条在 <span class="math inline">\((2\alpha-1)(1-1/\tau)&gt;1\)</span> 时成立。例如取 <span class="math inline">\(\tau=2\)</span>，<span class="math inline">\(\alpha&gt;3/2\)</span> 就能同时满足两条。<span class="citation" data-cites="liang-yang-2026">(<a href="../references.html#ref-liang-yang-2026" role="doc-biblioref">Liang 和 Yang 2026年</a>, 式 (2.8) 与备注 2.2)</span></p>
 
 
 <div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">

@@ -23,6 +23,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 /* CSS for citations */
 div.csl-bib-body { }
 div.csl-entry {
@@ -149,6 +184,25 @@ window.Quarto = {
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="../">Gromov–Wasserstein 最优传输</a> 
+        <div class="sidebar-tools-main">
+    <div class="dropdown">
+      <a href="" title="Download" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Download"><i class="bi bi-download"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item sidebar-tools-main-item" href="../gw-ipg-study.pdf">
+              <i class="bi bi-file-pdf pe-1"></i>
+            Download PDF
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item sidebar-tools-main-item" href="../gw-ipg-study.epub">
+              <i class="bi bi-journal pe-1"></i>
+            Download ePub
+            </a>
+          </li>
+      </ul>
+    </div>
+</div>
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
@@ -246,8 +300,20 @@ window.Quarto = {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">目录</h2>
+   
+  <ul>
+  <li><a href="#作者代码怎么求出-y" id="toc-作者代码怎么求出-y" class="nav-link active" data-scroll-target="#作者代码怎么求出-y"><span class="header-section-number">4.1</span> 作者代码怎么求出 <span class="math inline">\(y\)</span>？</a>
+  <ul class="collapse">
+  <li><a href="#每轮固定一张-w_k" id="toc-每轮固定一张-w_k" class="nav-link" data-scroll-target="#每轮固定一张-w_k"><span class="header-section-number">4.1.1</span> 每轮固定一张 <span class="math inline">\(W_k\)</span></a></li>
+  <li><a href="#先用当前势检查残差再决定要不要走一步" id="toc-先用当前势检查残差再决定要不要走一步" class="nav-link" data-scroll-target="#先用当前势检查残差再决定要不要走一步"><span class="header-section-number">4.1.2</span> 先用当前势检查残差，再决定要不要走一步</a></li>
+  </ul></li>
+  <li><a href="#手算第一步再复跑一次内层投影" id="toc-手算第一步再复跑一次内层投影" class="nav-link" data-scroll-target="#手算第一步再复跑一次内层投影"><span class="header-section-number">4.2</span> 手算第一步，再复跑一次内层投影</a></li>
+  <li><a href="#论文实验怎么对照" id="toc-论文实验怎么对照" class="nav-link" data-scroll-target="#论文实验怎么对照"><span class="header-section-number">4.3</span> 论文实验怎么对照？</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -272,7 +338,116 @@ window.Quarto = {
 
 
 <p>从作者代码的 <code>examples/quickstart.py</code> 开始，用 <code>src/gwipg/solver.py</code> 对照外层迭代，再用 <code>src/gwipg/projection.py</code> 对照内层投影。先查一次运行的外层状态和全部内层残差检查，再读实验中的迭代上限诊断。</p>
-<p>论文判据分母为 <span class="math inline">\(1+\lVert y\rVert_2\)</span>，上游实现使用更严格的 <span class="math inline">\(6+\lVert y\rVert_2\)</span>。检查是否满足判据时用拼接后的二范数，输出的 <code>feasibility</code> 使用行、列残差的两个二范数之和。两者都应记录其口径。</p>
+<section id="作者代码怎么求出-y" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="作者代码怎么求出-y"><span class="header-section-number">4.1</span> 作者代码怎么求出 <span class="math inline">\(y\)</span>？</h2>
+<p>论文 §3.1 和附录 E.2 交代了内层用加速梯度法（AGM），并用上一轮的对偶势热启动。下面的更新顺序和重启细节来自作者代码，核对的是子模块提交 <code>c25ed57</code> 中的 <code>projection.py</code> 和 <code>solver.py</code>。<span class="citation" data-cites="liang-yang-2026">(<a href="../references.html#ref-liang-yang-2026" role="doc-biblioref">Liang 和 Yang 2026年, 节 3.1</a> 与附录 E.2)</span></p>
+<section id="每轮固定一张-w_k" class="level3" data-number="4.1.1">
+<h3 data-number="4.1.1" class="anchored" data-anchor-id="每轮固定一张-w_k"><span class="header-section-number">4.1.1</span> 每轮固定一张 <span class="math inline">\(W_k\)</span></h3>
+<p>外层算好 <span class="math inline">\(W_k\)</span> 后，在整个内层求解期间保持它不变。第一次投影从 <span class="math inline">\(y_0=0\)</span> 开始。以后每次把上一次投影返回的对偶势作为新的 <span class="math inline">\(y_0\)</span>。边际与 <span class="math inline">\(W_k\)</span> 确定后，内层只需调整 <span class="math inline">\(n+m\)</span> 个行势和列势。</p>
+</section>
+<section id="先用当前势检查残差再决定要不要走一步" class="level3" data-number="4.1.2">
+<h3 data-number="4.1.2" class="anchored" data-anchor-id="先用当前势检查残差再决定要不要走一步"><span class="header-section-number">4.1.2</span> 先用当前势检查残差，再决定要不要走一步</h3>
+<p>下面用 <span class="math inline">\(\ell\)</span> 数内层步数。<span class="math inline">\(y_\ell\)</span> 存上一梯度步的结果，<span class="math inline">\(z_\ell\)</span> 是本次实际用来计算梯度的势。起步时两者相同，<span class="math inline">\(z_0=y_0\)</span>，加速系数从 <span class="math inline">\(t_0=1\)</span> 开始。</p>
+<ol type="1">
+<li><strong>从 <span class="math inline">\(z_\ell\)</span> 恢复候选耦合。</strong> 把 <span class="math inline">\(z_\ell\)</span> 拆成行势 <span class="math inline">\(u\)</span> 和列势 <span class="math inline">\(v\)</span>，令每格 <span class="math inline">\(\Pi_{ij}=[(W_k)_{ij}+u_i+v_j]_+\)</span>。再算行和、列和，各自减去目标边际。拼起来的向量就是 <span class="math inline">\(\nabla g_k(z_\ell)\)</span>。</li>
+<li><strong>先检查能否结束。</strong> 若 <span class="math inline">\(\|\nabla g_k(z_\ell)\|_2\le\varepsilon_k/(6+\|z_\ell\|_2)\)</span>，代码返回这张候选矩阵和 <span class="math inline">\(z_\ell\)</span>。这一轮的 <span class="math inline">\(\varepsilon_k\)</span> 由外层给定，代码用 <code>proj_tol_scale / (k + 1) ** expon</code>。</li>
+<li><strong>残差还大时，做一个梯度步和一次加速外推。</strong> 代码先用梯度更新 <span class="math inline">\(y\)</span>，再用两次 <span class="math inline">\(y\)</span> 的差预测下一次检查的位置 <span class="math inline">\(z\)</span>。</li>
+</ol>
+<p><span class="math display">\[
+\begin{aligned}
+y_{\ell+1}&amp;=z_\ell-\eta\,\nabla g_k(z_\ell),\\
+t_{\ell+1}&amp;=\frac{1+\sqrt{1+4t_\ell^2}}{2},\\
+z_{\ell+1}&amp;=y_{\ell+1}
++\frac{t_\ell-1}{t_{\ell+1}}(y_{\ell+1}-y_\ell).
+\end{aligned}
+\]</span></p>
+<p>每次预测以后，就用新的 <span class="math inline">\(z_{\ell+1}\)</span> 回到第 1 步。第一次更新的外推系数为零，因为 <span class="math inline">\(t_0=1\)</span>。默认每做满 500 次更新就重启一次，把这次外推用到的两个 <span class="math inline">\(t\)</span> 都置为 <span class="math inline">\(1\)</span>，让该次外推量归零。</p>
+<p>内层步长是 <span class="math inline">\(\eta=\texttt{lr\_const}/(n+m)\)</span>。作者代码默认 <code>lr_const=2.0</code>。由第 2 章的残差公式，可用 <span class="math inline">\(n+m\)</span> 作为对偶梯度的 Lipschitz 上界，所以 <code>lr_const=1.0</code> 对应按这个上界取倒数的步长。每次算梯度只需逐格加势、取正部和求行列和，开销为 <span class="math inline">\(O(nm)\)</span>。<span class="citation" data-cites="liang-yang-2026">(<a href="../references.html#ref-liang-yang-2026" role="doc-biblioref">Liang 和 Yang 2026年</a>, 附录 E.2)</span></p>
+<p>如果用满迭代预算，代码会用最后一次梯度步得到的 <span class="math inline">\(y\)</span> 重建耦合，再检查这对返回值的残差。看 <code>final_err</code> 和 <code>threshold</code> 的比较，或直接读 <code>converged</code>。<code>hit_iteration_limit</code> 只记录预算是否用满。内层停机用拼接后向量的二范数，外层日志中的 <code>feasibility</code> 则是行、列残差的两个二范数相加。</p>
+</section>
+</section>
+<section id="手算第一步再复跑一次内层投影" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="手算第一步再复跑一次内层投影"><span class="header-section-number">4.2</span> 手算第一步，再复跑一次内层投影</h2>
+<p>取下面这张 <span class="math inline">\(W_k\)</span>，只跑一次内层投影，方便逐步核对。这个例子固定输入，无随机种子。</p>
+<p><span class="math display">\[
+W_k=
+\begin{pmatrix}
+0.24&amp;-0.05&amp;0.10\\
+0.02&amp;0.21&amp;-0.04\\
+-0.07&amp;0.14&amp;0.20
+\end{pmatrix},
+\qquad
+a=(0.40,0.35,0.25),\quad b=(0.30,0.40,0.30).
+\]</span></p>
+<p>从零势开始，先把 <span class="math inline">\(W_k\)</span> 的负格截到零。得到的行和是 <span class="math inline">\((0.34,0.23,0.34)\)</span>，列和是 <span class="math inline">\((0.26,0.35,0.30)\)</span>。按行在前、列在后的顺序，第一条梯度就是</p>
+<p><span class="math display">\[
+\nabla g_k(0)=(-0.06,-0.12,0.09,\,-0.04,-0.05,0)^\top.
+\]</span></p>
+<p>先取 <code>lr_const=1.0</code>，所以 <span class="math inline">\(\eta=1/6\)</span>。残差 <span class="math inline">\(0.173781\)</span> 超过阈值 <span class="math inline">\(10^{-4}/6\)</span>，第一次梯度步给出</p>
+<p><span class="math display">\[
+y_1=-\tfrac16\nabla g_k(0)
+=(0.01,0.02,-0.015,\,0.0066667,0.0083333,0)^\top.
+\]</span></p>
+<p>比如第一行缺 <span class="math inline">\(0.06\)</span>，所以第一个行势增加 <span class="math inline">\(0.01\)</span>。第三行多 <span class="math inline">\(0.09\)</span>，第三个行势就减小 <span class="math inline">\(0.015\)</span>。这一次外推为零，下一次直接在 <span class="math inline">\(z_1=y_1\)</span> 检查残差。第二次梯度更新后，外推系数约为 <span class="math inline">\(0.28175\)</span>，于是从 <span class="math inline">\(y_2\)</span> 沿 <span class="math inline">\(y_2-y_1\)</span> 再走一小段，得到 <span class="math inline">\(z_2\)</span>。</p>
+<p>2026-11-28 在 macOS arm64 上用 Python 3.15.2、NumPy 2.5.5 和作者代码 <code>c25ed57</code> 实跑。两次都用 <span class="math inline">\(\varepsilon_k=10^{-4}\)</span>、零初值和 1,000 次检查预算。</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 18%">
+<col style="width: 13%">
+<col style="width: 18%">
+<col style="width: 18%">
+<col style="width: 18%">
+<col style="width: 13%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;"><code>lr_const</code></th>
+<th>前四次残差</th>
+<th style="text-align: right;">检查次数</th>
+<th style="text-align: right;">返回残差</th>
+<th style="text-align: right;">返回阈值</th>
+<th><code>converged</code></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1.0</td>
+<td>0.173781, 0.104137, 0.066534, 0.043017</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;"><span class="math inline">\(1.0645\times10^{-5}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.6415\times10^{-5}\)</span></td>
+<td>是</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2.0</td>
+<td>0.173781, 0.068150, 0.033772, 0.021942</td>
+<td style="text-align: right;">1,000</td>
+<td style="text-align: right;">0.340903</td>
+<td style="text-align: right;"><span class="math inline">\(1.6424\times10^{-5}\)</span></td>
+<td>否</td>
+</tr>
+</tbody>
+</table>
+<p>在这个输入上，较大的步长起初降得更快，后续残差回升，最后用满预算。<code>lr_const=1.0</code> 达标时返回的行势约为 <span class="math inline">\((0.031251,0.047918,-0.062922)\)</span>，列势约为 <span class="math inline">\((-0.019588,0.027918,0.007918)\)</span>。将它们加回 <span class="math inline">\(W_k\)</span> 并取正部，就得到这轮返回的耦合。</p>
+<p>从仓库根目录运行下列命令可以复查。</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run <span class="at">--with</span> ./examples/GWIPG python <span class="at">-B</span> <span class="at">-</span> <span class="op">&lt;&lt;'PY'</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="st">import numpy as np</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="st">from gwipg import proj_transport_polytope</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="st">W = np.array([[.24, -.05, .10], [.02, .21, -.04], [-.07, .14, .20]])</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="st">a = np.array([.40, .35, .25])</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="st">b = np.array([.30, .40, .30])</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="st">for scale in (1.0, 2.0):</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="st">    plan, y, stats = proj_transport_polytope(</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="st">        W, a, b, tol=1e-4, max_iter=1000, lr_const=scale</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="st">    )</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="st">    print(scale, stats["err"][:4], stats["n_iter"])</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="st">    print(stats["final_err"], stats["threshold"], stats["converged"])</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="st">    print(y)</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="op">PY</span></span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="论文实验怎么对照" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="论文实验怎么对照"><span class="header-section-number">4.3</span> 论文实验怎么对照？</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -317,6 +492,7 @@ window.Quarto = {
 Liang, Ling, 和 Lei Yang. 2026年. <span>《A Provably Convergent and Practical Algorithm for <span>Gromov–Wasserstein</span> Optimal Transport》</span>. <em>arXiv preprint arXiv:2605.04175v2</em>. <a href="https://arxiv.org/abs/2605.04175v2">https://arxiv.org/abs/2605.04175v2</a>.
 </div>
 </div>
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
