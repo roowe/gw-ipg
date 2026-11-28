@@ -1,0 +1,380 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Gromov–Wasserstein 最优传输",
+    "section": "",
+    "text": "导读\nGromov–Wasserstein 最优传输（GWOT）用各域内部的距离寻找跨域匹配。本文研读的 iPG 方法允许欧氏投影提前停止，并用可计算的边际残差条件连接有限步实现与收敛证明。(Liang 和 Yang 2026年)\n研读顺序从平方损失的化简开始，接着对照 Algorithm 1 与实现，最后分开检查证明假设和实验指标。\n\n\n\n章\n读完后完成的任务\n\n\n\n\n1  从关系匹配到优化问题\n推出平方损失的等价目标与梯度\n\n\n2  用边际残差控制投影精度\n计算一次投影的候选矩阵并检查残差\n\n\n3  聚点与整序列收敛\n写出聚点与整序列收敛各自的条件\n\n\n4  对照代码与实验\n跑通最小样例，定位正式实验参数\n\n\n5  闭卷复习\n闭卷作答，再用原文和代码订正\n\n\n\n\n\n\n\nLiang, Ling, 和 Lei Yang. 2026年. 《A Provably Convergent and Practical Algorithm for Gromov–Wasserstein Optimal Transport》. arXiv preprint arXiv:2605.04175v2. https://arxiv.org/abs/2605.04175v2.",
+    "crumbs": [
+      "导读"
+    ]
+  },
+  {
+    "objectID": "chapters/01-formulation.html",
+    "href": "chapters/01-formulation.html",
+    "title": "1  从关系匹配到优化问题",
+    "section": "",
+    "text": "1.1 从耦合矩阵抽两次\n设两域的内部距离矩阵为 \\(C_X,C_Y\\)，边际分布为 \\(a,b\\)。耦合矩阵 \\(\\Pi\\) 的格子 \\(\\Pi_{ij}\\) 是一次抽到配对 \\((x_i,y_j)\\) 的概率。第 \\(i\\) 行把 \\(x_i\\) 的所有可能配对加起来，行和 \\(a_i=\\sum_j\\Pi_{ij}\\) 就是一次抽到源点 \\(x_i\\) 的概率。同理，列和 \\(b_j=\\sum_i\\Pi_{ij}\\) 是一次抽到目标点 \\(y_j\\) 的概率。\n从同一张 \\(\\Pi\\) 独立抽两次，得到 \\((x_i,y_j)\\) 和 \\((x_{i'},y_{j'})\\)。这两次配对出现的概率是 \\(\\Pi_{ij}\\Pi_{i'j'}\\)。取出两个源点，它们的距离是 \\(D_X=(C_X)_{ii'}\\)。取出两个目标点，它们的距离是 \\(D_Y=(C_Y)_{jj'}\\)。两个配对给了每个域各两个点，可以据此比较两边的距离。",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>从关系匹配到优化问题</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/01-formulation.html#展开平方损失",
+    "href": "chapters/01-formulation.html#展开平方损失",
+    "title": "1  从关系匹配到优化问题",
+    "section": "1.2 展开平方损失",
+    "text": "1.2 展开平方损失\n\\(\\mathbb E_\\Pi[\\cdot]\\) 表示按同一张 \\(\\Pi\\) 独立抽两次，对括号里的量取加权平均。论文式 (1.1) 在平方损失下取的就是 \\(\\mathbb E_\\Pi[(D_X-D_Y)^2]\\)。(Liang 和 Yang 2026年, 节 1)\n先看一种具体的结果，假设两次抽到了 \\((x_i,y_j)\\) 和 \\((x_{i'},y_{j'})\\)。记这次得到的源域距离为 \\(u=(C_X)_{ii'}\\)、目标域距离为 \\(v=(C_Y)_{jj'}\\)。此时 \\(u,v\\) 都是具体数值，可以直接用平方公式\n\\[\n(u-v)^2=u^2+v^2-2uv.\n\\]\n这组结果出现的概率是 \\(p=\\Pi_{ij}\\Pi_{i'j'}\\)。等式两边乘以 \\(p\\)，就得到这组结果在加权平均里的贡献。\n\\[\np(u-v)^2=pu^2+pv^2-2puv.\n\\]\n对所有 \\(i,j,i',j'\\) 求和。这里的 \\(p,u,v\\) 都按当前这组下标取值。\n\\[\n\\begin{aligned}\n\\sum_{i,j,i',j'} p(u-v)^2\n&=\\sum_{i,j,i',j'} pu^2+\\sum_{i,j,i',j'} pv^2\\\\\n&\\quad-2\\sum_{i,j,i',j'} puv.\n\\end{aligned}\n\\]\n左边对距离差平方取平均。右边三个求和分别对源域距离平方、目标域距离平方和两边距离的乘积取平均。用期望符号写回去就是\n\\[\n\\mathbb E_\\Pi[(D_X-D_Y)^2]\n=\\mathbb E_\\Pi[D_X^2]+\\mathbb E_\\Pi[D_Y^2]\n-2\\mathbb E_\\Pi[D_XD_Y].\n\\]",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>从关系匹配到优化问题</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/01-formulation.html#为什么前两项是常数",
+    "href": "chapters/01-formulation.html#为什么前两项是常数",
+    "title": "1  从关系匹配到优化问题",
+    "section": "1.3 为什么前两项是常数",
+    "text": "1.3 为什么前两项是常数\n\n1.3.1 源域，按分布 \\(a\\) 抽样\n固定两次出现的源点 \\(x_i,x_{i'}\\)，把可能抽到的所有目标点加起来。第一次抽到 \\(x_i\\) 的概率是 \\(a_i\\)，第二次抽到 \\(x_{i'}\\) 的概率是 \\(a_{i'}\\)。两次抽样独立，所以这两个源点依次出现的概率是 \\(a_i a_{i'}\\)。对每对源点的距离平方加权求和，得到\n\\[\n\\mathbb E_\\Pi[D_X^2]\n=\\sum_{i,i'} a_i a_{i'}\\bigl((C_X)_{ii'}\\bigr)^2.\n\\]\n例如，源域有三个点，位于数轴上的 \\(0,1,2\\)，概率依次是 \\(a=(1/2,1/4,1/4)\\)。独立抽两个源点，抽到同一点时距离为 \\(0\\)。其余三对各有两种抽样顺序。例如先抽到 \\(0\\) 再抽到 \\(1\\) 的概率是 \\(\\tfrac12\\cdot\\tfrac14\\)，反过来也是这个概率。把两个顺序都算进去，得到\n\\[\n\\mathbb E_\\Pi[D_X^2]\n=2\\left(\n\\tfrac12\\cdot\\tfrac14\\cdot 1^2\n+\\tfrac12\\cdot\\tfrac14\\cdot 2^2\n+\\tfrac14\\cdot\\tfrac14\\cdot 1^2\n\\right)=\\tfrac{11}{8}.\n\\]\n这里的三项依次对应点对 \\(\\{0,1\\}\\)、\\(\\{0,2\\}\\)、\\(\\{1,2\\}\\)。只要 \\(\\Pi\\) 的行和仍是这个 \\(a\\)，每对源点的抽样概率就相同，期望仍是 \\(11/8\\)。\n\n\n1.3.2 目标域，按分布 \\(b\\) 抽样\n固定两次出现的目标点 \\(y_j,y_{j'}\\)，把可能抽到的所有源点加起来。两次分别抽到这两个目标点的概率是 \\(b_j\\) 和 \\(b_{j'}\\)，对应的距离由 \\(C_Y\\) 给出。因此\n\\[\n\\mathbb E_\\Pi[D_Y^2]\n=\\sum_{j,j'} b_j b_{j'}\\bigl((C_Y)_{jj'}\\bigr)^2.\n\\]\n另举一个目标域的例子。三个点位于数轴上的 \\(0,2,4\\)，概率依次是 \\(b=(1/4,1/2,1/4)\\)。独立抽两个目标点，三个不同点对 \\(\\{0,2\\}\\)、\\(\\{0,4\\}\\)、\\(\\{2,4\\}\\) 的距离分别是 \\(2,4,2\\)。计入两个抽样顺序，得到\n\\[\n\\mathbb E_\\Pi[D_Y^2]\n=2\\left(\n\\tfrac14\\cdot\\tfrac12\\cdot 2^2\n+\\tfrac14\\cdot\\tfrac14\\cdot 4^2\n+\\tfrac12\\cdot\\tfrac14\\cdot 2^2\n\\right)=4.\n\\]\n只要 \\(\\Pi\\) 的列和仍是这个 \\(b\\)，这个期望就保持为 \\(4\\)。",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>从关系匹配到优化问题</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/01-formulation.html#等价的优化目标",
+    "href": "chapters/01-formulation.html#等价的优化目标",
+    "title": "1  从关系匹配到优化问题",
+    "section": "1.4 等价的优化目标",
+    "text": "1.4 等价的优化目标\n在固定行和与列和的可行域上，前两项都是常数。总损失等于这两个常数之和减去两倍交叉项，所以最小化总损失等价于最大化 \\(\\mathbb E_\\Pi[D_XD_Y]\\)。\n\n1.4.1 把交叉项写成矩阵内积\n先固定第一次抽到的配对 \\((x_i,y_j)\\)，把第二次抽到的所有配对加起来。\n\\[\n\\mathbb E_\\Pi[D_XD_Y]\n=\\sum_{i,j}\\Pi_{ij}\n  \\underbrace{\\sum_{i',j'}(C_X)_{ii'}\\,\\Pi_{i'j'}\\,(C_Y)_{jj'}}\n             _{(C_X\\Pi C_Y^\\top)_{ij}}.\n\\]\n括号下方的矩阵乘积来自下标顺序。\\(C_X\\) 从 \\(i\\) 走到 \\(i'\\)，\\(\\Pi\\) 从 \\(i'\\) 走到 \\(j'\\)，最后需要从 \\(j'\\) 走到 \\(j\\)。距离乘积里的目标域因子是 \\((C_Y)_{jj'}\\)，恰好等于 \\((C_Y^\\top)_{j'j}\\)。因此，交叉项就是把 \\(C_X\\Pi C_Y^\\top\\) 和 \\(\\Pi\\) 对应格子的乘积加起来，也就是矩阵内积 \\(\\langle C_X\\Pi C_Y^\\top,\\Pi\\rangle\\)。\n距离对称意味着 \\(d_Y(y_j,y_{j'})=d_Y(y_{j'},y_j)\\)，所以 \\(C_Y^\\top=C_Y\\)。这一步便把交叉项写成 \\(\\langle C_X\\Pi C_Y,\\Pi\\rangle\\)。取负号，把最大化改写成最小化，就得到论文式 (1.2) 的目标函数\n\\[\nf(\\Pi)=-\\langle C_X\\Pi C_Y,\\Pi\\rangle.\n\\]\n\n\n1.4.2 为什么梯度里有系数 \\(2\\)\n内积的左右两边都含有 \\(\\Pi\\)。给 \\(\\Pi\\) 一个小改动 \\(H\\)，展开 \\(f(\\Pi+H)\\)。把只含一次 \\(H\\) 的两项取出来，就是一阶变化\n\\[\n-\\langle C_XH C_Y,\\Pi\\rangle\n-\\langle C_X\\Pi C_Y,H\\rangle.\n\\]\n先把第一项的内积按格子展开。每个 \\((C_XHC_Y)_{ij}\\) 乘上 \\(\\Pi_{ij}\\)，再对 \\(i,j\\) 求和。把同一个 \\(H_{k\\ell}\\) 的系数收在一起，得到\n\\[\n\\begin{aligned}\n\\langle C_XHC_Y,\\Pi\\rangle\n&=\\sum_{i,j}\\sum_{k,\\ell}\n  (C_X)_{ik}H_{k\\ell}(C_Y)_{\\ell j}\\Pi_{ij}\\\\\n&=\\sum_{k,\\ell}H_{k\\ell}\n  \\left(\\sum_{i,j}(C_X)_{ik}\\Pi_{ij}(C_Y)_{\\ell j}\\right).\n\\end{aligned}\n\\]\n要把括号里的和写成矩阵乘法，下标要按 \\(k\\to i\\to j\\to\\ell\\) 接起来。\n\n左边的因子需要用第 \\(k\\) 行、第 \\(i\\) 列，所以把 \\((C_X)_{ik}\\) 写成 \\((C_X^\\top)_{ki}\\)。\n右边的因子需要用第 \\(j\\) 行、第 \\(\\ell\\) 列，所以把 \\((C_Y)_{\\ell j}\\) 写成 \\((C_Y^\\top)_{j\\ell}\\)。\n\n这样，括号里的和就是 \\((C_X^\\top\\Pi C_Y^\\top)_{k\\ell}\\)。它和 \\(H_{k\\ell}\\) 逐格相乘再求和，得到\n\\[\n\\langle C_XHC_Y,\\Pi\\rangle\n=\\langle H,C_X^\\top\\Pi C_Y^\\top\\rangle.\n\\]\n现在才用到对称性。当 \\(C_X\\) 和 \\(C_Y\\) 都对称时，右边的两个转置可以去掉。一阶变化中的两个内积于是相同，合起来是 \\(-2\\langle C_X\\Pi C_Y,H\\rangle\\)。梯度就是这个内积中与 \\(H\\) 相乘的矩阵\n\\[\n\\nabla f(\\Pi)=-2C_X\\Pi C_Y.\n\\]\n梯度的 Lipschitz 常数可取 \\(2\\lVert C_X\\rVert_2\\lVert C_Y\\rVert_2\\)。复习时，标出哪一步用到了固定边际，哪一步用到了距离矩阵的对称性。\n附录的四格方向从运输回路的交替扰动出发，继续算出完整 GW 损失沿一个可行方向的二次项。(Vayer 2026年)\n\n\n\n\nLiang, Ling, 和 Lei Yang. 2026年. 《A Provably Convergent and Practical Algorithm for Gromov–Wasserstein Optimal Transport》. arXiv preprint arXiv:2605.04175v2. https://arxiv.org/abs/2605.04175v2.\n\n\nVayer, Titouan. 2026年. 《On sparsity, extremal structure, and monotonicity properties of Wasserstein and Gromov–Wasserstein optimal transport plans》. arXiv preprint arXiv:2602.16265v3. https://arxiv.org/abs/2602.16265v3.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>从关系匹配到优化问题</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/02-algorithm.html",
+    "href": "chapters/02-algorithm.html",
+    "title": "2  用边际残差控制投影精度",
+    "section": "",
+    "text": "2.1 外层给出投影中心\niPG 每轮先算一张梯度步矩阵 \\(W_k\\)，然后在内层只求一组行势和列势 \\(y\\)。给定 \\(y\\)，候选耦合可以逐格算出来。候选耦合的边际残差达到要求后，就进入下一轮。\n从当前非负耦合 \\(\\Pi^k\\) 出发，先做一步梯度更新。\n\\[\nW_k=\\Pi^k-\\gamma^{-1}\\nabla f(\\Pi^k).\n\\]\n原文 Algorithm 1 固定逆步长 \\(\\gamma&gt;L_f\\)，其中 \\(L_f\\) 是梯度的 Lipschitz 常数。做完这一梯度步后，要在运输多面体 \\(U(a,b)\\) 中找离 \\(W_k\\) 最近的矩阵。这来自原文式 (2.2) 的配方。\n\\[\n\\begin{aligned}\n&\\langle\\nabla f(\\Pi^k),\\Pi-\\Pi^k\\rangle\n+\\tfrac{\\gamma}{2}\\|\\Pi-\\Pi^k\\|_F^2\\\\\n&\\qquad=\\tfrac{\\gamma}{2}\\|\\Pi-W_k\\|_F^2\n-\\tfrac1{2\\gamma}\\|\\nabla f(\\Pi^k)\\|_F^2.\n\\end{aligned}\n\\]\n最后一项与待求的 \\(\\Pi\\) 无关，第一项只衡量它离 \\(W_k\\) 多远。(Liang 和 Yang 2026年, 式 (2.2) 与 (2.7))",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>用边际残差控制投影精度</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/02-algorithm.html#内层只求行势和列势-y",
+    "href": "chapters/02-algorithm.html#内层只求行势和列势-y",
+    "title": "2  用边际残差控制投影精度",
+    "section": "2.2 内层只求行势和列势 \\(y\\)",
+    "text": "2.2 内层只求行势和列势 \\(y\\)\n用 \\(A\\) 把矩阵的行和、列和拼起来，给定的两组边际拼成 \\(r=(a,b)\\)。行和等式各配一个乘子 \\(u_i\\)，列和等式各配一个乘子 \\(v_j\\)，合在一起就是 \\(y=(u,v)\\)。\n第 \\((i,j)\\) 格同时出现在第 \\(i\\) 行和第 \\(j\\) 列的和里，所以它收到的修正是 \\(u_i+v_j\\)。按下标展开，这个关系写成\n\\[\n\\begin{aligned}\n\\langle y,A\\Pi\\rangle\n&=\\sum_i u_i\\sum_j\\Pi_{ij}+\\sum_j v_j\\sum_i\\Pi_{ij}\\\\\n&=\\sum_{i,j}(u_i+v_j)\\Pi_{ij}.\n\\end{aligned}\n\\]\n例如，\\(\\Pi_{12}\\) 在第一行的和里乘 \\(u_1\\)，在第二列的和里乘 \\(v_2\\)，两项合起来是 \\((u_1+v_2)\\Pi_{12}\\)。\n\n2.2.1 从投影推到对偶目标\n给投影目标加上边际等式的乘子项，得到第 \\(k\\) 轮的拉格朗日函数。\n\\[\n\\mathcal L_k(\\Pi,y)\n=\\tfrac12\\|\\Pi-W_k\\|_F^2-\\langle y,A\\Pi-r\\rangle.\n\\]\n固定 \\(y\\) 后，在 \\(\\Pi\\ge0\\) 上逐格最小化 \\(\\mathcal L_k(\\Pi,y)\\)。第 \\((i,j)\\) 格的目标展开为\n\\[\n\\begin{aligned}\n\\tfrac12\\bigl(\\Pi_{ij}-(W_k)_{ij}\\bigr)^2-(u_i+v_j)\\Pi_{ij}\n&=\\tfrac12(W_k)_{ij}^{\\,2}+\\tfrac12\\Pi_{ij}^{\\,2}\n-\\bigl((W_k)_{ij}+u_i+v_j\\bigr)\\Pi_{ij}.\n\\end{aligned}\n\\]\n\n若 \\((W_k)_{ij}+u_i+v_j&gt;0\\)，最小值在 \\(\\Pi_{ij}=(W_k)_{ij}+u_i+v_j\\) 取得。代回后，右侧后两项合成 \\(-\\tfrac12((W_k)_{ij}+u_i+v_j)^2\\)。\n若 \\((W_k)_{ij}+u_i+v_j\\le0\\)，最小值在 \\(\\Pi_{ij}=0\\) 取得，右侧后两项都为零。\n\n把各格取到的最优运量拼起来，就是当前 \\(y\\) 对应的候选耦合。每格先加行势和列势，再把负值截到零。\n\\[\n\\Pi_{ij}=[(W_k)_{ij}+u_i+v_j]_+.\n\\]\n每格的最小值是 \\(\\tfrac12(W_k)_{ij}^{\\,2}-\\tfrac12[(W_k)_{ij}+u_i+v_j]_+^2\\)。逐格相加，再加回乘子项里的 \\(\\langle r,y\\rangle\\)，得到\n\\[\n\\min_{\\Pi\\ge0}\\mathcal L_k(\\Pi,y)\n=\\tfrac12\\|W_k\\|_F^2\n-\\tfrac12\\sum_{i,j}[(W_k)_{ij}+u_i+v_j]_+^2+\\langle r,y\\rangle.\n\\]\n对偶要对 \\(y\\) 最大化这个值。去掉与 \\(y\\) 无关的 \\(\\tfrac12\\|W_k\\|_F^2\\)，再取负号改为最小化，就得到内层最终要解的凸优化问题。(Liang 和 Yang 2026年, 式 (2.1) 与 (2.5))\n\\[\n\\min_y\\ g_k(y),\n\\qquad\ng_k(y)=\\tfrac12\\sum_{i,j}[(W_k)_{ij}+u_i+v_j]_+^2-\\langle r,y\\rangle.\n\\]",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>用边际残差控制投影精度</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/02-algorithm.html#梯度就是边际残差够小就停",
+    "href": "chapters/02-algorithm.html#梯度就是边际残差够小就停",
+    "title": "2  用边际残差控制投影精度",
+    "section": "2.3 梯度就是边际残差，够小就停",
+    "text": "2.3 梯度就是边际残差，够小就停\n因为 \\(\\tfrac12[s]_+^2\\) 的导数是 \\([s]_+\\)，对 \\(u_i\\) 求偏导时，把候选耦合第 \\(i\\) 行加起来，再减去 \\(a_i\\)。对 \\(v_j\\) 求偏导时，把第 \\(j\\) 列加起来，再减去 \\(b_j\\)。拼起来就是\n\\[\n\\nabla g_k(y)=A\\Pi-r.\n\\]\n普通对偶梯度步沿梯度的反方向调势。比如某行的质量太多，就调低对应的行势。\nAlgorithm 1 检查的是梯度大小，也就是候选矩阵的边际残差。满足原文式 (2.3) 后，把当前候选 \\(\\Pi\\) 记为 \\(\\Pi^{k+1}\\)。\n\\[\n\\|\\nabla g_k(y)\\|_2\n=\\|A\\Pi-r\\|_2\n\\le\\frac{\\varepsilon_k}{1+\\|y\\|_2}.\n\\]\n\\(\\varepsilon_k\\) 是外层给的误差预算。乘子大时，允许的残差更小，因为第三章要控制乘子大小与修复误差的乘积。精确投影存在对应的对偶最优解，那里梯度为零。若内层迭代收敛到这样的乘子，任意正的 \\(\\varepsilon_k\\) 都能在有限步内达标。取 \\(\\varepsilon_k=0\\) 时，这一轮要求精确投影。(Liang 和 Yang 2026年, 式 (2.3) 与备注 2.1)",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>用边际残差控制投影精度</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/02-algorithm.html#手算一次接受判据",
+    "href": "chapters/02-algorithm.html#手算一次接受判据",
+    "title": "2  用边际残差控制投影精度",
+    "section": "2.4 手算一次接受判据",
+    "text": "2.4 手算一次接受判据\n取 \\(a=b=(1/2,1/2)\\)、\\(W_k=\\operatorname{diag}(0.51,0.49)\\)、\\(y=0\\)。候选矩阵就是 \\(W_k\\)，行和、列和都是 \\((0.51,0.49)\\)，因此\n\\[\nAW_k-r=(0.01,-0.01,0.01,-0.01)^\\top,\\qquad\n\\|\\nabla g_k(0)\\|_2=0.02.\n\\]\n此时分母为 \\(1\\)。若 \\(\\varepsilon_k=0.03\\)，这一轮接受 \\(W_k\\)。若 \\(\\varepsilon_k=0.01\\)，就继续调势。\n作者代码用上一轮的对偶势热启动，残差阈值更严，为 \\(\\varepsilon_k/(6+\\|y\\|_2)\\)。内层达到迭代上限时，仍要比较返回点的残差和阈值。实验也使用了自适应外层步长，读收敛证明时对应的是固定 \\(\\gamma&gt;L_f\\) 的算法设置。(Liang 和 Yang 2026年, 节 3 与附录 E.2)\n\n\n\n\nLiang, Ling, 和 Lei Yang. 2026年. 《A Provably Convergent and Practical Algorithm for Gromov–Wasserstein Optimal Transport》. arXiv preprint arXiv:2605.04175v2. https://arxiv.org/abs/2605.04175v2.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>用边际残差控制投影精度</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/03-convergence.html",
+    "href": "chapters/03-convergence.html",
+    "title": "3  聚点与整序列收敛",
+    "section": "",
+    "text": "3.1 定理 2.1：为什么聚点都是驻点？\n我们按原文定理 2.1、命题 2.1、定理 2.2 的顺序重证。(Liang 和 Yang 2026年, 节 2 与附录 A–C)\n设 \\(U=U(a,b)\\)，两边总质量为 \\(1\\)，逆步长固定为 \\(\\gamma&gt;L_f\\)。下面用三个名字区分同一轮里出现的矩阵。\n\\(Y_k\\) 和 \\(Z_k\\) 都是证明用的辅助点。注意 \\(Z_k\\) 对应的是从 \\(X_k\\) 出发的这一步，所以它和算法下一轮的 \\(X_{k+1}\\) 配对。以下矩阵范数简记为 \\(\\|\\cdot\\|=\\|\\cdot\\|_F\\)，边际向量及乘子的范数用 \\(\\|\\cdot\\|_2\\)。",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>聚点与整序列收敛</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/03-convergence.html#定理-2.1为什么聚点都是驻点",
+    "href": "chapters/03-convergence.html#定理-2.1为什么聚点都是驻点",
+    "title": "3  聚点与整序列收敛",
+    "section": "",
+    "text": "3.1.1 先把每一轮的结果修成可行点\n给定非负矩阵 \\(X\\)，先把超额的行按比例缩到目标行和，再把仍然超额的列按比例缩到目标列和。记两步一共裁掉的质量为 \\(m_{\\mathrm{cut}}\\)。\n\n裁行时，裁掉的正好是原始矩阵里所有行的超额之和。\n裁列时，每列已经受过一轮行缩放，列和只会变小或持平。此时每列能裁掉的质量，至多等于这列原来的超额。\n\n因此，\\(m_{\\mathrm{cut}}\\) 至多等于 \\(X\\) 原来的行超额总量加上列超额总量。接下来把这个上界写成残差。\n先看行。设行超额总量为 \\(E_a\\)、行缺额总量为 \\(D_a\\)，两者都取非负值。行残差的 L1 范数 \\(R_a\\) 把每行的偏差取绝对值相加，因此 \\(R_a=E_a+D_a\\)。如果保留偏差的正负号再求和，超额和缺额会抵消一部分，留下的就是原始总质量 \\(M\\) 减去目标总质量 \\(1\\)，即 \\(E_a-D_a=M-1\\)。把这两个式子相加，就得到行超额总量。列的算法相同。\n\\[\nE_a=\\frac{R_a+(M-1)}{2},\\qquad\nE_b=\\frac{R_b+(M-1)}{2}.\n\\]\n记 \\(R=R_a+R_b\\) 为行、列残差的两个 L1 范数之和，则 \\(m_{\\mathrm{cut}}\\le E_a+E_b=R/2+M-1\\)。\n设缩放后的矩阵为 \\(T\\)，行缺口 \\(u=a-T\\mathbf1_m\\)、列缺口 \\(v=b-T^\\top\\mathbf1_n\\) 都非负，且它们的总量同为 \\(m_{\\mathrm{fill}}=1-M+m_{\\mathrm{cut}}\\)。若 \\(m_{\\mathrm{fill}}&gt;0\\)，令 \\(Y=T+uv^\\top/m_{\\mathrm{fill}}\\)。新增矩阵的行和为 \\(u\\)、列和为 \\(v\\)，一次补齐两组边际。若缺口为零，直接取 \\(Y=T\\)。移除和补入的质量之和控制矩阵的改变量，因此\n\\[\n\\|Y-X\\|_F\\le \\|Y-X\\|_1\n\\le m_{\\mathrm{cut}}+(1-M+m_{\\mathrm{cut}})\n\\le R+(M-1)\\le 2R.\n\\]\n最后一步用到 \\(M-1\\le R\\)。把行列残差拼在一起，用 Cauchy–Schwarz 不等式得到原文引理 A.1 的量级\n\\[\n\\|Y-X\\|\\le C_A\\|AX-r\\|_2,\\qquad C_A=2\\sqrt{n+m}.\n\\]\n应用到每个 \\(X_k\\)，就得到了可行的 \\(Y_k\\)。接受条件给出 \\(\\|Y_{k+1}-X_{k+1}\\|\\le C_A\\varepsilon_k\\)。对初值可令 \\(\\varepsilon_{-1}=\\|AX_0-r\\|_2\\)，同一上界也覆盖 \\(k=0\\) 的修复。因为 \\(\\sum_k\\varepsilon_k&lt;\\infty\\)，容差有界且趋于零。可行点的总质量为 1，\\(Y_k\\) 有界，所以 \\(X_k\\) 也有界。两者距离趋于零，共享聚点。(Liang 和 Yang 2026年, 引理 A.1)\n\n\n3.1.2 把投影公式改写成近似最优性不等式\n记 \\(g_k=\\nabla f(X_k)\\)，\\(y=y^{k+1}\\)。为缩短后面的矩阵等式，记 \\((A^*y)_{ij}=u_i+v_j\\)。这个算子是 \\(A\\) 的伴随，因为把乘子项按格子加总就有 \\(\\langle A^*y,\\Pi\\rangle=\\langle y,A\\Pi\\rangle\\)。于是 \\(X_{k+1}=[W_k+A^*y]_+\\)，截断掉的负部可写成\n\\[\n\\Gamma_k=\\gamma(X_{k+1}-W_k-A^*y)\\ge0,\\qquad\n\\langle\\Gamma_k,X_{k+1}\\rangle=0.\n\\]\n前一个条件说负数被截成零，后一个条件说被截断的格子在 \\(X_{k+1}\\) 中恰好为零。代入 \\(W_k\\)，得到\n\\[\nD_k:=-g_k-\\gamma(X_{k+1}-X_k)=-\\gamma A^*y-\\Gamma_k.\n\\]\n拿任意可行 \\(P\\) 跟 \\(Y_{k+1}\\) 比。它们的边际都等于 \\(r\\)，所以 \\(\\langle A^*y,P-Y_{k+1}\\rangle=0\\)。又因为 \\(\\Gamma_k\\ge0\\)、\\(P\\ge0\\)，以及 \\(\\langle\\Gamma_k,X_{k+1}\\rangle=0\\)，有\n\\[\n\\langle D_k,P-Y_{k+1}\\rangle\n=\\langle\\Gamma_k,Y_{k+1}-P\\rangle\n\\le \\|\\Gamma_k\\|\\,\\|Y_{k+1}-X_{k+1}\\|.\n\\]\n\\(X_k\\)、\\(X_{k+1}\\) 和 \\(g_k\\) 都有界，因此 \\(\\|\\Gamma_k\\|\\le C(1+\\|y\\|_2)\\)，其中 \\(C\\) 与 \\(k\\) 无关。修复距离最多是 \\(C_A\\varepsilon_k/(1+\\|y\\|_2)\\)。相乘时分母抵消乘子的增长，于是存在误差 \\(\\delta_k=CC_A\\varepsilon_k\\)，使得\n\\[\n\\langle D_k,P-Y_{k+1}\\rangle\\le \\delta_k\n\\quad\\text{对所有 }P\\in U.\n\\]\n这就是第三章需要的近似法锥条件。第二章的归一化分母正是在这里发挥作用。\n\n\n3.1.3 先证明下降，再把不等式传到极限\n在上式取 \\(P=Y_k\\)。把含 \\(X_{k+1}-X_k\\) 的内积用平方差展开，再用 \\(L_f\\) 光滑性分别上界 \\(f(Y_{k+1})\\)、下界 \\(f(Y_k)\\)。两个光滑性不等式都在 \\(X_k\\) 展开，因而共用梯度 \\(g_k\\)。具体地，\n\\[\n\\begin{aligned}\n\\langle g_k,Y_{k+1}-Y_k\\rangle\n&\\le \\delta_k+\\gamma\\langle X_{k+1}-X_k,Y_k-Y_{k+1}\\rangle\\\\\n&=\\delta_k+\\frac{\\gamma}{2}\\bigl(\n\\|Y_k-X_k\\|^2+\\|Y_{k+1}-X_{k+1}\\|^2\\\\\n&\\hspace{8em}-\\|Y_k-X_{k+1}\\|^2-\\|Y_{k+1}-X_k\\|^2\\bigr),\\\\\nf(Y_{k+1})-f(Y_k)\n&\\le \\langle g_k,Y_{k+1}-Y_k\\rangle\n+\\frac{L_f}{2}\\bigl(\\|Y_{k+1}-X_k\\|^2+\\|Y_k-X_k\\|^2\\bigr).\n\\end{aligned}\n\\]\n把这两条合并，得到原文式 (2.6) 的形式\n\\[\n\\begin{aligned}\nf(Y_{k+1})-f(Y_k)\n&\\le -\\frac{\\gamma-L_f}{2}\\|Y_{k+1}-X_k\\|^2\n-\\frac{\\gamma}{2}\\|Y_k-X_{k+1}\\|^2+\\xi_k,\\\\\n\\xi_k&=\\delta_k+\\frac{\\gamma+L_f}{2}\\|Y_k-X_k\\|^2\n+\\frac{\\gamma}{2}\\|Y_{k+1}-X_{k+1}\\|^2.\n\\end{aligned}\n\\]\n\\(\\sum_k\\xi_k\\) 有限，因为修复距离受容差控制，而容差及其平方都可求和。给 \\(f(Y_k)\\) 加上剩余误差 \\(\\sum_{i\\ge k}\\xi_i\\)，得到一个单调下降、有下界的序列。误差尾和趋于零，所以 \\(f(Y_k)\\) 收敛。把上面的下降式相加，还能看出两项平方距离的和有限，因此 \\(\\|X_{k+1}-X_k\\|\\to0\\)。\n现在取一条 \\(X_{k_j}\\to X_*\\) 的子序列。修复距离和步长都趋于零，所以 \\(Y_{k_j+1}\\to X_*\\)，且 \\(D_{k_j}\\to-\\nabla f(X_*)\\)。让近似法锥不等式取极限，就得到\n\\[\nX_*\\in U,\\qquad\n\\langle\\nabla f(X_*),P-X_*\\rangle\\ge0\n\\quad\\text{对所有 }P\\in U.\n\\]\n这是 GW 的一阶驻点条件。由于 \\(f(Y_k)\\) 收敛，所有聚点的目标值也相同。(Liang 和 Yang 2026年, 定理 2.1 与附录 A)",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>聚点与整序列收敛</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/03-convergence.html#命题-2.1为什么边际残差能估计投影误差",
+    "href": "chapters/03-convergence.html#命题-2.1为什么边际残差能估计投影误差",
+    "title": "3  聚点与整序列收敛",
+    "section": "3.2 命题 2.1：为什么边际残差能估计投影误差？",
+    "text": "3.2 命题 2.1：为什么边际残差能估计投影误差？\n这里比较的是同一个 \\(W_k\\) 的两张投影。为了看出二者的关系，先把矩阵展平。固定投影中心 \\(w\\)，把等式右端记为 \\(q\\)，设\n\\[\nx^*(w,q)=\\arg\\min_{Ax=q,\\ x\\ge0}\\tfrac12\\|x-w\\|_2^2.\n\\]\n候选点 \\(\\widehat x=[w+A^\\top y]_+\\) 具有真实边际 \\(\\widehat q=A\\widehat x\\)。令 \\(s=\\widehat x-w-A^\\top y\\)，正部公式给出 \\(s\\ge0\\) 和 \\(\\widehat x\\odot s=0\\)。这组关系加上 \\(A\\widehat x=\\widehat q\\)，恰好是右端为 \\(\\widehat q\\) 的投影 KKT 条件。因此 \\(\\widehat x=x^*(w,\\widehat q)\\)。问题变成：把等式的右端从 \\(\\widehat q\\) 改成 \\(r\\)，投影点会移动多少？\n固定一种互补模式。设 \\(I\\) 是允许有运量、对应非负乘子为零的坐标，其余坐标固定为零。允许某一格的运量和乘子同时为零，所以模式之间可以重叠。在这个模式下，KKT 条件给出\n\\[\nA_I x_I=q,\\qquad x_I-w_I\\in\\operatorname{range}(A_I^\\top).\n\\]\n解这两条线性关系得到\n\\[\nx_I=w_I+A_I^\\dagger(q-A_Iw_I),\\qquad x_{I^c}=0,\n\\]\n其中 \\(A_I^\\dagger\\) 是 Moore–Penrose 伪逆。于是只要模式固定，投影随 \\(q\\) 仿射变化，变化的斜率至多为 \\(\\|A_I^\\dagger\\|_2\\)。\n再让 \\(q\\) 沿 \\(\\widehat q\\) 到 \\(r\\) 的线段走。可达的右端集合 \\(A\\mathbb R_+^{nm}\\) 是凸的，所以线段上处处有解。对每个模式，能满足这组线性 KKT 条件的参数形成一个闭多面体，它在线段上切出一个闭区间。模式数有限，这些区间覆盖整条线段。把线段按区间端点切开，每一段都可以用一个固定模式的斜率界。把各段的改变量相加，就得到\n\\[\n\\|x^*(w,\\widehat q)-x^*(w,r)\\|_2\n\\le \\omega\\|\\widehat q-r\\|_2,\n\\qquad \\omega=\\max_I\\|A_I^\\dagger\\|_2.\n\\]\n\\(\\omega\\) 只由固定的 \\(A\\) 决定。换回矩阵记号并代入接受判据，\n\\[\n\\boxed{\\ \\|X_{k+1}-Z_k\\|\\le \\omega\\|AX_{k+1}-r\\|_2\\le \\omega\\varepsilon_k.\\ }\n\\]\n这一节利用了候选点来自同一个投影中心的正部公式。前面的可行修复只把点搬回 \\(U\\)，这里才控制它离指定的精确投影有多远。(Liang 和 Yang 2026年, 命题 2.1 与附录 B)",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>聚点与整序列收敛</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/03-convergence.html#定理-2.2为什么整个序列只收敛到一个点",
+    "href": "chapters/03-convergence.html#定理-2.2为什么整个序列只收敛到一个点",
+    "title": "3  聚点与整序列收敛",
+    "section": "3.3 定理 2.2：为什么整个序列只收敛到一个点？",
+    "text": "3.3 定理 2.2：为什么整个序列只收敛到一个点？\n\n3.3.1 用精确投影建立平方步长的下降\n精确投影 \\(Z_k\\) 满足\n\\[\n\\langle g_k+\\gamma(Z_k-X_k),P-Z_k\\rangle\\ge0\n\\quad\\text{对所有 }P\\in U.\n\\]\n从这里上界 \\(\\langle g_k,Z_k-P\\rangle\\)，再把 \\(f(Z_k)\\) 和 \\(f(P)\\) 都在 \\(X_k\\) 作光滑性估计，可得\n\\[\nf(Z_k)-f(P)\\le\n-\\frac{\\gamma}{2}\\|Z_k-P\\|^2\n-\\frac{\\gamma-L_f}{2}\\|Z_k-X_k\\|^2\n+\\frac{\\gamma+L_f}{2}\\|P-X_k\\|^2.\n\\]\n取 \\(P=Z_{k-1}\\)。命题 2.1 告诉我们 \\(\\|P-X_k\\|\\le\\omega\\varepsilon_{k-1}\\)。令 \\(a_0=(\\gamma-L_f)/2&gt;0\\)、\\(B=\\gamma\\omega^2\\)，得到\n\\[\nf(Z_k)-f(Z_{k-1})\n\\le -a_0\\bigl(\\|Z_k-Z_{k-1}\\|^2+\\|Z_k-X_k\\|^2\\bigr)\n+B\\varepsilon_{k-1}^2.\n\\]\n加上误差尾和后，\\(f(Z_k)+B\\sum_{i\\ge k}\\varepsilon_i^2\\) 单调下降，且两项平方距离可求和。因此 \\(\\|Z_k-X_k\\|\\to0\\)，它们共享聚点。定理 2.1 给出这些聚点的驻点性质及共同目标值 \\(f_*\\)。到这一步，我们控制住了步长平方的总和。要让点列成为 Cauchy 序列，下面进一步控制步长本身的总和。(Liang 和 Yang 2026年, 定理 2.2 第 1–2 项)\n\n\n3.3.2 把剩余误差放进 KL 函数\n取有理数 \\(\\tau&gt;1\\)，用一个标量 \\(t_k\\) 表示还没消化的误差预算。\n\\[\n\\begin{aligned}\nt_k&=\\Bigl(\\tau B\\sum_{i\\ge k}\\varepsilon_i^2\\Bigr)^{1/\\tau},\\\\\n\\Psi(Z,t)&=f(Z)+\\delta_U(Z)+t^\\tau/\\tau,\\qquad t\\ge0,\\\\\nE_k&=\\Psi(Z_k,t_k)=f(Z_k)+B\\sum_{i\\ge k}\\varepsilon_i^2.\n\\end{aligned}\n\\]\n这里 \\(\\delta_U\\) 在 \\(U\\) 内为零，在外面为 \\(+\\infty\\)，\\(\\Psi\\) 在 \\(t&lt;0\\) 时也取 \\(+\\infty\\)。\\(f\\) 是二次多项式，\\(U\\) 是多面体，且 \\(\\tau\\) 有理，所以 \\(\\Psi\\) 是半代数函数，可以用原文附录 C 的一致化 KL 性质。\\((Z_k,t_k)\\) 的聚点集合紧致，且在这些点上 \\(\\Psi\\) 都等于 \\(f_*\\)。因此在充分靠后的迭代中，若 \\(E_k&gt;f_*\\)，存在同一个凹函数 \\(\\phi\\)，满足\n\\[\n\\phi'(E_k-f_*)\\operatorname{dist}(0,\\partial\\Psi(Z_k,t_k))\\ge1.\n\\]\n若某轮已经等于极限值，后续 \\(E_k\\) 不变，由下降式可知 \\(Z_k\\) 也不再移动。以下只考虑 \\(E_k&gt;f_*\\) 的情形。(Liang 和 Yang 2026年, 命题 C.1 与式 (C.1)–(C.3))\n\n\n3.3.3 用 KL 不等式把平方步长变成总路程\n设 \\(s_k=\\|Z_k-Z_{k-1}\\|\\)。精确投影的最优性条件给出一个 \\(f+\\delta_U\\) 在 \\(Z_k\\) 处的次梯度\n\\[\nV_k=\\nabla f(Z_k)-\\nabla f(X_k)-\\gamma(Z_k-X_k).\n\\]\n它的范数至多为 \\((L_f+\\gamma)\\|Z_k-X_k\\|\\)。把 \\(Z_{k-1}\\) 插在这段距离中间，再用命题 2.1，便有\n\\[\n\\operatorname{dist}(0,\\partial\\Psi(Z_k,t_k))\n\\le 2\\gamma\\bigl(s_k+\\omega\\varepsilon_{k-1}\\bigr)+t_k^{\\tau-1}.\n\\]\n记 \\(d_k=\\omega\\varepsilon_{k-1}+t_k^{\\tau-1}/(2\\gamma)\\)，以及 \\(\\Delta_k=\\phi(E_k-f_*)-\\phi(E_{k+1}-f_*)\\)。由 \\(\\phi\\) 的凹性，\\(\\Delta_k\\ge \\phi'(E_k-f_*)(E_k-E_{k+1})\\)。再用 \\(E_k-E_{k+1}\\ge a_0s_{k+1}^2\\) 和 KL 不等式，\n\\[\ns_{k+1}^2\\le \\frac{2\\gamma}{a_0}\\Delta_k(s_k+d_k).\n\\]\n对右边用 \\(2\\sqrt{uv}\\le u+v\\)，就得到\n\\[\n2s_{k+1}\\le s_k+d_k+\\frac{2\\gamma}{a_0}\\Delta_k.\n\\]\n逐轮相加，右边的 \\(\\sum s_k\\) 可以抵消左边的一份步长和，\\(\\sum\\Delta_k\\) 则首尾相消。剩下的两种误差是 \\(\\sum\\varepsilon_k\\) 和 \\(\\sum_k t_k^{\\tau-1}\\)。把 \\(t_k\\) 的定义代入，就得到原文式 (2.8) 对容差的两个要求。\n\\[\n\\sum_{k=0}^{\\infty}\\varepsilon_k&lt;\\infty,\\qquad\n\\sum_{k=0}^{\\infty}\n\\left(\\sum_{i=k}^{\\infty}\\varepsilon_i^2\\right)^{1-1/\\tau}&lt;\\infty.\n\\]\n在这个条件下，\\(\\sum_k s_{k+1}&lt;\\infty\\)，\\(Z_k\\) 是 Cauchy 序列。\\(X_k\\) 与 \\(Z_k\\) 的距离趋于零，所以整个实际序列也收敛到同一个驻点。(Liang 和 Yang 2026年, 定理 2.2 第 3 项与附录 C)\n如果选 \\(\\varepsilon_k=(k+1)^{-\\alpha}\\)，第一种误差可求和要求 \\(\\alpha&gt;1\\)。平方容差的尾和至多是常数乘 \\(k^{-(2\\alpha-1)}\\)，所以第二种误差可求和的充分条件为 \\((2\\alpha-1)(1-1/\\tau)&gt;1\\)。例如固定 \\(\\tau=2\\)，只要 \\(\\alpha&gt;3/2\\) 就能同时满足两条。(Liang 和 Yang 2026年, 式 (2.8) 与备注 2.2)\n\n\n\n\nLiang, Ling, 和 Lei Yang. 2026年. 《A Provably Convergent and Practical Algorithm for Gromov–Wasserstein Optimal Transport》. arXiv preprint arXiv:2605.04175v2. https://arxiv.org/abs/2605.04175v2.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>聚点与整序列收敛</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/04-reproduction.html",
+    "href": "chapters/04-reproduction.html",
+    "title": "4  对照代码与实验",
+    "section": "",
+    "text": "从作者代码的 examples/quickstart.py 开始，用 src/gwipg/solver.py 对照外层迭代，再用 src/gwipg/projection.py 对照内层投影。先查一次运行的外层状态和全部内层残差检查，再读实验中的迭代上限诊断。\n论文判据分母为 \\(1+\\lVert y\\rVert_2\\)，上游实现使用更严格的 \\(6+\\lVert y\\rVert_2\\)。检查是否满足判据时用拼接后的二范数，输出的 feasibility 使用行、列残差的两个二范数之和。两者都应记录其口径。\n\n\n\n\n\n\n\n\n任务\n论文定位\n对照目标\n\n\n\n\n图对齐\n§3.1、附录 D\n同种子、扰动条件和初始化，比较准确率、损失、可行性、稀疏度与时间\n\n\nSNARE-seq\n§3.2、附录 E.1\n核对 snare 预设后，比较 FOS、LTA、损失和边际残差\n\n\n投影诊断\n§3.3、附录 E.2–E.3\n区分耗尽预算、残差达标和投影耗时占比\n\n\n球面基准\n附录 E.4\n对齐损失到距离的换算，再与解析参考值比较\n\n\n\n论文定位见 (Liang 和 Yang 2026年)。命令、参数差异与实际结果见仓库内 book/reproduction.md。\n\n\n\n\nLiang, Ling, 和 Lei Yang. 2026年. 《A Provably Convergent and Practical Algorithm for Gromov–Wasserstein Optimal Transport》. arXiv preprint arXiv:2605.04175v2. https://arxiv.org/abs/2605.04175v2.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>对照代码与实验</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/05-review.html",
+    "href": "chapters/05-review.html",
+    "title": "5  闭卷复习",
+    "section": "",
+    "text": "5.1 先作答",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>闭卷复习</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/05-review.html#先作答",
+    "href": "chapters/05-review.html#先作答",
+    "title": "5  闭卷复习",
+    "section": "",
+    "text": "GW 匹配的输入是什么？为什么平方损失展开后有两项为常数？\n给定 \\(W_k\\) 与 \\(y\\)，如何算出候选耦合和接受阈值？\n定理 2.1 与定理 2.2 分别保证什么？后者需要什么额外条件？\n论文的投影判据与代码的 feasibility 各用哪个范数？到达预算上限后要读哪个检查结果？\n复跑 SNARE-seq 归档结果，应该到哪里核对容差参数？至少记录哪几项指标？",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>闭卷复习</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/05-review.html#核对",
+    "href": "chapters/05-review.html#核对",
+    "title": "5  闭卷复习",
+    "section": "5.2 核对",
+    "text": "5.2 核对\n\n\n\n\n\n\n\n题\n核对点\n\n\n\n\n1\n两域内部成本与各自边际。固定行列和给出两个常数项。见 章节 1。\n\n\n2\n第 \\((i,j)\\) 格取 \\([(W_k)_{ij}+u_i+v_j]_+\\)，再比较拼接残差与 \\(\\varepsilon_k/(1+\\lVert y\\rVert_2)\\)。见 章节 2。\n\n\n3\n前者给出聚点驻性，后者用额外的容差尾和条件与 KL 论证得到整序列收敛。见 章节 3。\n\n\n4\n论文用拼接向量的二范数，日志用两个二范数的和。读每次投影的残差是否达标，或汇总标志 all_projections_converged。见 章节 4。\n\n\n5\n核对上游 paper_presets.json 与 docs/review_notes.md。记录损失、可行性、FOS、LTA，并保存种子和容差配置。",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>闭卷复习</span>"
+    ]
+  },
+  {
+    "objectID": "references.html",
+    "href": "references.html",
+    "title": "参考文献",
+    "section": "",
+    "text": "Liang, Ling, and Lei Yang. 2026. “A Provably Convergent and\nPractical Algorithm for Gromov–Wasserstein Optimal\nTransport.” arXiv Preprint arXiv:2605.04175v2. https://arxiv.org/abs/2605.04175v2.\n\n\nVayer, Titouan. 2026. “On Sparsity, Extremal Structure, and\nMonotonicity Properties of Wasserstein and\nGromov–Wasserstein Optimal Transport Plans.”\narXiv Preprint arXiv:2602.16265v3. https://arxiv.org/abs/2602.16265v3.",
+    "crumbs": [
+      "参考文献"
+    ]
+  },
+  {
+    "objectID": "appendices/optimal-transport.html",
+    "href": "appendices/optimal-transport.html",
+    "title": "附录 A — 普通最优传输（OT）",
+    "section": "",
+    "text": "A.1 给定运费，怎么分配运量？\n源点 \\(x_i\\) 各有 \\(a_i\\) 单位货物，目标点 \\(y_j\\) 各需 \\(b_j\\) 单位货物。两边总量相同。给定从 \\(x_i\\) 到 \\(y_j\\) 的单位运费 \\(C_{ij}\\)，我们要找一张运量表 \\(S\\)，使总运费最低。\n\\[\n\\begin{aligned}\n\\min_S\\quad &\\sum_{i,j} C_{ij}S_{ij}\\\\\n\\text{满足}\\quad &S_{ij}\\ge 0,\\\\\n&\\sum_j S_{ij}=a_i \\quad \\text{对每个源点 } i,\\\\\n&\\sum_i S_{ij}=b_j \\quad \\text{对每个目标点 } j.\n\\end{aligned}\n\\]\n每行加起来是供货量，每列加起来是需求量。这样的运量表组成 \\(U(a,b)\\)。运费 \\(C_{ij}\\) 是给定的，只有运量 \\(S_{ij}\\) 待定。总运费与所有约束都是线性的，所以这是一个线性规划。",
+    "crumbs": [
+      "附录",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>普通最优传输（OT）</span>"
+    ]
+  },
+  {
+    "objectID": "appendices/optimal-transport.html#手算一个运输方案",
+    "href": "appendices/optimal-transport.html#手算一个运输方案",
+    "title": "附录 A — 普通最优传输（OT）",
+    "section": "A.2 手算一个运输方案",
+    "text": "A.2 手算一个运输方案\n两个供货点各有 \\(0.5\\) 单位货物，两个收货点各需 \\(0.5\\) 单位。单位运费如下。\n\n\n\n\n收货点 1\n收货点 2\n\n\n\n\n供货点 1\n1\n2\n\n\n供货点 2\n2\n10\n\n\n\n设左上角运量为 \\(t\\)。第一行还差 \\(0.5-t\\)，第一列也还差 \\(0.5-t\\)。填上这两个格子，右下角就只能是 \\(t\\)。\n\\[\nS(t)=\\begin{pmatrix}t&0.5-t\\\\0.5-t&t\\end{pmatrix},\n\\qquad 0\\le t\\le 0.5.\n\\]\n逐格把运量乘以单价，再相加，得到总运费。\n\\[\n1t+2(0.5-t)+2(0.5-t)+10t=2+7t.\n\\]\n总运费随 \\(t\\) 增大，所以取 \\(t=0\\)，两条单价为 \\(2\\) 的路线各运 \\(0.5\\)，总运费为 \\(2\\)。如果把最便宜的左上角路线用满，取 \\(t=0.5\\)，行列约束会让右下角也运 \\(0.5\\)，总运费就变为 \\(5.5\\)。选一条路线会占用两端的供货量和需求量，因此所有路线的运量要一起决定。",
+    "crumbs": [
+      "附录",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>普通最优传输（OT）</span>"
+    ]
+  },
+  {
+    "objectID": "appendices/optimal-transport.html#为什么也是最小费用流",
+    "href": "appendices/optimal-transport.html#为什么也是最小费用流",
+    "title": "附录 A — 普通最优传输（OT）",
+    "section": "A.3 为什么也是最小费用流？",
+    "text": "A.3 为什么也是最小费用流？\n把供货点放在左边，收货点放在右边。每条运输路线就是一条从左到右的边，\\(S_{ij}\\) 是边上的流量，\\(C_{ij}\\) 是边上的单位费用。左边各点的流出量固定为 \\(a_i\\)，右边各点的流入量固定为 \\(b_j\\)。找满足这些流量要求且总费用最低的方案，就是二部图上的最小费用流。若两边各有 \\(N\\) 个点且所有路线都可走，图上有 \\(2N\\) 个节点和 \\(N^2\\) 条边。",
+    "crumbs": [
+      "附录",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>普通最优传输（OT）</span>"
+    ]
+  },
+  {
+    "objectID": "appendices/optimal-transport.html#它在条件梯度法里做哪一步",
+    "href": "appendices/optimal-transport.html#它在条件梯度法里做哪一步",
+    "title": "附录 A — 普通最优传输（OT）",
+    "section": "A.4 它在条件梯度法里做哪一步？",
+    "text": "A.4 它在条件梯度法里做哪一步？\n求 GW 时，条件梯度法先在当前耦合 \\(\\Pi^k\\) 处计算梯度 \\(G_k=\\nabla f(\\Pi^k)\\)。把 \\(G_k\\) 当作这一轮的固定单位运费，就得到一次普通 OT。\n\\[\nS_k\\in\\arg\\min_{S\\in U(a,b)}\\sum_{i,j}G_{k,ij}S_{ij}.\n\\]\n求出的 \\(S_k\\) 是这张价格表下最便宜的可行矩阵。它给出方向 \\(S_k-\\Pi^k\\)。接下来再看原来的 GW 目标，决定沿这条线段走多远。\n\\[\n\\Pi^{k+1}=(1-\\alpha)\\Pi^k+\\alpha S_k,\\qquad 0\\le\\alpha\\le1.\n\\]\n线段两端都满足同一组行列约束和非负约束，所以线段上的每张矩阵也都可行。",
+    "crumbs": [
+      "附录",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>普通最优传输（OT）</span>"
+    ]
+  },
+  {
+    "objectID": "appendices/gw-ideas.html",
+    "href": "appendices/gw-ideas.html",
+    "title": "附录 B — GW 求解想法",
+    "section": "",
+    "text": "B.1 四格方向上的 GW 损失",
+    "crumbs": [
+      "附录",
+      "<span class='chapter-number'>B</span>  <span class='chapter-title'>GW 求解想法</span>"
+    ]
+  },
+  {
+    "objectID": "appendices/gw-ideas.html#sec-gw-four-cycle",
+    "href": "appendices/gw-ideas.html#sec-gw-four-cycle",
+    "title": "附录 B — GW 求解想法",
+    "section": "",
+    "text": "B.1.1 四格交换为什么保留边际？\n从可行耦合 \\(\\Pi\\in U(a,b)\\) 出发，选两行 \\(i,i'\\) 和两列 \\(j,j'\\)，令\n\\[\nu=e_i-e_{i'},\\qquad v=e_j-e_{j'},\\qquad H=uv^\\top.\n\\]\n这里 \\(e_i\\) 是只有第 \\(i\\) 个坐标为 \\(1\\) 的单位向量，其余单位向量同理。\\(H\\) 只在选中的四格非零。按选中的行列顺序，这四格是\n\\[\n\\begin{pmatrix}\nH_{ij} & H_{ij'}\\\\\nH_{i'j} & H_{i'j'}\n\\end{pmatrix}\n=\n\\begin{pmatrix}1 & -1\\\\-1 & 1\\end{pmatrix}.\n\\]\n把 \\(tH\\) 加到 \\(\\Pi\\) 上，每个受影响的行和列都同时加 \\(t\\)、减 \\(t\\)。行和与列和因此不变。要让四格仍然非负，步长需满足\n\\[\n-\\min(\\Pi_{ij},\\Pi_{i'j'})\n\\;\\le t\\le\\;\n\\min(\\Pi_{ij'},\\Pi_{i'j}).\n\\]\n右端点由原来要减去 \\(t\\) 的两格决定，左端点由原来要加上 \\(t\\) 的两格决定。其余格子保持原值。\n\n\nB.1.2 展开平方损失 GW 的目标\n本节用 \\(F\\) 表示完整的平方损失 GW 目标。第一章的 \\(f(\\Pi)=-\\langle\\Pi,C_X\\Pi C_Y\\rangle\\) 是原论文式 (1.2) 的等价目标。在固定边际上，两者满足\n\\[\nF(\\Pi)=K+2f(\\Pi)=K-2\\langle\\Pi,C_X\\Pi C_Y\\rangle,\n\\]\n其中 \\(K\\) 是两个仅依赖边际和域内距离的平方项。\\(\\Pi\\) 与可行的 \\(\\Pi+tH\\) 边际相同，计算损失差时 \\(K\\) 相消。展开得到\n\\[\n\\begin{aligned}\nF(\\Pi+tH)-F(\\Pi)\n={}&-2t\\langle H,C_X\\Pi C_Y\\rangle\\\\\n&-2t\\langle\\Pi,C_X H C_Y\\rangle\\\\\n&-2t^2\\langle H,C_X H C_Y\\rangle.\n\\end{aligned}\n\\]\n因为 \\(C_X,C_Y\\) 对称，\n\\[\n\\langle\\Pi,C_X H C_Y\\rangle\n=\\langle H,C_X^\\top\\Pi C_Y^\\top\\rangle\n=\\langle H,C_X\\Pi C_Y\\rangle.\n\\]\n所以一次项合起来是 \\(-4t\\langle H,C_X\\Pi C_Y\\rangle\\)，也就是 \\(t\\langle\\nabla F(\\Pi),H\\rangle\\)。这里的梯度内积表示沿保边际方向的导数，等于 \\(2\\langle\\nabla f(\\Pi),H\\rangle\\)。\n\n\nB.1.3 为什么二次项只看两段距离？\n由 \\(H=uv^\\top\\) 和 \\(C_Y\\) 的对称性，\n\\[\nC_X H C_Y=(C_Xu)(C_Yv)^\\top.\n\\]\n把内积按格子展开，源域和目标域的因子就分开了。\n\\[\n\\begin{aligned}\n\\langle H,C_X H C_Y\\rangle\n&=\\sum_{r,s}u_rv_s(C_Xu)_r(C_Yv)_s\\\\\n&=\\left(\\sum_r u_r(C_Xu)_r\\right)\n  \\left(\\sum_s v_s(C_Yv)_s\\right)\\\\\n&=(u^\\top C_Xu)(v^\\top C_Yv).\n\\end{aligned}\n\\]\n\\(u\\) 只有两个非零坐标，\\(u_i=1\\)、\\(u_{i'}=-1\\)。距离矩阵的对角为零，所以\n\\[\n\\begin{aligned}\nu^\\top C_Xu\n&=(C_X)_{ii}-(C_X)_{ii'}-(C_X)_{i'i}+(C_X)_{i'i'}\\\\\n&=-2(C_X)_{ii'}.\n\\end{aligned}\n\\]\n同理，\\(v^\\top C_Yv=-2(C_Y)_{jj'}\\)。代回二次项，就得到\n\\[\n\\boxed{\nF(\\Pi+tH)-F(\\Pi)\n=t\\langle\\nabla F(\\Pi),H\\rangle\n-8t^2(C_X)_{ii'}(C_Y)_{jj'}.\n}\n\\]\n\n\nB.1.4 怎么用这个公式选步长？\n一次项只用梯度的四个格子，按 \\(+,-,-,+\\) 相加。二次项系数非正，因为两段距离均非负。因此沿这一个方向，至少有一个可行区间端点达到最小值。比较两个端点的损失变化，就能选出这一步的步长。这个结论对图最短路距离也成立，说明的是四格方向上的曲率。\n四格扰动是运输二部图上长度为 \\(4\\) 的回路。回路上交替加减的构造见 Vayer v3 §2 命题 2.2 的证明、式 (2.4)。平方损失的矩阵形式见该文 §3.5 式 (3.5)，也可对照 GW-iPG v2 的式 (1.1)–(1.2)。本节的 \\(-8\\) 系数由完整损失沿四格方向直接展开得到。(Vayer 2026年; Liang 和 Yang 2026年)",
+    "crumbs": [
+      "附录",
+      "<span class='chapter-number'>B</span>  <span class='chapter-title'>GW 求解想法</span>"
+    ]
+  },
+  {
+    "objectID": "appendices/gw-ideas.html#sec-gw-four-cycle-example",
+    "href": "appendices/gw-ideas.html#sec-gw-four-cycle-example",
+    "title": "附录 B — GW 求解想法",
+    "section": "B.2 手算一次 \\(3\\times3\\) 四格更新",
+    "text": "B.2 手算一次 \\(3\\times3\\) 四格更新\n取两个相同的三点路径，相邻点的距离为 \\(1\\)。两边边际均匀，从独立耦合出发。\n\\[\nC_X=C_Y=C=\n\\begin{pmatrix}0&1&2\\\\1&0&1\\\\2&1&0\\end{pmatrix},\n\\qquad\n\\Pi_0=\\frac19\\begin{pmatrix}1&1&1\\\\1&1&1\\\\1&1&1\\end{pmatrix}.\n\\]\n选四格 \\((1,1),(1,2),(2,1),(2,2)\\)。让对角的两格加 \\(t\\)，另外两格减 \\(t\\)，得到方向 \\(H\\)。四格起初都是 \\(1/9\\)，所以可行步长为 \\(-1/9\\le t\\le1/9\\)。\n先算一次项。因为 \\(C\\boldsymbol 1=(3,2,3)^\\top\\) 且 \\(\\Pi_0=\\boldsymbol 1\\boldsymbol 1^\\top/9\\)，\\(C\\Pi_0 C\\) 的左上四格为\n\\[\n\\frac19\\begin{pmatrix}9&6\\\\6&4\\end{pmatrix}.\n\\]\n这四格按 \\(+,-,-,+\\) 加起来，再乘 \\(-4\\)，得到沿 \\(H\\) 的初始斜率。\n\\[\n\\langle\\nabla F(\\Pi_0),H\\rangle\n=-\\frac49(9-6-6+4)=-\\frac49.\n\\]\n源域和目标域选中的两点距离都为 \\(1\\)，所以二次项是 \\(-8t^2\\)。代入两个端点。\n\n\n\n步长 \\(t\\)\n一次项 \\(-\\frac49t\\)\n二次项 \\(-8t^2\\)\n完整 GW 损失变化\n\n\n\n\n\\(-\\frac19\\)\n\\(\\frac4{81}\\)\n\\(-\\frac8{81}\\)\n\\(-\\frac4{81}\\)\n\n\n\\(\\frac19\\)\n\\(-\\frac4{81}\\)\n\\(-\\frac8{81}\\)\n\\(-\\frac{12}{81}\\)\n\n\n\n选 \\(t=1/9\\)，把两个非对角格里的质量各搬走 \\(1/9\\)。更新后每行、每列仍然加起来等于 \\(1/3\\)。\n\\[\n\\Pi_1=\\frac19\\begin{pmatrix}2&0&1\\\\0&2&1\\\\1&1&1\\end{pmatrix}.\n\\]\n也可以核对绝对损失。独立耦合下，\\(D_X,D_Y\\) 独立同分布，距离矩阵的元素和为 \\(8\\)，元素平方和为 \\(12\\)。因此 \\(F(\\Pi_0)=2(12/9-(8/9)^2)=88/81\\)，更新后 \\(F(\\Pi_1)=76/81\\)。",
+    "crumbs": [
+      "附录",
+      "<span class='chapter-number'>B</span>  <span class='chapter-title'>GW 求解想法</span>"
+    ]
+  },
+  {
+    "objectID": "appendices/gw-ideas.html#sec-gw-six-cycle-example",
+    "href": "appendices/gw-ideas.html#sec-gw-six-cycle-example",
+    "title": "附录 B — GW 求解想法",
+    "section": "B.3 四格都无法下降，六格回路可以下降",
+    "text": "B.3 四格都无法下降，六格回路可以下降\n仍用 \\(3\\times3\\) 耦合。这次两个源域相邻距离为 \\(2,3\\)，目标域相邻距离为 \\(3,2\\)，两边端点距离都为 \\(5\\)。\n\\[\nC_X=\\begin{pmatrix}0&2&5\\\\2&0&3\\\\5&3&0\\end{pmatrix},\n\\qquad\nC_Y=\\begin{pmatrix}0&3&5\\\\3&0&2\\\\5&2&0\\end{pmatrix},\n\\qquad\n\\Pi_0=\\frac1{11}\n\\underbrace{\\begin{pmatrix}0&4&1\\\\4&1&0\\\\1&0&0\\end{pmatrix}}_{P_0}.\n\\]\n行和、列和都是 \\((5,5,1)^\\top/11\\)。为了用整数手算，下面把耦合写成 \\(P/11\\)，并设\n\\[\nQ(P)=\\langle P,C_X P C_Y\\rangle\n=2\\sum_{r&lt;s}(C_X)_{rs}\\sum_{j,\\ell}P_{rj}P_{s\\ell}(C_Y)_{j\\ell}.\n\\]\n最后一个等号把源域的有序行对合并成无序行对。每对行出现两次，行与自身的距离为零。例如，\\(P_0\\) 的第一行与第二行贡献了 \\(2(4\\cdot4\\cdot3+1\\cdot4\\cdot5+1\\cdot1\\cdot2)=140\\)，这里先只乘源域距离 \\(2\\)。三对行合并后，\\(Q(P_0)=2(140+85+9)=468\\)。固定边际给出 \\(K=1280/121\\)，因此 \\(F(P/11)=(1280-2Q(P))/121\\)。\n\nB.3.1 检查所有可行的四格步\n一步四格交换必须从不同行、不同列的两个正运量格减去同样的质量，再加到矩形的另外两格。\\(P_0\\) 有五个正格，从中只有下表六对满足要求。表里的 \\(s_{\\max}\\) 按整数矩阵 \\(P\\) 的单位计，等于两个减量格中的较小值。其余方向没有非零可行步长。\n\n\n\n减量格\n加量格\n\\(s_{\\max}\\)\n端点 \\(Q(P)\\)\n端点 GW 损失变化\n\n\n\n\n\\((1,2),(2,1)\\)\n\\((1,1),(2,2)\\)\n\\(4\\)\n\\(420\\)\n\\(96/121\\)\n\n\n\\((1,3),(2,1)\\)\n\\((1,1),(2,3)\\)\n\\(1\\)\n\\(376\\)\n\\(184/121\\)\n\n\n\\((1,3),(2,2)\\)\n\\((1,2),(2,3)\\)\n\\(1\\)\n\\(460\\)\n\\(16/121\\)\n\n\n\\((1,2),(3,1)\\)\n\\((1,1),(3,2)\\)\n\\(1\\)\n\\(366\\)\n\\(204/121\\)\n\n\n\\((1,3),(3,1)\\)\n\\((1,1),(3,3)\\)\n\\(1\\)\n\\(466\\)\n\\(4/121\\)\n\n\n\\((2,2),(3,1)\\)\n\\((2,1),(3,2)\\)\n\\(1\\)\n\\(450\\)\n\\(36/121\\)\n\n\n\n每个非零端点的损失都上升。沿四格方向，损失是凹的，区间内部的函数值至少等于两端函数值的线性插值。因此，从 \\(P_0\\) 出发，任意非零的可行四格步都会增加损失。\n\n\nB.3.2 沿六格回路同时搬运\n从 \\((1,3),(2,2),(3,1)\\) 各减 \\(s\\)，往 \\((1,2),(2,1),(3,3)\\) 各加 \\(s\\)。三行三列都恰好有一次加和一次减。\n\\[\nP(s)=P_0+s\\begin{pmatrix}0&1&-1\\\\1&-1&0\\\\-1&0&1\\end{pmatrix}\n=\\begin{pmatrix}\n0&4+s&1-s\\\\\n4+s&1-s&0\\\\\n1-s&0&s\n\\end{pmatrix},\n\\qquad 0\\le s\\le1.\n\\]\n还是按三对源域行计算。把 \\(P(s)\\) 代入上面的 \\(Q\\)，得到\n\\[\n\\begin{aligned}\nQ(P(s))=2\\bigl[\n&(140+10s)\\\\\n&+(85-55s+20s^2)\\\\\n&+(9+48s+18s^2)\n\\bigr]\n=468+6s+76s^2.\n\\end{aligned}\n\\]\n因此 \\(F(P(s)/11)-F(\\Pi_0)=-(12s+152s^2)/121\\)，任意 \\(0&lt;s\\le1\\) 都使损失下降。取满步 \\(s=1\\)，损失从 \\(344/121\\) 降到 \\(180/121\\)。这张耦合在四格搜索下已经卡住，六格回路却给出了一个连初始斜率都为负的可行方向。",
+    "crumbs": [
+      "附录",
+      "<span class='chapter-number'>B</span>  <span class='chapter-title'>GW 求解想法</span>"
+    ]
+  },
+  {
+    "objectID": "appendices/gw-ideas.html#从一般约束优化出发",
+    "href": "appendices/gw-ideas.html#从一般约束优化出发",
+    "title": "附录 B — GW 求解想法",
+    "section": "B.4 从一般约束优化出发",
+    "text": "B.4 从一般约束优化出发\n平方损失 GW 是目标非凸、约束线性的二次规划。除了基于回路的更新，还可以考虑平滑近端增广拉格朗日法、活跃集与信赖域 SQP、原始–对偶内点法。\n\n\n\n\nLiang, Ling, 和 Lei Yang. 2026年. 《A Provably Convergent and Practical Algorithm for Gromov–Wasserstein Optimal Transport》. arXiv preprint arXiv:2605.04175v2. https://arxiv.org/abs/2605.04175v2.\n\n\nVayer, Titouan. 2026年. 《On sparsity, extremal structure, and monotonicity properties of Wasserstein and Gromov–Wasserstein optimal transport plans》. arXiv preprint arXiv:2602.16265v3. https://arxiv.org/abs/2602.16265v3.",
+    "crumbs": [
+      "附录",
+      "<span class='chapter-number'>B</span>  <span class='chapter-title'>GW 求解想法</span>"
+    ]
+  },
+  {
+    "objectID": "appendices/gw-augmented-lagrangian.html",
+    "href": "appendices/gw-augmented-lagrangian.html",
+    "title": "附录 C — 平滑近端增广拉格朗日法",
+    "section": "",
+    "text": "C.1 把边际等式交给乘子\n把耦合 \\(\\Pi\\) 展平为 \\(x\\)。\\(Ax\\) 收集行和、列和，\\(d\\) 把两边给定边际 \\(a,b\\) 拼在一起。以对称距离矩阵为例，沿用第一章的等价目标 \\(f(\\Pi)=-\\langle \\Pi,C_X\\Pi C_Y\\rangle\\)。完整平方损失在可行域上等于 \\(K+2f\\)。\n在 \\(x\\ge0\\) 上处理增广拉格朗日函数\n\\[\n\\mathcal L_\\rho(x,y)\n= f(x)+y^\\top(Ax-d)+\\frac{\\rho}{2}\\|Ax-d\\|_2^2.\n\\]\n\\(y\\) 是边际等式的乘子，\\(\\rho\\) 是罚参数。S-prox-ALM 还保留一个平滑中心 \\(z\\)，用 \\(\\tfrac p2\\|x-z\\|_2^2\\) 稳定原始更新。",
+    "crumbs": [
+      "附录",
+      "<span class='chapter-number'>C</span>  <span class='chapter-title'>平滑近端增广拉格朗日法</span>"
+    ]
+  },
+  {
+    "objectID": "appendices/gw-augmented-lagrangian.html#一轮只做一次梯度步",
+    "href": "appendices/gw-augmented-lagrangian.html#一轮只做一次梯度步",
+    "title": "附录 C — 平滑近端增广拉格朗日法",
+    "section": "C.2 一轮只做一次梯度步",
+    "text": "C.2 一轮只做一次梯度步\n记 \\(r=Ax-d\\)，令 \\([\\,\\cdot\\,]_+\\) 逐格把负数置零。每轮先更新乘子，再更新耦合和平滑中心。\n\\[\n\\begin{aligned}\ny^+ &= y+\\alpha r,\\\\\nx^+ &= \\bigl[x-c\\{\\nabla f(x)+A^\\top(y^++\\rho r)+p(x-z)\\}\\bigr]_+,\\\\\nz^+ &= (1-\\beta)z+\\beta x^+.\n\\end{aligned}\n\\]\n矩阵形式下，\\(\\nabla f(\\Pi)=-2C_X\\Pi C_Y\\)。\\(A\\) 只做行列求和，\\(A^\\top\\) 只把行、列乘子广播相加。因此每轮主要花在一次 GW 梯度上，边际更新和截断都只需扫一遍矩阵。中间耦合始终非负，边际可以暂时有残差。",
+    "crumbs": [
+      "附录",
+      "<span class='chapter-number'>C</span>  <span class='chapter-title'>平滑近端增广拉格朗日法</span>"
+    ]
+  },
+  {
+    "objectID": "appendices/gw-augmented-lagrangian.html#步长与验证",
+    "href": "appendices/gw-augmented-lagrangian.html#步长与验证",
+    "title": "附录 C — 平滑近端增广拉格朗日法",
+    "section": "C.3 步长与验证",
+    "text": "C.3 步长与验证\n梯度的 Lipschitz 常数可取 \\(L_f=2\\|C_X\\|_2\\|C_Y\\|_2\\)。保留全部行列等式且不缩放时，\\(\\|A\\|_2^2=n+m\\)。原论文定理的一组条件包括 \\(p\\ge3L_f\\)、\\(\\rho\\ge0\\)、\\(c&lt;(L_f+\\rho\\|A\\|_2^2+p)^{-1}\\)，以及足够小的 \\(\\alpha,\\beta\\)。在论文条件下，原始–对偶聚点满足一阶 KKT 条件。罚参数增大也会收紧原始步长上限。 Zhang–Luo，算法 2 与定理 2.4\n这条路线目前停在方案设计。首轮实验可以复用 12 对小图与 \\(\\Pi_0=ab^\\top\\)，取 \\(z_0=x_0\\)、\\(y_0=0\\)，在相同时间预算下与 POT FW 比较原始边际残差、可行化后的完整 GW 损失和 FW gap。可行化时间单独计量。",
+    "crumbs": [
+      "附录",
+      "<span class='chapter-number'>C</span>  <span class='chapter-title'>平滑近端增广拉格朗日法</span>"
+    ]
+  },
+  {
+    "objectID": "appendices/gw-active-set-sqp.html",
+    "href": "appendices/gw-active-set-sqp.html",
+    "title": "附录 D — 活跃集与信赖域 SQP",
+    "section": "",
+    "text": "D.1 在当前可行面上找方向\n令 \\(x=\\operatorname{vec}(\\Pi)\\)，\\(Ax=d\\) 表示边际等式，\\(x\\ge0\\) 表示运量非负。目标取 \\(f(\\Pi)=-\\langle \\Pi,C_X\\Pi C_Y\\rangle\\)。由于 \\(f\\) 是二次函数，在可行点 \\(x\\) 处用精确 Hessian 和完整原约束写出的 SQP 子问题，只是把原 GW 问题平移到步长变量上。\n工作集方法暂时固定一部分零运量格。设 \\(W\\) 是这些格子的下标，\\(H=\\nabla^2 f\\)，在半径 \\(\\Delta\\) 的信赖域内求方向 \\(h\\)。\n\\[\n\\min_h \\quad \\nabla f(x)^\\top h+\\tfrac12 h^\\top Hh,\n\\qquad\nAh=0,\\quad h_W=0,\\quad x+h\\ge0,\\quad \\|h\\|_2\\le\\Delta.\n\\]\n\\(Ah=0\\) 保留边际。把 \\(h\\) 改写成矩阵 \\(D\\)，Hessian 与方向的乘积就是 \\(-2C_XDC_Y\\)。可以用截断 CG 在工作子空间里求方向，遇到负曲率时走到信赖域或非负约束的边界。主要开销来自 Hessian 乘积和工作子空间投影。 Gould–Toint，非凸 QP 的工作集方法",
+    "crumbs": [
+      "附录",
+      "<span class='chapter-number'>D</span>  <span class='chapter-title'>活跃集与信赖域 SQP</span>"
+    ]
+  },
+  {
+    "objectID": "appendices/gw-active-set-sqp.html#什么时候释放零格",
+    "href": "appendices/gw-active-set-sqp.html#什么时候释放零格",
+    "title": "附录 D — 活跃集与信赖域 SQP",
+    "section": "D.2 什么时候释放零格？",
+    "text": "D.2 什么时候释放零格？\n一步走到边界后，可以把新降到零的格子加入工作集。工作子空间里找不到下降方向时，还要用乘子或约化梯度检查是否该释放零格。退化时可能需要成组释放。比如附录 B 的六格例子，正运量格连成一棵树，固定全部零格后，满足边际约束的方向只有零方向。只检查当前面会漏掉已知的下降方向。",
+    "crumbs": [
+      "附录",
+      "<span class='chapter-number'>D</span>  <span class='chapter-title'>活跃集与信赖域 SQP</span>"
+    ]
+  },
+  {
+    "objectID": "appendices/gw-active-set-sqp.html#小规模初探",
+    "href": "appendices/gw-active-set-sqp.html#小规模初探",
+    "title": "附录 D — 活跃集与信赖域 SQP",
+    "section": "D.3 小规模初探",
+    "text": "D.3 小规模初探\n用解析梯度和 SciPy SLSQP 做准牛顿对照，去掉一条冗余边际等式。单线程、每例三次取中位数。附录 B 的例子中，SLSQP 和 POT FW 都把完整损失从 \\(344/121\\) 降到 \\(180/121\\)。现有 6 个 12 节点样本里，两种方法的最终损失各胜 2 个、打平 2 个，FW gap 都不超过 \\(2.8\\times10^{-12}\\)。SLSQP 耗时约 20–42 ms，FW 约 0.15–0.24 ms。利用 GW 稀疏支持的工作集方案还有待单独测试。 SciPy SLSQP",
+    "crumbs": [
+      "附录",
+      "<span class='chapter-number'>D</span>  <span class='chapter-title'>活跃集与信赖域 SQP</span>"
+    ]
+  },
+  {
+    "objectID": "appendices/gw-interior-point.html",
+    "href": "appendices/gw-interior-point.html",
+    "title": "附录 E — 原始–对偶内点法",
+    "section": "",
+    "text": "E.1 在严格正的耦合上走 Newton 步\n令 \\(x=\\operatorname{vec}(\\Pi)\\)，目标取 \\(f(\\Pi)=-\\langle \\Pi,C_X\\Pi C_Y\\rangle\\)。对 \\(Ax=d\\) 保留一组独立的边际等式即可。正边际下，独立耦合 \\(\\Pi_0=ab^\\top\\) 是严格正的可行初值。\n设 \\(y\\) 为等式乘子，\\(w\\) 为非负约束的乘子。原始–对偶内点法保持 \\(x,w&gt;0\\)，用障碍参数 \\(\\mu&gt;0\\) 替代零互补条件，求下面的方程。\n\\[\n\\nabla f(x)+A^\\top y-w=0,\\qquad\nAx=d,\\qquad x\\odot w=\\mu\\boldsymbol 1.\n\\]\n记这三个方程的残差依次为 \\(r_d,r_p,r_c\\)，其中 \\(r_c=x\\odot w-\\mu\\boldsymbol 1\\)。设 \\(X=\\operatorname{diag}(x)\\)、\\(W=\\operatorname{diag}(w)\\)，消去乘子步 \\(\\Delta w\\) 后得到\n\\[\n\\begin{pmatrix}\nH+X^{-1}W & A^\\top\\\\\nA & 0\n\\end{pmatrix}\n\\begin{pmatrix}\\Delta x\\\\ \\Delta y\\end{pmatrix}\n=-\\begin{pmatrix}r_d+X^{-1}r_c\\\\r_p\\end{pmatrix}.\n\\]\n这里 \\(H=\\nabla^2 f\\)。Hessian 乘向量可以通过矩阵式 \\(-2C_XDC_Y\\) 计算，\\(A\\) 和 \\(A^\\top\\) 分别对应求和与广播。主要成本在于解这组鞍点方程。接近稀疏耦合时，\\(\\operatorname{diag}(w/x)\\) 也可能出现很大的尺度差异。",
+    "crumbs": [
+      "附录",
+      "<span class='chapter-number'>E</span>  <span class='chapter-title'>原始–对偶内点法</span>"
+    ]
+  },
+  {
+    "objectID": "appendices/gw-interior-point.html#非凸性如何影响-newton-步",
+    "href": "appendices/gw-interior-point.html#非凸性如何影响-newton-步",
+    "title": "附录 E — 原始–对偶内点法",
+    "section": "E.2 非凸性如何影响 Newton 步？",
+    "text": "E.2 非凸性如何影响 Newton 步？\n障碍项提供正的对角修正，GW 的负曲率仍可能影响 Newton 系统的惯性。Ipopt 使用惯性修正、滤子线搜索与可行性恢复来决定和接受步长。所得解用局部最优性条件衡量。 Wächter–Biegler，§2–3",
+    "crumbs": [
+      "附录",
+      "<span class='chapter-number'>E</span>  <span class='chapter-title'>原始–对偶内点法</span>"
+    ]
+  },
+  {
+    "objectID": "appendices/gw-interior-point.html#小规模初探",
+    "href": "appendices/gw-interior-point.html#小规模初探",
+    "title": "附录 E — 原始–对偶内点法",
+    "section": "E.3 小规模初探",
+    "text": "E.3 小规模初探\n用 SciPy 的 \\(\\texttt{trust-constr}\\) 做信赖域型内点法对照，传入稀疏边际矩阵和精确 Hessian 乘积。复用现有 12 对小图和 \\(ab^\\top\\) 初始化，单线程每例一次。24 节点、5% 边翻转组三个种子的中位数如下。\n\n\n\n\n\n\n\n\n\n方法\n耗时（ms）\n完整 GW 损失\nFW gap\n\n\n\n\nPOT FW（已有基线）\n0.33\n0.05625\n0\n\n\n\\(\\texttt{trust-constr}\\)，\\(\\texttt{gtol}=10^{-9}\\)\n123\n0.04727\n\\(1.14\\times10^{-3}\\)\n\n\n\\(\\texttt{trust-constr}\\)，\\(\\texttt{gtol}=10^{-12}\\)\n135\n0.04590\n\\(5.88\\times10^{-5}\\)\n\n\n\n这三组跑到了不同的损失和一阶精度。SciPy 的梯度容差和外部 FW gap 衡量的是不同条件。后续对照可同时记录 FW gap、最终障碍参数和 CG 次数。 SciPy trust-constr",
+    "crumbs": [
+      "附录",
+      "<span class='chapter-number'>E</span>  <span class='chapter-title'>原始–对偶内点法</span>"
+    ]
+  }
+]
