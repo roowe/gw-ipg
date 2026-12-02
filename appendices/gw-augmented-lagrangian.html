@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>附录 C — 平滑近端增广拉格朗日法 – Gromov–Wasserstein 最优传输</title>
+<title>相关文献 D — 平滑近端增广拉格朗日法 – Gromov–Wasserstein 最优传输</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -34,7 +34,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
 <link href="../appendices/gw-active-set-sqp.html" rel="next">
-<link href="../appendices/gw-ideas.html" rel="prev">
+<link href="../appendices/gw-frank-wolfe.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
@@ -114,7 +114,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="展开或折叠侧边栏导航" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../appendices/optimal-transport.html">附录</a></li><li class="breadcrumb-item"><a href="../appendices/gw-augmented-lagrangian.html"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">平滑近端增广拉格朗日法</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../appendices/optimal-transport.html">相关文献</a></li><li class="breadcrumb-item"><a href="../appendices/gw-augmented-lagrangian.html"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">平滑近端增广拉格朗日法</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="展开或折叠侧边栏导航" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="搜索" onclick="window.quartoOpenSearch();">
@@ -203,7 +203,7 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">附录</span></a>
+ <span class="menu-text">相关文献</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="展开或折叠此栏">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -223,20 +223,26 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../appendices/gw-frank-wolfe.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Frank–Wolfe 与 EMD</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../appendices/gw-augmented-lagrangian.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">平滑近端增广拉格朗日法</span></span></a>
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">平滑近端增广拉格朗日法</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../appendices/gw-active-set-sqp.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">活跃集与信赖域 SQP</span></span></a>
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">活跃集与信赖域 SQP</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../appendices/gw-interior-point.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">原始–对偶内点法</span></span></a>
+ <span class="menu-text"><span class="chapter-number">F</span>&nbsp; <span class="chapter-title">原始–对偶内点法</span></span></a>
   </div>
 </li>
       </ul>
@@ -251,18 +257,18 @@ window.Quarto = {
     <h2 id="toc-title">目录</h2>
    
   <ul>
-  <li><a href="#把边际等式交给乘子" id="toc-把边际等式交给乘子" class="nav-link active" data-scroll-target="#把边际等式交给乘子"><span class="header-section-number">C.1</span> 把边际等式交给乘子</a></li>
-  <li><a href="#一轮只做一次梯度步" id="toc-一轮只做一次梯度步" class="nav-link" data-scroll-target="#一轮只做一次梯度步"><span class="header-section-number">C.2</span> 一轮只做一次梯度步</a></li>
-  <li><a href="#步长与验证" id="toc-步长与验证" class="nav-link" data-scroll-target="#步长与验证"><span class="header-section-number">C.3</span> 步长与验证</a></li>
+  <li><a href="#把边际等式交给乘子" id="toc-把边际等式交给乘子" class="nav-link active" data-scroll-target="#把边际等式交给乘子"><span class="header-section-number">D.1</span> 把边际等式交给乘子</a></li>
+  <li><a href="#一轮只做一次梯度步" id="toc-一轮只做一次梯度步" class="nav-link" data-scroll-target="#一轮只做一次梯度步"><span class="header-section-number">D.2</span> 一轮只做一次梯度步</a></li>
+  <li><a href="#步长与验证" id="toc-步长与验证" class="nav-link" data-scroll-target="#步长与验证"><span class="header-section-number">D.3</span> 步长与验证</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../appendices/optimal-transport.html">附录</a></li><li class="breadcrumb-item"><a href="../appendices/gw-augmented-lagrangian.html"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">平滑近端增广拉格朗日法</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../appendices/optimal-transport.html">相关文献</a></li><li class="breadcrumb-item"><a href="../appendices/gw-augmented-lagrangian.html"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">平滑近端增广拉格朗日法</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span id="sec-gw-alm" class="quarto-section-identifier">附录 C — 平滑近端增广拉格朗日法</span></h1>
+<h1 class="title"><span id="sec-gw-alm" class="quarto-section-identifier">相关文献 D — 平滑近端增广拉格朗日法</span></h1>
 </div>
 
 
@@ -279,8 +285,8 @@ window.Quarto = {
 </header>
 
 
-<section id="把边际等式交给乘子" class="level2" data-number="C.1">
-<h2 data-number="C.1" class="anchored" data-anchor-id="把边际等式交给乘子"><span class="header-section-number">C.1</span> 把边际等式交给乘子</h2>
+<section id="把边际等式交给乘子" class="level2" data-number="D.1">
+<h2 data-number="D.1" class="anchored" data-anchor-id="把边际等式交给乘子"><span class="header-section-number">D.1</span> 把边际等式交给乘子</h2>
 <p>把耦合 <span class="math inline">\(\Pi\)</span> 展平为 <span class="math inline">\(x\)</span>。<span class="math inline">\(Ax\)</span> 收集行和、列和，<span class="math inline">\(d\)</span> 把两边给定边际 <span class="math inline">\(a,b\)</span> 拼在一起。以对称距离矩阵为例，沿用第一章的等价目标 <span class="math inline">\(f(\Pi)=-\langle \Pi,C_X\Pi C_Y\rangle\)</span>。完整平方损失在可行域上等于 <span class="math inline">\(K+2f\)</span>。</p>
 <p>在 <span class="math inline">\(x\ge0\)</span> 上处理增广拉格朗日函数</p>
 <p><span class="math display">\[
@@ -289,8 +295,8 @@ window.Quarto = {
 \]</span></p>
 <p><span class="math inline">\(y\)</span> 是边际等式的乘子，<span class="math inline">\(\rho\)</span> 是罚参数。S-prox-ALM 还保留一个平滑中心 <span class="math inline">\(z\)</span>，用 <span class="math inline">\(\tfrac p2\|x-z\|_2^2\)</span> 稳定原始更新。</p>
 </section>
-<section id="一轮只做一次梯度步" class="level2" data-number="C.2">
-<h2 data-number="C.2" class="anchored" data-anchor-id="一轮只做一次梯度步"><span class="header-section-number">C.2</span> 一轮只做一次梯度步</h2>
+<section id="一轮只做一次梯度步" class="level2" data-number="D.2">
+<h2 data-number="D.2" class="anchored" data-anchor-id="一轮只做一次梯度步"><span class="header-section-number">D.2</span> 一轮只做一次梯度步</h2>
 <p>记 <span class="math inline">\(r=Ax-d\)</span>，令 <span class="math inline">\([\,\cdot\,]_+\)</span> 逐格把负数置零。每轮先更新乘子，再更新耦合和平滑中心。</p>
 <p><span class="math display">\[
 \begin{aligned}
@@ -301,8 +307,8 @@ z^+ &amp;= (1-\beta)z+\beta x^+.
 \]</span></p>
 <p>矩阵形式下，<span class="math inline">\(\nabla f(\Pi)=-2C_X\Pi C_Y\)</span>。<span class="math inline">\(A\)</span> 只做行列求和，<span class="math inline">\(A^\top\)</span> 只把行、列乘子广播相加。因此每轮主要花在一次 GW 梯度上，边际更新和截断都只需扫一遍矩阵。中间耦合始终非负，边际可以暂时有残差。</p>
 </section>
-<section id="步长与验证" class="level2" data-number="C.3">
-<h2 data-number="C.3" class="anchored" data-anchor-id="步长与验证"><span class="header-section-number">C.3</span> 步长与验证</h2>
+<section id="步长与验证" class="level2" data-number="D.3">
+<h2 data-number="D.3" class="anchored" data-anchor-id="步长与验证"><span class="header-section-number">D.3</span> 步长与验证</h2>
 <p>梯度的 Lipschitz 常数可取 <span class="math inline">\(L_f=2\|C_X\|_2\|C_Y\|_2\)</span>。保留全部行列等式且不缩放时，<span class="math inline">\(\|A\|_2^2=n+m\)</span>。原论文定理的一组条件包括 <span class="math inline">\(p\ge3L_f\)</span>、<span class="math inline">\(\rho\ge0\)</span>、<span class="math inline">\(c&lt;(L_f+\rho\|A\|_2^2+p)^{-1}\)</span>，以及足够小的 <span class="math inline">\(\alpha,\beta\)</span>。在论文条件下，原始–对偶聚点满足一阶 KKT 条件。罚参数增大也会收紧原始步长上限。 <a href="https://arxiv.org/pdf/2006.16440#page=5">Zhang–Luo，算法 2 与定理 2.4</a></p>
 <p>这条路线目前停在方案设计。首轮实验可以复用 12 对小图与 <span class="math inline">\(\Pi_0=ab^\top\)</span>，取 <span class="math inline">\(z_0=x_0\)</span>、<span class="math inline">\(y_0=0\)</span>，在相同时间预算下与 POT FW 比较原始边际残差、可行化后的完整 GW 损失和 FW gap。可行化时间单独计量。</p>
 
@@ -712,13 +718,13 @@ z^+ &amp;= (1-\beta)z+\beta x^+.
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="../appendices/gw-ideas.html" class="pagination-link" aria-label="GW 求解想法">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">GW 求解想法</span></span>
+      <a href="../appendices/gw-frank-wolfe.html" class="pagination-link" aria-label="Frank–Wolfe 与 EMD">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Frank–Wolfe 与 EMD</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
       <a href="../appendices/gw-active-set-sqp.html" class="pagination-link" aria-label="活跃集与信赖域 SQP">
-        <span class="nav-page-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">活跃集与信赖域 SQP</span></span> <i class="bi bi-arrow-right-short"></i>
+        <span class="nav-page-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">活跃集与信赖域 SQP</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>附录 E — 原始–对偶内点法 – Gromov–Wasserstein 最优传输</title>
+<title>相关文献 F — 原始–对偶内点法 – Gromov–Wasserstein 最优传输</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -113,7 +113,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="展开或折叠侧边栏导航" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../appendices/optimal-transport.html">附录</a></li><li class="breadcrumb-item"><a href="../appendices/gw-interior-point.html"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">原始–对偶内点法</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../appendices/optimal-transport.html">相关文献</a></li><li class="breadcrumb-item"><a href="../appendices/gw-interior-point.html"><span class="chapter-number">F</span>&nbsp; <span class="chapter-title">原始–对偶内点法</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="展开或折叠侧边栏导航" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="搜索" onclick="window.quartoOpenSearch();">
@@ -202,7 +202,7 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">附录</span></a>
+ <span class="menu-text">相关文献</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="展开或折叠此栏">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -222,20 +222,26 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../appendices/gw-frank-wolfe.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Frank–Wolfe 与 EMD</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../appendices/gw-augmented-lagrangian.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">平滑近端增广拉格朗日法</span></span></a>
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">平滑近端增广拉格朗日法</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../appendices/gw-active-set-sqp.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">活跃集与信赖域 SQP</span></span></a>
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">活跃集与信赖域 SQP</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../appendices/gw-interior-point.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">原始–对偶内点法</span></span></a>
+ <span class="menu-text"><span class="chapter-number">F</span>&nbsp; <span class="chapter-title">原始–对偶内点法</span></span></a>
   </div>
 </li>
       </ul>
@@ -250,18 +256,18 @@ window.Quarto = {
     <h2 id="toc-title">目录</h2>
    
   <ul>
-  <li><a href="#在严格正的耦合上走-newton-步" id="toc-在严格正的耦合上走-newton-步" class="nav-link active" data-scroll-target="#在严格正的耦合上走-newton-步"><span class="header-section-number">E.1</span> 在严格正的耦合上走 Newton 步</a></li>
-  <li><a href="#非凸性如何影响-newton-步" id="toc-非凸性如何影响-newton-步" class="nav-link" data-scroll-target="#非凸性如何影响-newton-步"><span class="header-section-number">E.2</span> 非凸性如何影响 Newton 步？</a></li>
-  <li><a href="#小规模初探" id="toc-小规模初探" class="nav-link" data-scroll-target="#小规模初探"><span class="header-section-number">E.3</span> 小规模初探</a></li>
+  <li><a href="#在严格正的耦合上走-newton-步" id="toc-在严格正的耦合上走-newton-步" class="nav-link active" data-scroll-target="#在严格正的耦合上走-newton-步"><span class="header-section-number">F.1</span> 在严格正的耦合上走 Newton 步</a></li>
+  <li><a href="#非凸性如何影响-newton-步" id="toc-非凸性如何影响-newton-步" class="nav-link" data-scroll-target="#非凸性如何影响-newton-步"><span class="header-section-number">F.2</span> 非凸性如何影响 Newton 步？</a></li>
+  <li><a href="#小规模初探" id="toc-小规模初探" class="nav-link" data-scroll-target="#小规模初探"><span class="header-section-number">F.3</span> 小规模初探</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../appendices/optimal-transport.html">附录</a></li><li class="breadcrumb-item"><a href="../appendices/gw-interior-point.html"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">原始–对偶内点法</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../appendices/optimal-transport.html">相关文献</a></li><li class="breadcrumb-item"><a href="../appendices/gw-interior-point.html"><span class="chapter-number">F</span>&nbsp; <span class="chapter-title">原始–对偶内点法</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span id="sec-gw-ipm" class="quarto-section-identifier">附录 E — 原始–对偶内点法</span></h1>
+<h1 class="title"><span id="sec-gw-ipm" class="quarto-section-identifier">相关文献 F — 原始–对偶内点法</span></h1>
 </div>
 
 
@@ -278,8 +284,8 @@ window.Quarto = {
 </header>
 
 
-<section id="在严格正的耦合上走-newton-步" class="level2" data-number="E.1">
-<h2 data-number="E.1" class="anchored" data-anchor-id="在严格正的耦合上走-newton-步"><span class="header-section-number">E.1</span> 在严格正的耦合上走 Newton 步</h2>
+<section id="在严格正的耦合上走-newton-步" class="level2" data-number="F.1">
+<h2 data-number="F.1" class="anchored" data-anchor-id="在严格正的耦合上走-newton-步"><span class="header-section-number">F.1</span> 在严格正的耦合上走 Newton 步</h2>
 <p>令 <span class="math inline">\(x=\operatorname{vec}(\Pi)\)</span>，目标取 <span class="math inline">\(f(\Pi)=-\langle \Pi,C_X\Pi C_Y\rangle\)</span>。对 <span class="math inline">\(Ax=d\)</span> 保留一组独立的边际等式即可。正边际下，独立耦合 <span class="math inline">\(\Pi_0=ab^\top\)</span> 是严格正的可行初值。</p>
 <p>设 <span class="math inline">\(y\)</span> 为等式乘子，<span class="math inline">\(w\)</span> 为非负约束的乘子。原始–对偶内点法保持 <span class="math inline">\(x,w&gt;0\)</span>，用障碍参数 <span class="math inline">\(\mu&gt;0\)</span> 替代零互补条件，求下面的方程。</p>
 <p><span class="math display">\[
@@ -297,12 +303,12 @@ A &amp; 0
 \]</span></p>
 <p>这里 <span class="math inline">\(H=\nabla^2 f\)</span>。Hessian 乘向量可以通过矩阵式 <span class="math inline">\(-2C_XDC_Y\)</span> 计算，<span class="math inline">\(A\)</span> 和 <span class="math inline">\(A^\top\)</span> 分别对应求和与广播。主要成本在于解这组鞍点方程。接近稀疏耦合时，<span class="math inline">\(\operatorname{diag}(w/x)\)</span> 也可能出现很大的尺度差异。</p>
 </section>
-<section id="非凸性如何影响-newton-步" class="level2" data-number="E.2">
-<h2 data-number="E.2" class="anchored" data-anchor-id="非凸性如何影响-newton-步"><span class="header-section-number">E.2</span> 非凸性如何影响 Newton 步？</h2>
+<section id="非凸性如何影响-newton-步" class="level2" data-number="F.2">
+<h2 data-number="F.2" class="anchored" data-anchor-id="非凸性如何影响-newton-步"><span class="header-section-number">F.2</span> 非凸性如何影响 Newton 步？</h2>
 <p>障碍项提供正的对角修正，GW 的负曲率仍可能影响 Newton 系统的惯性。Ipopt 使用惯性修正、滤子线搜索与可行性恢复来决定和接受步长。所得解用局部最优性条件衡量。 <a href="https://optimization-online.org/wp-content/uploads/2004/03/836.pdf">Wächter–Biegler，§2–3</a></p>
 </section>
-<section id="小规模初探" class="level2" data-number="E.3">
-<h2 data-number="E.3" class="anchored" data-anchor-id="小规模初探"><span class="header-section-number">E.3</span> 小规模初探</h2>
+<section id="小规模初探" class="level2" data-number="F.3">
+<h2 data-number="F.3" class="anchored" data-anchor-id="小规模初探"><span class="header-section-number">F.3</span> 小规模初探</h2>
 <p>用 SciPy 的 <span class="math inline">\(\texttt{trust-constr}\)</span> 做信赖域型内点法对照，传入稀疏边际矩阵和精确 Hessian 乘积。复用现有 12 对小图和 <span class="math inline">\(ab^\top\)</span> 初始化，单线程每例一次。24 节点、5% 边翻转组三个种子的中位数如下。</p>
 <table class="caption-top table">
 <colgroup>
@@ -749,7 +755,7 @@ A &amp; 0
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
       <a href="../appendices/gw-active-set-sqp.html" class="pagination-link" aria-label="活跃集与信赖域 SQP">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">活跃集与信赖域 SQP</span></span>
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">活跃集与信赖域 SQP</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">

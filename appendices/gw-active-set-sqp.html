@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>附录 D — 活跃集与信赖域 SQP – Gromov–Wasserstein 最优传输</title>
+<title>相关文献 E — 活跃集与信赖域 SQP – Gromov–Wasserstein 最优传输</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -114,7 +114,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="展开或折叠侧边栏导航" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../appendices/optimal-transport.html">附录</a></li><li class="breadcrumb-item"><a href="../appendices/gw-active-set-sqp.html"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">活跃集与信赖域 SQP</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../appendices/optimal-transport.html">相关文献</a></li><li class="breadcrumb-item"><a href="../appendices/gw-active-set-sqp.html"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">活跃集与信赖域 SQP</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="展开或折叠侧边栏导航" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="搜索" onclick="window.quartoOpenSearch();">
@@ -203,7 +203,7 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">附录</span></a>
+ <span class="menu-text">相关文献</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="展开或折叠此栏">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -223,20 +223,26 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../appendices/gw-frank-wolfe.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Frank–Wolfe 与 EMD</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../appendices/gw-augmented-lagrangian.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">平滑近端增广拉格朗日法</span></span></a>
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">平滑近端增广拉格朗日法</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../appendices/gw-active-set-sqp.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">活跃集与信赖域 SQP</span></span></a>
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">活跃集与信赖域 SQP</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../appendices/gw-interior-point.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">原始–对偶内点法</span></span></a>
+ <span class="menu-text"><span class="chapter-number">F</span>&nbsp; <span class="chapter-title">原始–对偶内点法</span></span></a>
   </div>
 </li>
       </ul>
@@ -251,18 +257,18 @@ window.Quarto = {
     <h2 id="toc-title">目录</h2>
    
   <ul>
-  <li><a href="#在当前可行面上找方向" id="toc-在当前可行面上找方向" class="nav-link active" data-scroll-target="#在当前可行面上找方向"><span class="header-section-number">D.1</span> 在当前可行面上找方向</a></li>
-  <li><a href="#什么时候释放零格" id="toc-什么时候释放零格" class="nav-link" data-scroll-target="#什么时候释放零格"><span class="header-section-number">D.2</span> 什么时候释放零格？</a></li>
-  <li><a href="#小规模初探" id="toc-小规模初探" class="nav-link" data-scroll-target="#小规模初探"><span class="header-section-number">D.3</span> 小规模初探</a></li>
+  <li><a href="#在当前可行面上找方向" id="toc-在当前可行面上找方向" class="nav-link active" data-scroll-target="#在当前可行面上找方向"><span class="header-section-number">E.1</span> 在当前可行面上找方向</a></li>
+  <li><a href="#什么时候释放零格" id="toc-什么时候释放零格" class="nav-link" data-scroll-target="#什么时候释放零格"><span class="header-section-number">E.2</span> 什么时候释放零格？</a></li>
+  <li><a href="#小规模初探" id="toc-小规模初探" class="nav-link" data-scroll-target="#小规模初探"><span class="header-section-number">E.3</span> 小规模初探</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../appendices/optimal-transport.html">附录</a></li><li class="breadcrumb-item"><a href="../appendices/gw-active-set-sqp.html"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">活跃集与信赖域 SQP</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../appendices/optimal-transport.html">相关文献</a></li><li class="breadcrumb-item"><a href="../appendices/gw-active-set-sqp.html"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">活跃集与信赖域 SQP</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span id="sec-gw-sqp" class="quarto-section-identifier">附录 D — 活跃集与信赖域 SQP</span></h1>
+<h1 class="title"><span id="sec-gw-sqp" class="quarto-section-identifier">相关文献 E — 活跃集与信赖域 SQP</span></h1>
 </div>
 
 
@@ -279,8 +285,8 @@ window.Quarto = {
 </header>
 
 
-<section id="在当前可行面上找方向" class="level2" data-number="D.1">
-<h2 data-number="D.1" class="anchored" data-anchor-id="在当前可行面上找方向"><span class="header-section-number">D.1</span> 在当前可行面上找方向</h2>
+<section id="在当前可行面上找方向" class="level2" data-number="E.1">
+<h2 data-number="E.1" class="anchored" data-anchor-id="在当前可行面上找方向"><span class="header-section-number">E.1</span> 在当前可行面上找方向</h2>
 <p>令 <span class="math inline">\(x=\operatorname{vec}(\Pi)\)</span>，<span class="math inline">\(Ax=d\)</span> 表示边际等式，<span class="math inline">\(x\ge0\)</span> 表示运量非负。目标取 <span class="math inline">\(f(\Pi)=-\langle \Pi,C_X\Pi C_Y\rangle\)</span>。由于 <span class="math inline">\(f\)</span> 是二次函数，在可行点 <span class="math inline">\(x\)</span> 处用精确 Hessian 和完整原约束写出的 SQP 子问题，只是把原 GW 问题平移到步长变量上。</p>
 <p>工作集方法暂时固定一部分零运量格。设 <span class="math inline">\(W\)</span> 是这些格子的下标，<span class="math inline">\(H=\nabla^2 f\)</span>，在半径 <span class="math inline">\(\Delta\)</span> 的信赖域内求方向 <span class="math inline">\(h\)</span>。</p>
 <p><span class="math display">\[
@@ -290,13 +296,13 @@ Ah=0,\quad h_W=0,\quad x+h\ge0,\quad \|h\|_2\le\Delta.
 \]</span></p>
 <p><span class="math inline">\(Ah=0\)</span> 保留边际。把 <span class="math inline">\(h\)</span> 改写成矩阵 <span class="math inline">\(D\)</span>，Hessian 与方向的乘积就是 <span class="math inline">\(-2C_XDC_Y\)</span>。可以用截断 CG 在工作子空间里求方向，遇到负曲率时走到信赖域或非负约束的边界。主要开销来自 Hessian 乘积和工作子空间投影。 <a href="https://www.numerical.rl.ac.uk/media/people/nick-gould/GoulToin02_appnummath.pdf">Gould–Toint，非凸 QP 的工作集方法</a></p>
 </section>
-<section id="什么时候释放零格" class="level2" data-number="D.2">
-<h2 data-number="D.2" class="anchored" data-anchor-id="什么时候释放零格"><span class="header-section-number">D.2</span> 什么时候释放零格？</h2>
-<p>一步走到边界后，可以把新降到零的格子加入工作集。工作子空间里找不到下降方向时，还要用乘子或约化梯度检查是否该释放零格。退化时可能需要成组释放。比如<a href="../appendices/gw-ideas.html#sec-gw-six-cycle-example">附录 B 的六格例子</a>，正运量格连成一棵树，固定全部零格后，满足边际约束的方向只有零方向。只检查当前面会漏掉已知的下降方向。</p>
+<section id="什么时候释放零格" class="level2" data-number="E.2">
+<h2 data-number="E.2" class="anchored" data-anchor-id="什么时候释放零格"><span class="header-section-number">E.2</span> 什么时候释放零格？</h2>
+<p>一步走到边界后，可以把新降到零的格子加入工作集。工作子空间里找不到下降方向时，还要用乘子或约化梯度检查是否该释放零格。退化时可能需要成组释放。比如<a href="../appendices/gw-ideas.html#sec-gw-six-cycle-example">六格回路算例</a>，正运量格连成一棵树，固定全部零格后，满足边际约束的方向只有零方向。只检查当前面会漏掉已知的下降方向。</p>
 </section>
-<section id="小规模初探" class="level2" data-number="D.3">
-<h2 data-number="D.3" class="anchored" data-anchor-id="小规模初探"><span class="header-section-number">D.3</span> 小规模初探</h2>
-<p>用解析梯度和 SciPy SLSQP 做准牛顿对照，去掉一条冗余边际等式。单线程、每例三次取中位数。附录 B 的例子中，SLSQP 和 POT FW 都把完整损失从 <span class="math inline">\(344/121\)</span> 降到 <span class="math inline">\(180/121\)</span>。现有 6 个 12 节点样本里，两种方法的最终损失各胜 2 个、打平 2 个，FW gap 都不超过 <span class="math inline">\(2.8\times10^{-12}\)</span>。SLSQP 耗时约 20–42 ms，FW 约 0.15–0.24 ms。利用 GW 稀疏支持的工作集方案还有待单独测试。 <a href="https://docs.scipy.org/doc/scipy/reference/optimize.minimize-slsqp.html">SciPy SLSQP</a></p>
+<section id="小规模初探" class="level2" data-number="E.3">
+<h2 data-number="E.3" class="anchored" data-anchor-id="小规模初探"><span class="header-section-number">E.3</span> 小规模初探</h2>
+<p>用解析梯度和 SciPy SLSQP 做准牛顿对照，去掉一条冗余边际等式。单线程、每例三次取中位数。在六格回路算例中，SLSQP 和 POT FW 都把完整损失从 <span class="math inline">\(344/121\)</span> 降到 <span class="math inline">\(180/121\)</span>。现有 6 个 12 节点样本里，两种方法的最终损失各胜 2 个、打平 2 个，FW gap 都不超过 <span class="math inline">\(2.8\times10^{-12}\)</span>。SLSQP 耗时约 20–42 ms，FW 约 0.15–0.24 ms。利用 GW 稀疏支持的工作集方案还有待单独测试。 <a href="https://docs.scipy.org/doc/scipy/reference/optimize.minimize-slsqp.html">SciPy SLSQP</a></p>
 
 
 </section>
@@ -705,12 +711,12 @@ Ah=0,\quad h_W=0,\quad x+h\ge0,\quad \|h\|_2\le\Delta.
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
       <a href="../appendices/gw-augmented-lagrangian.html" class="pagination-link" aria-label="平滑近端增广拉格朗日法">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">平滑近端增广拉格朗日法</span></span>
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">平滑近端增广拉格朗日法</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
       <a href="../appendices/gw-interior-point.html" class="pagination-link" aria-label="原始–对偶内点法">
-        <span class="nav-page-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">原始–对偶内点法</span></span> <i class="bi bi-arrow-right-short"></i>
+        <span class="nav-page-text"><span class="chapter-number">F</span>&nbsp; <span class="chapter-title">原始–对偶内点法</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

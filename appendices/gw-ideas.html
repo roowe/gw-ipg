@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>附录 B — GW 求解想法 – Gromov–Wasserstein 最优传输</title>
+<title>相关文献 B — GW 求解想法 – Gromov–Wasserstein 最优传输</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -52,7 +52,7 @@ div.csl-indent {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../appendices/gw-augmented-lagrangian.html" rel="next">
+<link href="../appendices/gw-frank-wolfe.html" rel="next">
 <link href="../appendices/optimal-transport.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -133,7 +133,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="展开或折叠侧边栏导航" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../appendices/optimal-transport.html">附录</a></li><li class="breadcrumb-item"><a href="../appendices/gw-ideas.html"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">GW 求解想法</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../appendices/optimal-transport.html">相关文献</a></li><li class="breadcrumb-item"><a href="../appendices/gw-ideas.html"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">GW 求解想法</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="展开或折叠侧边栏导航" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="搜索" onclick="window.quartoOpenSearch();">
@@ -222,7 +222,7 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">附录</span></a>
+ <span class="menu-text">相关文献</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="展开或折叠此栏">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -242,20 +242,26 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../appendices/gw-frank-wolfe.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Frank–Wolfe 与 EMD</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../appendices/gw-augmented-lagrangian.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">平滑近端增广拉格朗日法</span></span></a>
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">平滑近端增广拉格朗日法</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../appendices/gw-active-set-sqp.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">活跃集与信赖域 SQP</span></span></a>
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">活跃集与信赖域 SQP</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../appendices/gw-interior-point.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">原始–对偶内点法</span></span></a>
+ <span class="menu-text"><span class="chapter-number">F</span>&nbsp; <span class="chapter-title">原始–对偶内点法</span></span></a>
   </div>
 </li>
       </ul>
@@ -290,9 +296,9 @@ window.Quarto = {
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../appendices/optimal-transport.html">附录</a></li><li class="breadcrumb-item"><a href="../appendices/gw-ideas.html"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">GW 求解想法</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../appendices/optimal-transport.html">相关文献</a></li><li class="breadcrumb-item"><a href="../appendices/gw-ideas.html"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">GW 求解想法</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span id="sec-gw-ideas" class="quarto-section-identifier">附录 B — GW 求解想法</span></h1>
+<h1 class="title"><span id="sec-gw-ideas" class="quarto-section-identifier">相关文献 B — GW 求解想法</span></h1>
 </div>
 
 
@@ -551,7 +557,7 @@ Q(P(s))=2\bigl[
 </section>
 <section id="从一般约束优化出发" class="level2" data-number="B.4">
 <h2 data-number="B.4" class="anchored" data-anchor-id="从一般约束优化出发"><span class="header-section-number">B.4</span> 从一般约束优化出发</h2>
-<p>平方损失 GW 是目标非凸、约束线性的二次规划。除了基于回路的更新，还可以考虑<a href="../appendices/gw-augmented-lagrangian.html">平滑近端增广拉格朗日法</a>、<a href="../appendices/gw-active-set-sqp.html">活跃集与信赖域 SQP</a>、<a href="../appendices/gw-interior-point.html">原始–对偶内点法</a>。</p>
+<p>平方损失 GW 是目标非凸、约束线性的二次规划。除了基于回路的更新，还可以用 Frank–Wolfe 每轮解一个线性 OT，见 <a href="gw-frank-wolfe.html" class="quarto-xref"><span>相关文献 C</span></a>。其他路线包括<a href="../appendices/gw-augmented-lagrangian.html">平滑近端增广拉格朗日法</a>、<a href="../appendices/gw-active-set-sqp.html">活跃集与信赖域 SQP</a>和<a href="../appendices/gw-interior-point.html">原始–对偶内点法</a>。</p>
 
 
 <div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
@@ -972,8 +978,8 @@ Vayer, Titouan. 2026年. <span>《On sparsity, extremal structure, and monotonic
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../appendices/gw-augmented-lagrangian.html" class="pagination-link" aria-label="平滑近端增广拉格朗日法">
-        <span class="nav-page-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">平滑近端增广拉格朗日法</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../appendices/gw-frank-wolfe.html" class="pagination-link" aria-label="Frank–Wolfe 与 EMD">
+        <span class="nav-page-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Frank–Wolfe 与 EMD</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
